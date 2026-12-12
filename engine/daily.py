@@ -19,7 +19,7 @@ def fetch(url,limit=MAX):
             if len(b)>limit:raise ValueError('response size limit')
             return b
     except u.HTTPError as e:
-        if e.code in (403,429,503):raise Halt('note access limited: '+str(e.code))
+        if e.code in (401,403,429,503):raise Halt('note access limited: '+str(e.code))
         raise
 def rules_for(lines):
     groups=[];agents=[];rules=[];started=False
@@ -50,7 +50,7 @@ def allowed(url,rules):
             matches.append((len(raw.replace('*','')),typ=='allow'))
     return max(matches,default=(0,True))[1]
 def get(url,rules,limit=MAX):
-    if not allowed(url,rules):raise ValueError('robots disallowed')
+    if not allowed(url,rules):raise Halt('robots disallowed')
     return fetch(url,limit)
 def feed(url,rules,today):
     root=ET.fromstring(get(url,rules))

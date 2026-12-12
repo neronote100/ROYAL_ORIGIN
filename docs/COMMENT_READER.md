@@ -1,0 +1,47 @@
+# Comment Reader 連携と初投稿候補の検証
+
+2026-12-12 に ROYAL_ORIGIN の `35b1807` から調査。運用経路は公開タグRSSと、利用を許された取得済みデータのオフライン取込。対象は完全一致の「#はじめてのnote」のみ。
+
+## P0 の調査結果
+
+- [Comment Reader の Worker](https://github.com/neronote100/nero_comment_reader/blob/e297893/mcp/worker.js#L705-L860) では、`/event/source-page` と `list_event_source_page` が `getEventSourcePage` → `fetchEventSourcePage` → `noteJson` を呼ぶ。新着順、ページ指定、Cookie ヘッダーなし、キャッシュ指定20秒。取得先は note の内部API。正規化済み一覧には本文プレビューとスキ数が含まれ、サムネイル、公開記事数、フォロワー数、前記事は渡らない。公開日時には作成日時の代替値があり得るので、本人RSS照合が必要。
+- [画面](https://github.com/neronote100/nero_comment_reader/blob/e297893/app.js#L510-L555) は取得直後にコメント確認へ進み、未コメントだけを表示する。`/event/search` も加工済みで最大10件。今回使えるのは加工前の一覧。定期同期はコメント用で、秋の企画の保存データは別マガジン用。対象タグ50件の定期保存先は確認できなかった。Worker の /health は正常。稼働中のコミットとイベント検索の実応答は未確認。
+- Swipe Reader の main は `84bfee9`。新着50件の公開JSON出力は[試験ブランチ](https://github.com/neronote100/nero-swipe-reader/commit/b2177c43cde5f098ee9fd69351e7322481a544ad)のみ。[ビルド成功](https://github.com/neronote100/nero-swipe-reader/actions/runs/48929996092)。拡張側の重複除去前の件数は受信側では復元できない。ouji-note-mcp の `8c7406f` の OIDC は別用途。認証・Cookie・スキ操作は使わない。
+- [利用規約 第25版](https://note.com/terms)、[robots.txt](https://note.com/robots.txt)、[公式APIの案内](https://www.help-note.com/hc/ja/articles/46643492548121)、[RSSの案内](https://www.help-note.com/hc/ja/articles/4402395202841)を確認。一般クローラーの /api/* は除外。公式APIの案内は note pro の法人連携向け。無料で任意の第三者のタグ新着50件を無人取得し、メタデータを再掲できる許諾は確認できていない。RSSの案内にもタグの50件取得保証はない。Comment Reader 経由を含め、内部APIの無人取得は追加しない。
+- 無人50件の再開条件は、note から対象タグ、新着順、取得頻度、上限、公開メタデータの保存・再掲範囲について無料で利用できる公式経路か個別の許諾を確認すること。HTTP 200 や模擬テストは許諾の根拠にならない。
+
+## 取得済みデータを渡す
+
+既に利用許可があるページだけを端末内で処理する。生のページはリポジトリ、Actions、Issues に入れない。入力は `capturedAt` と、先頭から連続する取得済みの source-page 応答（または MCP の structuredContent）をまとめた JSON。以下は架空の最終ページ。
+
+```json
+{"capturedAt":"2026-12-12T04:00:00Z","pages":[
+  {"ok":true,"sourceType":"hashtag","source":"#はじめてのnote","page":1,"nextPage":null,"count":1,
+   "articles":[{"key":"nabcdef","articleUrl":"https://note.com/example/n/nabcdef","authorUrlname":"example","authorName":"Example","title":"記事","publishedAt":"2026-12-12T12:34:56+09:00"}]}
+]}
+```
+
+```sh
+python engine/comment_reader.py < /path/to/authorized-pages.json > /tmp/royal-public.json
+```
+
+変換はネットワークを使わない。取得済みの先頭50行、または明示された最終ページまでで停止。欠落、循環、空ページ、不正な記事、部分失敗は全体を拒否。本文やスキ情報は出力しない。出力の公開項目を確認してから既存の `reader_json` 入力に渡せる。入力は履歴に残り得る。Swipe Reader の v1 は変換不要。両経路とも提供されたタグ情報として扱い、欠損する公開値を推測しない。
+
+## 状態と運用
+
+- `windows` に取得元別の直近記事キー、`feed_ranges` と `reader_windows` に除外前件数、ユニーク数、JST範囲、前回重複数を保持。初回重複は null、0 は取得漏れの可能性。取得時刻不明の旧形式では取込時刻を使用。公開RSSの欠落・失敗時は前回正常値を維持する。リーダー入力があっても公式タグの証拠を得る定期RSSの回数は増減しない。
+- タグ根拠と本人RSS一致を別に記録。本人RSSが25件未満、記事と時刻が一致し、先行記事・同秒の別記事・欠損がないときだけ候補にする。旧キューの分単位の日時は同じ分まで照合し、秒は本人RSSから取得。既知の先行記事はローカル除外。登録後の先行記事は `review_older` で要確認とし自動削除しない。
+- 旧キュー22件は [旧状態](https://github.com/neronote100/ROYAL_ORIGIN/blob/f526d9b/engine/debut_state.json) と対象タグ、URL、日時、タイトル等が一致。当時の [1回目](https://github.com/neronote100/ROYAL_ORIGIN/actions/runs/48923190125) はRSSのみ、[2回目](https://github.com/neronote100/ROYAL_ORIGIN/actions/runs/48924103135) も入力JSONなし。これらだけ取得元を補った。タイトルはタグ所属の根拠にしない。
+- `queue` は保留を含む。確認失敗・対象不在・不完全なRSSは翌日以降1回再評価できる。満杯、同秒、時刻不一致、証拠不足は保留。従来の14日を過ぎた候補は待ち行列から外し、保留を処理済み台帳に書かない。1時間に最大1人、通常24人/日なので、全件合格でも100人/日は達成できない。
+- main の Actions は本人RSS照会の前に収集結果・予約済み回数・停止フラグを Git に保存。競合で保存できなければ照会しない。中断で予約だけ残ると当日は安全側に停止する。401/403/429/503、robots拒否も停止。予約前にランナーが消失した場合は未保存のタグ取得結果を失う可能性がある。同一実行枠の通常の再起動は照会しない。公開内容に差分のない定期実行は Pages 配信を省略する。
+- カタログは既存スキーマ1のまま。Worker の変更・再デプロイは不要。戻す場合はコードの変更のみを戻し、最新の台帳とカタログを古いコピーで上書きしない。
+
+## 検証方法
+
+```sh
+python -m unittest discover -s engine -p 'test_*.py'
+# 任意。Playwright と Chromium のある環境で外部通信を模擬
+python tests/calendar_smoke.py
+```
+
+既存 main の[実行ログ](https://github.com/neronote100/ROYAL_ORIGIN/actions/runs/48930738008)と Pages・Worker のカタログは城下町44人、同期8人、新人候補1人、待ち39件。12月12日13時30分頃の公開タグRSS実測は25件（12:57:48〜13:26:32 JST）、画像URLあり25件。コピーへの適用で待ち47件、同一データの再適用で増加なし。移行日12件を消費済みのため本人照会は追加していない。Comment Reader 本体を用いた模擬2ページ50件と実RSSの計測は別の検証であり、実検索50件は未達。

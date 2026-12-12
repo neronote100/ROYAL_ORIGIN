@@ -36,7 +36,7 @@
   const q=e('q').value.trim().toLowerCase(),sort=e('sort').value;
   const scope=all.filter(r=>mode==='day'?r.date===selected:mode==='recent'?r.date>=shift(today(),-6)&&r.date<=today():true);
   filtered=scope.filter(r=>!q||[r.name,r.id,r.title].join(' ').toLowerCase().includes(q));
-  const stamp=r=>r.date+' '+(r.time||'');
+  const stamp=r=>r.published_at||r.date+'T'+(r.time||'00:00')+':00+09:00';
   filtered.sort((a,b)=>sort==='followers'?(Number.isInteger(b.followers)?b.followers:-1)-(Number.isInteger(a.followers)?a.followers:-1)||stamp(b).localeCompare(stamp(a)):(sort==='old'?1:-1)*stamp(a).localeCompare(stamp(b))||a.id.localeCompare(b.id));
   const n=Math.max(1,Math.ceil(filtered.length/PAGE));page=Math.max(0,Math.min(page,n-1));const from=page*PAGE,to=Math.min(from+PAGE,filtered.length);
   e('resultTitle').textContent=mode==='day'?selected.replaceAll('-','/')+' のデビュー':mode==='recent'?'直近7日のデビュー':'すべてのデビュー';
@@ -75,7 +75,16 @@
   const p=new URLSearchParams(location.search),anchor=members.find(r=>r.id===p.get('member')),requested=anchor?.date||p.get('date')||p.get('from');
   if(validDay(requested)){selected=requested;month=selected.slice(0,7)}else if(['recent','all'].includes(p.get('view')))mode=p.get('view');
   e('health').textContent='データ取得元：'+source+' ｜ '+(d.updated||'');
-  const s=d.debut_stats||{};e('debutStats').textContent='新人 '+d.debuts.length+'人 ｜ 検証待ち '+(s.queued||0)+'件 ｜ 本日検証 '+(s.daily_attempts||0)+'/'+(s.daily_limit||12)+' ｜ 観測 '+(s.observed_creators||0)+'人 ｜ 更新 '+(s.updated||'未実行');
+  const s=d.debut_stats||{},feed=s.feed_ranges?.['はじめてのnote'],held=s.held||0;
+  const status=['新人候補 '+d.debuts.length+'人','検証待ち '+Math.max(0,(s.queued||0)-held)+'件','保留 '+held+'件','検証 '+(s.daily_attempts||0)+'/'+(s.daily_limit||12)+'件','更新 '+(s.updated||'未実行')];
+  if(s.stopped||d.daily?.stopped)status.push('収集停止中');
+  else if(s.capture_failed)status.push('タグRSS取得失敗・前回の結果を保持');
+  else if(feed){
+   status.push('タグRSS '+feed.count+'件');
+   if(Number.isInteger(feed.overlap))status.push('前回と重複 '+feed.overlap+'件');
+   if(feed.possible_gap)status.push('取得漏れの可能性あり');
+  }
+  e('debutStats').textContent=status.join(' ｜ ');
   ready=true;calendar();render();if(anchor)e('syncMember').value=anchor.id;
  }catch{e('resultTitle').textContent='データ取得エラー';e('health').textContent='再読み込みしてください。'}})();
 })();

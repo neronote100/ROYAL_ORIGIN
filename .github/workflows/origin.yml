@@ -1,7 +1,7 @@
 name: ROYAL ORIGIN daily and publish
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/**']
     paths-ignore: ['site/data/catalog.json', 'engine/debut_state.json']
   schedule:
     - cron: '8,38 * * * *'
@@ -16,13 +16,27 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: royal-origin
+  group: ${{ github.ref == 'refs/heads/main' && 'royal-origin' || github.ref }}
   cancel-in-progress: false
 jobs:
+  verify:
+    if: github.ref != 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s engine -p 'test_*.py'
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.changes.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,30 +44,33 @@ jobs:
           python-version: '3.12'
       - name: Test
         run: python -m unittest discover -s engine -p 'test_*.py'
-      - name: Daily bounded collection
-        run: python engine/daily.py
       - name: Import public hashtag search exports
         env:
           ORIGIN_READER_JSON: ${{ github.event_name == 'workflow_dispatch' && inputs.reader_json || '' }}
         run: python engine/reader_import.py
+      - name: Daily bounded collection
+        run: python engine/daily.py
       - name: Forward debut discovery
-        run: python engine/debut.py
+        run: python engine/debut.py --checkpoint
       - name: Save catalog
+        run: bash .github/save-origin.sh "Daily origin catalog update"
+      - name: Detect scheduled runs with no public changes
+        id: changes
         run: |
-          git config user.name "royal-origin[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/catalog.json
-          if [ -f engine/debut_state.json ]; then git add engine/debut_state.json; fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Daily origin catalog update"
-            git push
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && git diff --quiet "$GITHUB_SHA" HEAD -- site; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/configure-pages@v5
+        if: steps.changes.outputs.publish == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.changes.outputs.publish == 'true'
         with:
           path: site
   deploy:
     needs: update
+    if: needs.update.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

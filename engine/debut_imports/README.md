@@ -1,1 +1,1 @@
-Optional public metadata exports from Nero Swipe Reader. Place validated royal-origin-hashtag-v1 JSON files here; no private or authenticated account data. The importer verifies candidates independently. See the main README.
+Only public royal-origin-hashtag-v1 JSON belongs here. Never commit raw Comment Reader pages. See ../../docs/COMMENT_READER.md for local conversion and the workflow input.
