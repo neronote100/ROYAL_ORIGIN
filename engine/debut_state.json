@@ -1125,7 +1125,7 @@
     "https://note.com/wakamon_manga/n/n5413c9c0d1cd"
   ],
   "tries": {},
-  "last_slot": "2026-12-12-16-1",
+  "last_slot": "2026-12-12-18-1",
   "daily_attempts": 12,
   "halted": false,
   "engine_version": 3,
@@ -1996,5 +1996,6 @@
       "sampled_at": "2026-12-12T16:44:36+09:00"
     }
   },
-  "review_older": []
+  "review_older": [],
+  "contest_suspended": true
 }
