@@ -1,0 +1,45 @@
+name: Public PWA and OGP verification
+on:
+  push:
+    branches: ['research/pwa-live-check']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify actual deployed assets without database writes
+        run: |
+          python - <<'PY'
+          import urllib.request as u, json, struct, re, time
+          from html.parser import HTMLParser
+          base='https://royal-origin-api.nero-prince.workers.dev'
+          def get(path):
+              with u.urlopen(u.Request(base+path,headers={'User-Agent':'RoyalOriginDeploymentCheck/1.0'}),timeout=12) as r:
+                  return r.status,r.headers.get('Content-Type'),r.read(1500000)
+          class Meta(HTMLParser):
+              def __init__(self):super().__init__();self.meta={}
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='meta' and a.get('property'):self.meta[a['property']]=a.get('content')
+          for i in range(3):
+              status,ctype,body=get('/')
+              p=Meta();p.feed(body.decode())
+              if p.meta.get('og:image','').endswith('/ogp-v1.png'):break
+              if i<2:time.sleep(5)
+          assert status==200 and p.meta.get('og:title')=='noteデビューカレンダー🌙｜記念日で、繋がろう。'
+          assert p.meta['og:image']==base+'/ogp-v1.png'
+          print('LIVE OGP METADATA',json.dumps(p.meta,ensure_ascii=False))
+          for name,w,h in [('ogp-v1.png',1200,630),('icon-192.png',192,192),('icon-512.png',512,512),('icon-maskable.png',512,512),('apple-touch-icon.png',180,180)]:
+              status,ctype,data=get('/'+name)
+              assert status==200 and ctype.startswith('image/png') and struct.unpack('>II',data[16:24])==(w,h)
+              print('LIVE PNG',name,status,ctype,w,h,len(data))
+          status,ctype,data=get('/manifest.webmanifest');m=json.loads(data)
+          assert status==200 and m['display']=='standalone' and m['name']=='noteデビューカレンダー🌙'
+          print('LIVE MANIFEST',status,ctype,m['name'])
+          status,ctype,data=get('/sw.js');assert status==200 and b'serviceWorker' not in data and b'clients.claim' in data
+          print('LIVE SW',status,ctype)
+          status,ctype,data=get('/birthdays/calendar');d=json.loads(data);assert status==200 and isinstance(d['total'],int)
+          print('LIVE DB',d['total'])
+          PY
