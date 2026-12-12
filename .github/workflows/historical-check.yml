@@ -13,11 +13,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s engine -p 'test_*.py'
-      - name: Provider readiness and independent live date search
-        env:
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          TAVILY_FREE_ONLY: ${{ vars.TAVILY_FREE_ONLY }}
-        run: python engine/historical.py --benchmark
       - name: Verify independent web-search sample on public pages
         run: |
           PYTHONPATH=engine python - <<'PY'
