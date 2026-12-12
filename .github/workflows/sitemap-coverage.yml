@@ -1,0 +1,45 @@
+name: Bounded sitemap coverage probe
+on:
+  push:
+    branches: ['research/sitemap-probe']
+    paths: ['.github/workflows/sitemap-coverage.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect index and final article shard only
+        run: |
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, gzip, xml.etree.ElementTree as ET, time, fnmatch
+          base='https://note.com/sitemaps/production/note.com/'
+          ua='RoyalOrigin/1.0 (+https://github.com/neronote100/ROYAL_ORIGIN)'
+          def request(url):return u.urlopen(u.Request(url,headers={'User-Agent':ua}),timeout=20)
+          with request('https://note.com/robots.txt') as r:lines=r.read(200000).decode().splitlines()
+          rules=[]
+          for s in lines[1:]:
+              if s.startswith('User-agent:'):break
+              if s.startswith('Disallow:'):rules.append(s.split(':',1)[1].strip())
+          def allowed(path):
+              return not any(fnmatch.fnmatchcase(path,pattern[:-1] if pattern.endswith('$') else pattern+'*') for pattern in rules if pattern)
+          print('Explicit wildcard check: archives allowed?',allowed('/nero_notelover/archives'))
+          ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          for name in ['indexes.xml.gz','notes6.xml.gz']:
+              url=base+name
+              if not allowed(p.urlsplit(url).path):raise ValueError('disallowed')
+              time.sleep(3)
+              try:
+                  with request(url) as r:
+                      if p.urlsplit(r.url).hostname!='note.com':raise ValueError('redirect')
+                      print(name,'HTTP',r.status,'compressed bytes',r.headers.get('Content-Length'))
+                      with gzip.GzipFile(fileobj=r) as z:chunk=z.read(256*1024)
+                  parser=ET.XMLPullParser(events=('end',));parser.feed(chunk)
+                  rows=[e for _,e in parser.read_events() if e.tag in (ns+'url',ns+'sitemap')]
+                  paths=[p.urlsplit(e.findtext(ns+'loc') or '').path for e in rows]
+                  dates=[e.findtext(ns+'lastmod') for e in rows if e.findtext(ns+'lastmod')]
+                  print(name,'entries',len(rows),'article paths',sum('/n/' in x for x in paths),'single segment paths',sum(x.count('/')==1 for x in paths),'lastmod count',len(dates),'min',min(dates,default='none'),'max',max(dates,default='none'))
+                  print(name,'sample path patterns',sorted({('article' if '/n/' in x else 'root' if x=='/' else 'single' if x.count('/')==1 else 'other') for x in paths}))
+              except Exception as e:print(name,'failed',type(e).__name__,str(e));raise
+          PY
