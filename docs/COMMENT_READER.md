@@ -42,6 +42,11 @@ python engine/comment_reader.py < /path/to/authorized-pages.json > /tmp/royal-pu
 python -m unittest discover -s engine -p 'test_*.py'
 # 任意。Playwright と Chromium のある環境で外部通信を模擬
 python tests/calendar_smoke.py
+# 任意。隣に nero_comment_reader を配置した環境で Node.js 24 を使用
+node tests/comment_reader_contract.mjs
 ```
 
 既存 main の[実行ログ](https://github.com/neronote100/ROYAL_ORIGIN/actions/runs/48930738008)と Pages・Worker のカタログは城下町44人、同期8人、新人候補1人、待ち39件。12月12日13時30分頃の公開タグRSS実測は25件（12:57:48〜13:26:32 JST）、画像URLあり25件。コピーへの適用で待ち47件、同一データの再適用で増加なし。移行日12件を消費済みのため本人照会は追加していない。Comment Reader 本体を用いた模擬2ページ50件と実RSSの計測は別の検証であり、実検索50件は未達。
+
+
+公開確認では Pages の HTML・カタログと Worker の /health・/catalog・/debuts が HTTP 200。Python 標準クライアントでの再確認中に Worker へのリクエストで HTTP 403 が一度発生した。原因は未特定。公開ページを Chromium で確認した際は Worker の /catalog が HTTP 200 で、読み込んだ JSON は main と一致した。画像リクエストはこの確認では無効にした。

@@ -12,6 +12,13 @@ from snapshots import FORMAT, LIMIT, TAG, article_key, instant, public_item, sna
 def convert(bundle):
     if not isinstance(bundle, dict) or not isinstance(bundle.get('pages'), list):
         raise ValueError('missing pages')
+    if (
+        bundle.get('partial')
+        or bundle.get('cancelled')
+        or bundle.get('includeLiked', True) is not True
+        or bundle.get('order', 'new') != 'new'
+    ):
+        raise ValueError('incomplete or filtered input')
     result = dict(
         format=FORMAT,
         source='comment_reader',
@@ -25,6 +32,9 @@ def convert(bundle):
             not isinstance(page, dict)
             or page.get('ok', True) is not True
             or page.get('partial')
+            or page.get('cancelled')
+            or page.get('includeLiked', True) is not True
+            or page.get('order', 'new') != 'new'
             or page.get('sourceType') != 'hashtag'
             or page.get('source') != '#' + TAG
             or page.get('page') != number

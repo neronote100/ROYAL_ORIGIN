@@ -100,6 +100,18 @@ class SnapshotTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             convert(self.bundle)
 
+    def test_filtered_or_cancelled_bundle(self):
+        for flag in (
+            dict(cancelled=True),
+            dict(partial=True),
+            dict(order='popular'),
+            dict(includeLiked=False),
+        ):
+            with self.subTest(flag=flag), self.assertRaises(ValueError):
+                convert({**self.bundle, **flag})
+            with self.subTest(flag=flag), self.assertRaises(ValueError):
+                convert({**self.bundle, 'pages': [{**page(1, range(5), None), **flag}]})
+
     def test_exhausted_feed(self):
         self.bundle['pages'] = [page(1, range(5), None)]
         self.assertEqual(len(convert(self.bundle)['items']), 5)
