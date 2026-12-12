@@ -1,0 +1,56 @@
+name: Credit-free historical source feasibility
+on:
+  push:
+    branches: ['research/credit-free-history']
+    paths: ['.github/workflows/credit-free-history.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect only advertised sitemap index and two article shards
+        run: |
+          PYTHONPATH=engine python - <<'PY'
+          import datetime as dt, json, gzip, io, xml.etree.ElementTree as ET, urllib.parse as p
+          from collections import Counter
+          from daily import JST, fetch, get, rules_for, delayed, Halt, ARTICLE
+          data=json.load(open('site/data/catalog.json')); state=json.load(open('engine/debut_state.json'))
+          now=dt.datetime.now(JST);today=now.date().isoformat()
+          if delayed(data,now) or (state.get('last_day')==today and state.get('halted')) or (data.get('daily',{}).get('last_day')==today and data['daily'].get('stopped')):
+              print('PROBE STOP: existing access stop');raise SystemExit(0)
+          ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          known={r['url'] for r in data['sync_candidates']}
+          days={r['date'] for r in data['records']}
+          def parse(url, rules):
+              if p.urlsplit(url).hostname!='note.com':raise ValueError('unexpected sitemap host')
+              raw=get(url,rules,2_000_000)
+              with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:body=f.read(16_000_001)
+              if len(body)>16_000_000:raise ValueError('decompression cap')
+              return ET.fromstring(body)
+          try:
+              lines=fetch('https://note.com/robots.txt',200000).decode().splitlines()
+              rules=rules_for(lines)
+              if not rules:raise Halt('robots rules unavailable')
+              urls=[s.split(':',1)[1].strip() for s in lines if s.lower().startswith('sitemap:')]
+              if len(urls)!=1:raise ValueError('ambiguous sitemap')
+              root=parse(urls[0],rules)
+              if root.tag!=ns+'sitemapindex':raise ValueError('unexpected root')
+              shards=[e.findtext(ns+'loc') for e in root if e.findtext(ns+'loc') and p.urlsplit(e.findtext(ns+'loc')).path.rsplit('/',1)[-1].startswith('notes')]
+              print('INDEX',json.dumps({'advertised_shards':len(shards),'sample_shards':min(2,len(shards))}))
+              total=0; matched=set(); hints=0; sampled=0
+              for url in dict.fromkeys(shards[:1]+shards[-1:]):
+                  root=parse(url,rules)
+                  if root.tag!=ns+'urlset':raise ValueError('unexpected shard root')
+                  rows=[e for e in root if ARTICLE.fullmatch(e.findtext(ns+'loc') or '')]
+                  # Source extraction is independent of the benchmark; compare only afterwards.
+                  found={e.findtext(ns+'loc') for e in rows}
+                  stamps=[e.findtext(ns+'lastmod') for e in rows if e.findtext(ns+'lastmod')]
+                  hint=sum(s[:10] in days for s in stamps)
+                  hits=found & known;matched.update(hits);total+=len(found);hints+=hint;sampled+=1
+                  print('SHARD',json.dumps({'name':p.urlsplit(url).path.rsplit('/',1)[-1],'article_urls':len(found),'lastmod_min':min(stamps,default=None),'lastmod_max':max(stamps,default=None),'target_lastmod_hints':hint,'known_url_matches':len(hits),'fields':sorted({c.tag.split('}')[-1] for e in rows for c in e})},ensure_ascii=False))
+              print('HISTORY RESULT',json.dumps({'sampled_shards':sampled,'article_urls':total,'known_url_matches':len(matched),'baseline':len(known),'target_lastmod_hints':hints,'verified_publication_dates':0,'note_article_requests':0,'catalog_writes':0}))
+          except Halt as e:print('PROBE STOP',str(e))
+          PY
