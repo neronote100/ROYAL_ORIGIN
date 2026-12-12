@@ -12,7 +12,7 @@ jobs:
       - name: Verify actual deployed assets without database writes
         run: |
           python - <<'PY'
-          import urllib.request as u, json, struct, re, time
+          import urllib.request as u, json, struct, re, time, hashlib
           from html.parser import HTMLParser
           base='https://royal-origin-api.nero-prince.workers.dev'
           def get(path):
@@ -23,21 +23,27 @@ jobs:
               def handle_starttag(self,tag,attrs):
                   a=dict(attrs)
                   if tag=='meta' and a.get('property'):self.meta[a['property']]=a.get('content')
-          for i in range(3):
+          for i in range(8):
               status,ctype,body=get('/')
               p=Meta();p.feed(body.decode())
-              if p.meta.get('og:image','').endswith('/ogp-v1.png'):break
-              if i<2:time.sleep(5)
+              if p.meta.get('og:image','').endswith('/ogp-v2.png'):break
+              if i<7:time.sleep(5)
           assert status==200 and p.meta.get('og:title')=='noteデビューカレンダー🌙｜記念日で、繋がろう。'
-          assert p.meta['og:image']==base+'/ogp-v1.png'
+          assert p.meta['og:image']==base+'/ogp-v2.png'
           print('LIVE OGP METADATA',json.dumps(p.meta,ensure_ascii=False))
-          for name,w,h in [('ogp-v1.png',1200,630),('icon-192.png',192,192),('icon-512.png',512,512),('icon-maskable.png',512,512),('apple-touch-icon.png',180,180)]:
+          for name,w,h in [('ogp-v2.png',1200,630),('icon-192-v2.png',192,192),('icon-512-v2.png',512,512),('icon-maskable-v2.png',512,512),('apple-touch-icon-v2.png',180,180)]:
               status,ctype,data=get('/'+name)
               assert status==200 and ctype.startswith('image/png') and struct.unpack('>II',data[16:24])==(w,h)
+              expected={'ogp-v2.png':'20563fdc6a47d20b6654682538b5e83836dbb3607f712e287ed47b16d59af370','icon-192-v2.png':'02f3870ba0350e94515f61608883586bde87f816619cfcb4821b56469f4cf253','icon-512-v2.png':'d1f5ddd08d4bf9307704611f67882b80af2bf403bab7c5d5afe8c8bd85c0252c','icon-maskable-v2.png':'512f83e6f4a0bfb7b2a351b4b8bae26dc4440d12ce045a141fad5fc4bcb90cf0','apple-touch-icon-v2.png':'642aee11f0a9b7ee44dc95c4b876218a69e935f11e350bb7df47d95b8eea0a15'}
+              assert hashlib.sha256(data).hexdigest()==expected[name],name
               print('LIVE PNG',name,status,ctype,w,h,len(data))
           status,ctype,data=get('/manifest.webmanifest');m=json.loads(data)
           assert status==200 and m['display']=='standalone' and m['name']=='noteデビューカレンダー🌙'
+          assert {i['src'] for i in m['icons']}=={'/icon-192-v2.png','/icon-512-v2.png','/icon-maskable-v2.png'}
           print('LIVE MANIFEST',status,ctype,m['name'])
+          status,ctype,data=get('/welcome-banner.webp')
+          assert status==200 and ctype.startswith('image/webp') and hashlib.sha256(data).hexdigest()=='55ffe08bebc831d315e452ecb73a1fc8f4fa456542e43dde3fc798f33e8d4bc6'
+          print('LIVE WELCOME BANNER',status,ctype,len(data))
           status,ctype,data=get('/sw.js');assert status==200 and b'serviceWorker' not in data and b'clients.claim' in data
           print('LIVE SW',status,ctype)
           status,ctype,data=get('/birthdays/calendar');d=json.loads(data);assert status==200 and isinstance(d['total'],int)
