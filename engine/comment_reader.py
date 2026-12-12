@@ -6,6 +6,7 @@ Run locally on stdin. No network, file uploads, event checks or raw page storage
 import json
 import sys
 
+from previous import index_articles
 from snapshots import FORMAT, LIMIT, TAG, article_key, instant, public_item, snapshot
 
 
@@ -60,6 +61,22 @@ def convert(bundle):
                 raise ValueError('article key mismatch')
             result['items'].append(item)
         if len(result['items']) == LIMIT or page['nextPage'] is None:
+            # Optional, already obtained creator index. Never fetch comments or details.
+            creators = bundle.get('creatorArticles', [])
+            if not isinstance(creators, list):
+                raise ValueError('invalid creator index')
+            prior = index_articles(creators)
+            # The tag list can itself demonstrate a previous post, even if no
+            # creator index was supplied. A missing hit always means unknown.
+            listed = index_articles(
+                dict(key=article_key(row['url']), url=row['url'], publishedAt=row['publishAt'])
+                for row in result['items']
+            )
+            for item in result['items']:
+                identity = item['url'], item['publishAt']
+                witness = prior.get(identity) or listed.get(identity)
+                if witness:
+                    item['previousArticle'] = witness
             snapshot(result)
             return result
         if str(page['nextPage']) != str(number + 1):

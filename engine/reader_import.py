@@ -5,7 +5,7 @@ import hashlib
 import json
 import os
 
-from debut import JST, PATH, ROOT, STATE, candidates, known_older, save
+from debut import JST, PATH, ROOT, STATE, candidates, index_queue, known_older, save
 from snapshots import article_key, measure, snapshot
 
 
@@ -16,7 +16,8 @@ def merge_exports(state, data, files, today, exclude):
     registered = data.get('debuts', []) + data.get('sync_candidates', []) + data.get('records', [])
     accepted = {r['id'] for r in registered}
     done.update(article_key(r['url']) for r in registered if r.get('url'))
-    seen = state.get('observed', {})
+    seen = dict(state.get('observed', {}))
+    index_queue(seen, queue, today)
     processed = set(state.get('reader_import_hashes', []))
     stats = dict(files=0, rows=0, new=0, duplicate=0, excluded=0, invalid=0)
     imported_at = dt.datetime.now(JST).isoformat(timespec='seconds')
@@ -55,6 +56,12 @@ def merge_exports(state, data, files, today, exclude):
                 item = by_key[key]
                 if item['url'] != url:
                     continue
+                if (
+                    x.get('reported_previous')
+                    and not item.get('trusted_tag')
+                    and item.get('published_at') == x['published_at']
+                ):
+                    item['reported_previous'] = x['reported_previous']
                 item['reader_reported'] = True
                 item['reader_sources'] = sorted(set(item.get('reader_sources', [])) | {source})
                 if not item.get('thumbnail'):

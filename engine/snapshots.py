@@ -78,6 +78,19 @@ def snapshot(payload):
         raise ValueError('ambiguous raw window')
     captured = instant(payload['capturedAt']) if 'capturedAt' in payload else None
     rows = [public_item(row) for row in items[:LIMIT]]
+    if source == 'comment_reader':
+        for raw, row in zip(items, rows):
+            before = raw.get('previousArticle')
+            if before is None:
+                continue
+            url = before.get('url') if isinstance(before, dict) else None
+            match = isinstance(url, str) and ARTICLE.fullmatch(url)
+            if not match or match[1] != row['urlname'] or url == row['url']:
+                raise ValueError('invalid previous article')
+            published = instant(before.get('publishAt'))
+            if published >= row['publishAt']:
+                raise ValueError('previous article is not earlier')
+            row['previousArticle'] = dict(url=url, publishAt=published)
     if captured and any(row['publishAt'] > captured for row in rows):
         raise ValueError('article newer than snapshot')
     if payload.get('order') == 'new' and any(

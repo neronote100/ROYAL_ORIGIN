@@ -50,3 +50,27 @@ node tests/comment_reader_contract.mjs
 
 
 公開確認では Pages の HTML・カタログと Worker の /health・/catalog・/debuts が HTTP 200。Python 標準クライアントでの再確認中に Worker へのリクエストで HTTP 403 が一度発生した。原因は未特定。公開ページを Chromium で確認した際は Worker の /catalog が HTTP 200 で、読み込んだ JSON は main と一致した。画像リクエストはこの確認では無効にした。
+
+## 記事一覧から先行投稿の有無を判断する
+
+[Comment Reader の creatorArticles](https://github.com/neronote100/nero_comment_reader/blob/e297893/scripts/sync-comments.mjs#L89-L118) と [fetchCreatorArticlesLive](https://github.com/neronote100/nero_comment_reader/blob/e297893/mcp/worker.js#L409-L435) が使う記事キー、記事URL、公開日時の3項目を流用する。投稿者IDは記事URLから確認する。既存の取得処理は王子の投稿を対象としており、任意の人の投稿履歴は提供していない。対象を広げるための認証や内部API呼び出しは行わない。
+
+変換元の JSON に、利用許可のある取得済みの投稿者別一覧があれば、任意の `creatorArticles` として加えられる。上の例に追加する場合の形式は次の通り。
+
+```json
+{"creatorArticles":[
+  {"key":"nabcdef","url":"https://note.com/example/n/nabcdef","publishedAt":"2026-12-12T12:34:56+09:00"},
+  {"key":"nabcdee","url":"https://note.com/example/n/nabcdee","publishedAt":"2026-12-11T11:30:00+09:00"}
+]}
+```
+
+対象自身のURLと公開日時が一致し、同じ投稿者の別記事がそれより前にあるときだけ、観測範囲内の先行記事のURLと日時を `previousArticle` として添える。提供一覧は保留理由 `reported_older` に使い、永久除外の根拠にはしない。投稿者別一覧がなければ、タグ一覧内で同じ確認を行う。抜けのある一覧では、直前の記事を特定できなくても先行投稿の存在を判断できる。本文、プレビュー、コメント、スキ情報は判定と出力に使わない。
+
+定期処理では検証待ちの公式タグRSSと過去の観測を投稿者ごとに突き合わせ、先行投稿が確認できた記事を本人RSS照会の前に除外する。旧記録で秒が不明な場合は同じ分の順序を決めない。先行記事が見当たらないだけなら未確認とし、本人RSSの照合が成功した場合だけ「公開RSS内になし」とする。削除・非公開を含む全履歴は判断できない。
+
+```sh
+# 保存済みの検証待ちと登録済み新人候補から端末内で作成。通信・状態変更なし
+python engine/previous_report.py > /tmp/royal-origin-previous.csv
+```
+
+12月12日の再検証で、保存済みの検証待ち39件から先行投稿あり14件を抽出し、残り25件は未確認。登録済み候補1件は本人の公開RSS内で先行投稿なし。同じ実測タグRSS25件を前節と同じコピーに適用すると、先行記事の照合を追加した結果、検証待ちは47件から33件に減った。本人RSS照会を14回節約したという意味ではない。既存の時間別上限と投稿者別の優先処理は維持する。

@@ -10,6 +10,7 @@ from collections import Counter
 from http.client import HTTPException
 
 from daily import ARTICLE, JST, ROOT, Halt, fetch, get, parse_date, rules_for
+from previous import earlier_observation as known_older, previous_status
 from snapshots import TAG, article_key, image_url, measure, snapshot
 from sync import metadata
 
@@ -136,6 +137,7 @@ def rss_record(rows, x, today):
         tags=[TAG],
         tag_sources=sources,
         creator_rss_count=len(rows),
+        has_previous=previous_status(verdict),
         evidence=f'{label}と本人の公開RSS {len(rows)}件の最古記事が一致。全履歴や削除・非公開記事は確認不可。',
         added=today,
         checked=today,
@@ -153,15 +155,24 @@ def tag_sources(item):
 
 def observe(seen, r, today):
     old = seen.get(r['id'])
-    if not old or stamp(r) < old['stamp']:
-        seen[r['id']] = {'stamp': stamp(r), 'url': r['url'], 'seen': today}
-    else:
+    if (
+        not old
+        or stamp(r) < old['stamp']
+        or (old.get('minute_only') and old['url'] == r['url'] and r.get('published_at'))
+    ):
+        entry = dict(stamp=stamp(r), url=r['url'], seen=today)
+        if not r.get('published_at'):
+            entry['minute_only'] = True
+        seen[r['id']] = entry
+    elif old['url'] == r['url']:
         old['seen'] = today
 
 
-def known_older(seen, x):
-    old = seen.get(x['id'])
-    return bool(old and article_key(old['url']) != article_key(x['url']) and old['stamp'] < stamp(x))
+def index_queue(seen, queue, today):
+    """Older trusted tag captures may predate the observation cache."""
+    for item in queue.values():
+        if item.get('trusted_tag') and seen.get(item['id'], {}).get('url') != item['url']:
+            observe(seen, item, today)
 
 
 def capture(rows, tag, today, oldest, exclude, accepted, done, queue, seen, stats):
@@ -183,7 +194,9 @@ def capture(rows, tag, today, oldest, exclude, accepted, done, queue, seen, stat
         ):
             continue
         if known_older(seen, x):
+            queue.pop(x['url'], None)
             done.add(x['url'])
+            completed.add(key)
             stats['local_older'] += 1
             continue
         old_url = keys.get(key)
@@ -193,8 +206,11 @@ def capture(rows, tag, today, oldest, exclude, accepted, done, queue, seen, stat
         keys[key] = x['url']
         item = queue.setdefault(x['url'], {**x, 'tags': []})
         # Official feed supplies trusted tag evidence and metadata for old queue entries.
-        if not item.get('trusted_tag') or item.get('published_at') != x.get('published_at'):
+        if item.get('hold', {}).get('reason') in ('reported_older', 'tag_unverified') or (
+            item.get('published_at') and item['published_at'] != x.get('published_at')
+        ):
             item.pop('hold', None)
+        item.pop('reported_previous', None)
         item.update(x, tags=[tag], trusted_tag=True)
         stats['captured'] += 1
 
@@ -248,7 +264,7 @@ def candidates(source, items, today):
         day, clock = parse_date(published)
         if not START <= day <= today or not intro(row['name'], [TAG]):
             continue
-        result.setdefault(
+        candidate = result.setdefault(
             article_key(row['url']),
             dict(
                 id=row['urlname'],
@@ -264,6 +280,12 @@ def candidates(source, items, today):
                 reader_sources=[source],
             ),
         )
+        if (
+            row.get('previousArticle')
+            and candidate['url'] == row['url']
+            and candidate['published_at'] == published
+        ):
+            candidate['reported_previous'] = row['previousArticle']
     return list(result.values())
 
 
@@ -292,6 +314,10 @@ def verification_order(queue, now):
     for item in queue.values():
         if not tag_sources(item):
             item.setdefault('hold', dict(reason='tag_unverified', since=today))
+            continue
+        if item.get('reported_previous') and not item.get('trusted_tag'):
+            # Supplied lists are hints only. Never move these URLs to done.
+            item.setdefault('hold', dict(reason='reported_older', since=today))
             continue
         hold = item.get('hold')
         if hold and (not hold.get('retry_on') or hold['retry_on'] > today):
@@ -375,6 +401,7 @@ def main(checkpoint=None):
     for url in expired:
         queue.pop(url, None)
     stats['expired'] = len(expired)
+    index_queue(seen, queue, today)
     print('DEBUT capture phase', slot, flush=True)
     try:
         rules = rules_for(fetch('https://note.com/robots.txt', 200_000).decode().splitlines())
