@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T09:34+09:00",
-  "note": "城下町の初期調査対象を登録。参考日は過去の観測記事であり、初投稿日ではありません。",
+  "updated": "2026-12-12T09:58+09:00",
+  "note": "日次収集：タグRSS 3/3、城下町調査 12件、一般候補調査 5件",
   "backfill_cursor": "2026-08-25",
   "records": [
     {
@@ -92,6 +92,17 @@
       "royal": false
     },
     {
+      "id": "hurry_room",
+      "name": "ハリー🦔",
+      "date": "2026-08-25",
+      "time": "20:00",
+      "status": "self_reported",
+      "url": "https://note.com/hurry_room/n/n5e47d108e965",
+      "source": "public_self_report",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
       "id": "baseball_1415",
       "name": "ゆーた",
       "date": "2026-08-25",
@@ -114,18 +125,233 @@
       "royal": false
     },
     {
-      "id": "hurry_room",
-      "name": "ハリー🦔",
-      "date": "2026-08-25",
-      "time": "20:00",
-      "status": "self_reported",
-      "url": "https://note.com/hurry_room/n/n5e47d108e965",
-      "source": "public_self_report",
+      "id": "galatea_note",
+      "name": "がらてあ",
+      "date": "2026-11-12",
+      "time": "15:32",
+      "url": "https://note.com/galatea_note/n/n5c3cf14da147",
+      "status": "candidate",
+      "source": "daily_rss",
       "added": "2026-12-12",
       "royal": true
+    },
+    {
+      "id": "aiby_masuhiyo",
+      "name": "あいびより。",
+      "date": "2026-12-02",
+      "time": "12:31",
+      "url": "https://note.com/aiby_masuhiyo/n/ne8a995465ee3",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "annn_disney",
+      "name": "annn_disney",
+      "date": "2026-12-11",
+      "time": "20:15",
+      "url": "https://note.com/annn_disney/n/nc1a8ecd5e686",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "atelier_alc",
+      "name": "atelier_alc",
+      "date": "2026-12-11",
+      "time": "20:40",
+      "url": "https://note.com/atelier_alc/n/n63084feea728",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "long_hound9080",
+      "name": "long_hound9080",
+      "date": "2026-12-11",
+      "time": "20:40",
+      "url": "https://note.com/long_hound9080/n/n854a4b77a535",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "seo_papa",
+      "name": "seo_papa",
+      "date": "2026-12-11",
+      "time": "21:07",
+      "url": "https://note.com/seo_papa/n/na0c48d5a3115",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "ameori_miz0902",
+      "name": "ameori_miz0902",
+      "date": "2026-12-11",
+      "time": "23:31",
+      "url": "https://note.com/ameori_miz0902/n/n99458e7f3b33",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "taiwan_jp14",
+      "name": "taiwan_jp14",
+      "date": "2026-12-12",
+      "time": "06:59",
+      "url": "https://note.com/taiwan_jp14/n/nc55f405757ce",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "gomachan_30s",
+      "name": "gomachan_30s",
+      "date": "2026-12-12",
+      "time": "09:07",
+      "url": "https://note.com/gomachan_30s/n/n5ba7c760a4ed",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "yamano_naohito",
+      "name": "yamano_naohito",
+      "date": "2026-12-12",
+      "time": "09:11",
+      "url": "https://note.com/yamano_naohito/n/naab206c9071e",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "kyosunlab",
+      "name": "kyosunlab",
+      "date": "2026-12-12",
+      "time": "09:13",
+      "url": "https://note.com/kyosunlab/n/nb9e91803ded7",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "kktakora",
+      "name": "kktakora",
+      "date": "2026-12-12",
+      "time": "09:23",
+      "url": "https://note.com/kktakora/n/n54a22ccd4f10",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "yutaosanai",
+      "name": "yutaosanai",
+      "date": "2026-12-12",
+      "time": "09:35",
+      "url": "https://note.com/yutaosanai/n/ne4e3e7922422",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "clever_laelia812",
+      "name": "clever_laelia812",
+      "date": "2026-12-12",
+      "time": "09:37",
+      "url": "https://note.com/clever_laelia812/n/nb3eef0226f57",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "lilyyy7811",
+      "name": "lilyyy7811",
+      "date": "2026-12-12",
+      "time": "09:40",
+      "url": "https://note.com/lilyyy7811/n/n96391bcf5f9b",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "chimako_note",
+      "name": "chimako_note",
+      "date": "2026-12-12",
+      "time": "09:41",
+      "url": "https://note.com/chimako_note/n/ne52265d4fd47",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "machiko2515",
+      "name": "machiko2515",
+      "date": "2026-12-12",
+      "time": "09:41",
+      "url": "https://note.com/machiko2515/n/n12202e73babf",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "yuru_tech_h",
+      "name": "yuru_tech_h",
+      "date": "2026-12-12",
+      "time": "09:48",
+      "url": "https://note.com/yuru_tech_h/n/naf2e3f873f35",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "kawagoetsuvasa",
+      "name": "kawagoetsuvasa",
+      "date": "2026-12-12",
+      "time": "09:53",
+      "url": "https://note.com/kawagoetsuvasa/n/n8b848761ae32",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "nagi_life_story",
+      "name": "nagi_life_story",
+      "date": "2026-12-12",
+      "time": "09:54",
+      "url": "https://note.com/nagi_life_story/n/n9da75737458e",
+      "status": "candidate",
+      "source": "daily_rss",
+      "added": "2026-12-12",
+      "royal": false
     }
   ],
   "history": [
+    {
+      "at": "2026-12-12T09:58+09:00",
+      "added": 20,
+      "status": "日次収集：タグRSS 3/3、城下町調査 12件、一般候補調査 5件",
+      "limited": true
+    },
     {
       "at": "2026-12-12T09:34+09:00",
       "added": 0,
@@ -150,84 +376,84 @@
       "name": "KANU",
       "observed_date": "2026-09-25",
       "observed_url": "https://note.com/kanu2434/n/n86485a3866c5",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "gifted_owl2148",
       "name": "こじまる",
       "observed_date": "2026-10-22",
       "observed_url": "https://note.com/gifted_owl2148/n/n0bd52b61c0ff",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "fukurai_mone",
       "name": "福来モネ",
       "observed_date": "2026-09-22",
       "observed_url": "https://note.com/fukurai_mone/n/n5cd33805f563",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "aiby_masuhiyo",
       "name": "あいびより。",
       "observed_date": "2026-11-21",
       "observed_url": "https://note.com/aiby_masuhiyo/n/n5e8139a69812",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "akari_seaart",
       "name": "赤髪のあかり",
       "observed_date": "2026-11-30",
       "observed_url": "https://note.com/akari_seaart/n/n6aeaa8eb35c6",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "sharotto",
       "name": "シャーロット",
       "observed_date": "2026-10-10",
       "observed_url": "https://note.com/sharotto/n/n8dc89e1f2109",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "ojisan_chinpan",
       "name": "ちんぱん",
       "observed_date": "2026-11-01",
       "observed_url": "https://note.com/ojisan_chinpan/n/n8b26ee33341b",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "digital_sashimi",
       "name": "デジさしみ",
       "observed_date": "2026-11-25",
       "observed_url": "https://note.com/digital_sashimi/n/n6450169e0595",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "galatea_note",
       "name": "がらてあ",
       "observed_date": "2026-11-05",
       "observed_url": "https://note.com/galatea_note/n/n453499ad9d07",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "fcs_homecenter",
       "name": "伊藤ポップ",
       "observed_date": "2026-11-22",
       "observed_url": "https://note.com/fcs_homecenter/n/n719f0492e45f",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "lithe_murre6431",
       "name": "花乃",
       "observed_date": "2026-10-03",
       "observed_url": "https://note.com/lithe_murre6431/n/n9298a9696548",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "hono9556",
       "name": "Hono",
       "observed_date": "2026-11-21",
       "observed_url": "https://note.com/hono9556/n/n3e5ed78debae",
-      "status": "pending"
+      "status": "needs_manual"
     },
     {
       "id": "kuromame_tsumugi",
@@ -665,9 +891,30 @@
     }
   ],
   "daily": {
-    "last_day": null,
-    "member_checked": [],
-    "shard_cursor": 0,
-    "seen": []
+    "last_day": "2026-12-12",
+    "member_checked": [
+      "aiby_masuhiyo",
+      "akari_seaart",
+      "digital_sashimi",
+      "fcs_homecenter",
+      "fukurai_mone",
+      "galatea_note",
+      "gifted_owl2148",
+      "hono9556",
+      "kanu2434",
+      "lithe_murre6431",
+      "ojisan_chinpan",
+      "sharotto"
+    ],
+    "shard_cursor": 1,
+    "seen": [
+      "jazzy_turtle9269",
+      "konshanpapa",
+      "lively_lily8708",
+      "medfoodculture",
+      "tommill8"
+    ],
+    "last_attempts": 17,
+    "stopped": false
   }
 }
