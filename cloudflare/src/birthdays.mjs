@@ -46,14 +46,20 @@ export function createWorker(resolveArticle=lookup){return {async fetch(req,env)
    const target=parseArticle(v.article_url);
    if(!target||v.consent!==true)return json({error:'invalid_input'},400);
    const id=target.id;
-   if(await env.BIRTHDAYS.prepare('SELECT id FROM birthdays WHERE id=? OR article_key=?').bind(id,target.key).first())return json({error:'already_registered'},409);
+   const existing=await env.BIRTHDAYS.prepare('SELECT id,name,month,day,article_url,article_key,source,manage_hash FROM birthdays WHERE id=?').bind(id).first();
+   if(await env.BIRTHDAYS.prepare('SELECT id FROM birthdays WHERE article_key=? AND id<>?').bind(target.key,id).first())return json({error:'article_conflict'},409);
+   const conflict=()=>json({error:'confirm_replace',current:existing?{id:existing.id,name:existing.name,month:existing.month,day:existing.day,article_url:existing.article_url}:null},409);
+   if(existing&&(v.replace!==true||v.previous_article_url!==existing.article_url))return conflict();
+   if(!existing&&v.replace===true)return conflict();
    let entry;try{entry=await resolveArticle(target,env.BIRTHDAYS)}catch(e){return lookupError(e,json)}
    const {month:m,day:d,name}=entry;if(!valid(m,d))return json({error:'date_unavailable'},422);
    const secret=code(),hash=await digest(secret);
-   try{const r=await env.BIRTHDAYS.prepare("INSERT INTO birthdays(id,name,month,day,source,article_url,article_key,manage_hash) VALUES(?,?,?,?,'self',?,?,?) ON CONFLICT DO NOTHING").bind(id,name,m,d,target.url,target.key,hash).run();
-    if(!r.meta.changes)return json({error:'already_registered'},409);
+   try{const r=existing
+     ?await env.BIRTHDAYS.prepare("UPDATE birthdays SET name=?,month=?,day=?,source='self',article_url=?,article_key=?,manage_hash=? WHERE id=? AND article_url=? AND manage_hash IS ?").bind(name,m,d,target.url,target.key,hash,id,existing.article_url,existing.manage_hash).run()
+     :await env.BIRTHDAYS.prepare("INSERT INTO birthdays(id,name,month,day,source,article_url,article_key,manage_hash) VALUES(?,?,?,?,'self',?,?,?) ON CONFLICT DO NOTHING").bind(id,name,m,d,target.url,target.key,hash).run();
+    if(!r.meta.changes)return json({error:'registration_changed'},409);
    }catch(e){if(String(e).includes('daily registration limit'))return json({error:'daily_limit'},429);throw e}
-   return json({id,month:m,day:d,article_url:target.url,manage_code:secret},201);
+   return json({id,month:m,day:d,article_url:target.url,manage_code:secret,replaced:!!existing},existing?200:201);
   }
   const match=path.match(/^\/birthdays\/([A-Za-z0-9_]{1,64})$/);
   if(match&&['PATCH','DELETE'].includes(req.method)){

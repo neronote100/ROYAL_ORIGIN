@@ -16,8 +16,17 @@ def api(route):
         c=Counter((r['month'],r['day']) for r in records)
         body=dict(schema=1,total=len(records),days=[dict(month=m,day=d,count=k,town=k) for (m,d),k in c.items()])
     elif route.request.method=='POST':
-        records.append(dict(id='sample',name='sample',month=8,day=25,source='self',article_url='https://note.com/sample/n/nabcdef123456'))
-        body=dict(id='sample',month=8,day=25,article_url=records[-1]['article_url'],manage_code='a'*64)
+        v=route.request.post_data_json
+        id=v['article_url'].split('/')[3]
+        existing=next((r for r in records if r['id']==id),None)
+        if existing and not v.get('replace'):
+            route.fulfill(status=409,content_type='application/json',body=json.dumps(dict(error='confirm_replace',current=existing)))
+            return
+        if existing:
+            existing.update(month=8,day=25,source='self',article_url=v['article_url'])
+        else:
+            records.append(dict(id=id,name=id,month=8,day=25,source='self',article_url=v['article_url']))
+        body=dict(id=id,month=8,day=25,article_url=v['article_url'],manage_code='a'*64,replaced=bool(existing))
     else:
         rr=[r for r in records if r['month']==int(q.get('month',[8])[0]) and r['day']==int(q.get('day',[25])[0])]
         body=dict(schema=1,total=len(rr),records=rr,page=0)
@@ -47,6 +56,16 @@ with sync_playwright() as p:
     page.locator('#registerButton').click()
     page.wait_for_function("document.getElementById('manageCode').value.length===64")
     page.wait_for_function("document.getElementById('total').textContent==='45'")
+    page.locator('#profile').fill('https://note.com/hono9556/n/nabcdef123457')
+    page.once('dialog',lambda dialog:dialog.dismiss())
+    page.locator('#registerButton').click()
+    page.wait_for_function("document.getElementById('registerMessage').textContent.includes('キャンセル')")
+    assert next(r for r in records if r['id']=='hono9556')['source']=='town'
+    page.once('dialog',lambda dialog:dialog.accept())
+    page.locator('#registerButton').click()
+    page.wait_for_function("document.getElementById('registerMessage').textContent.includes('変更しました')")
+    assert next(r for r in records if r['id']=='hono9556')['source']=='self'
+    assert len(records)==45
     page.close()
     page=browser.new_page()
     page.route('**/birthdays**',lambda r:r.abort())
