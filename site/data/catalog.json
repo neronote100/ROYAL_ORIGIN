@@ -1,10 +1,29 @@
 {
   "updated": "2026-12-12T09:58+09:00",
-  "note": "2026年12月12日指定の公開メンバー43アカウント限定。一般発掘停止。初投稿日未確定の参考日は区別しています。",
+  "note": "指定メンバー43アカウント＋王子の44アカウント限定。一般発掘停止。",
   "backfill_cursor": "2026-08-25",
-  "records": [],
+  "records": [
+    {
+      "id": "nero_notelover",
+      "name": "ネロ🌙",
+      "date": "2026-08-25",
+      "time": "05:16",
+      "status": "self_reported",
+      "url": "https://note.com/nero_notelover/n/ne4843208abbe",
+      "source": "public_search",
+      "added": "2026-12-12",
+      "royal": true
+    }
+  ],
   "history": [],
   "royal_members": [
+    {
+      "id": "nero_notelover",
+      "name": "ネロ🌙",
+      "observed_date": "2026-08-25",
+      "observed_url": "https://note.com/nero_notelover/n/ne4843208abbe",
+      "status": "candidate_found"
+    },
     {
       "id": "wise_rat6355",
       "name": "雪綴ゆき",
@@ -308,5 +327,5 @@
     "last_attempts": 0,
     "stopped": false
   },
-  "scope": "members_20261212"
+  "scope": "members_20261212_v2"
 }
