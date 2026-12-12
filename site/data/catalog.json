@@ -1,8 +1,68 @@
 {
   "updated": "2026-12-12T09:58+09:00",
-  "note": "指定メンバー43アカウント＋王子の44アカウント限定。一般発掘停止。",
+  "note": "指定44アカウント限定。公開記事の手動調査で初投稿日・開始日候補を12人追加。本人申告と候補を区別。",
   "backfill_cursor": "2026-08-25",
   "records": [
+    {
+      "id": "digital_sashimi",
+      "name": "デジさしみ",
+      "date": "2025-08-25",
+      "time": "02:15",
+      "status": "candidate",
+      "url": "https://note.com/digital_sashimi/n/n94d1b77fa2e5",
+      "source": "manual_public_research",
+      "evidence": "古い自己紹介記事。最古の投稿であることは未確認",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "wise_rat6355",
+      "name": "雪綴ゆき",
+      "date": "2025-08-31",
+      "time": "",
+      "status": "self_reported",
+      "url": "https://note.com/wise_rat6355/n/na10dd42233e9",
+      "source": "manual_public_research",
+      "evidence": "本人の一周年記事に記載された開始日",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "ai_08creator",
+      "name": "茉白トキ",
+      "date": "2025-09-04",
+      "time": "20:30",
+      "status": "candidate",
+      "url": "https://note.com/ai_08creator/n/n5e28a99aa2d2",
+      "source": "manual_public_research",
+      "evidence": "自己紹介記事で当日から発信開始を表明",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "yokayoka5103",
+      "name": "まるよか",
+      "date": "2025-09-10",
+      "time": "20:10",
+      "status": "self_reported",
+      "url": "https://note.com/yokayoka5103/n/n19223d843b5a",
+      "source": "manual_public_research",
+      "evidence": "本人が最初の記事の投稿日・時刻を回顧",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "aiby_masuhiyo",
+      "name": "あいびより。",
+      "date": "2025-10-06",
+      "time": "",
+      "status": "self_reported",
+      "url": "https://note.com/aiby_masuhiyo/n/n2a563f661e20",
+      "source": "manual_public_research",
+      "evidence": "本人の一周年記事による活動開始日。初投稿原文は未確認",
+      "added": "2026-12-12",
+      "royal": true
+    },
     {
       "id": "nero_notelover",
       "name": "ネロ🌙",
@@ -13,9 +73,104 @@
       "source": "public_search",
       "added": "2026-12-12",
       "royal": true
+    },
+    {
+      "id": "lazyreiji1228",
+      "name": "イズミ",
+      "date": "2026-08-25",
+      "time": "21:25",
+      "status": "candidate",
+      "url": "https://note.com/lazyreiji1228/n/n9cbf9c97d1f3",
+      "source": "manual_public_research",
+      "evidence": "現アカウントのはじめてのnote。過去の別活動と区別",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "hip_badger4262",
+      "name": "ウタ",
+      "date": "2026-08-27",
+      "time": "",
+      "status": "candidate",
+      "url": "https://note.com/kanu2434/n/n71a7755d96d8",
+      "source": "manual_public_research",
+      "evidence": "KANU本人がウタとの同日初投稿を明記。ウタ本人の初投稿URLは未確認",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "kanu2434",
+      "name": "KANU",
+      "date": "2026-08-27",
+      "time": "21:19",
+      "status": "self_reported",
+      "url": "https://note.com/kanu2434/n/nb060657794b8",
+      "source": "manual_public_research",
+      "evidence": "本人の同期探し記事で初投稿日を明記",
+      "evidence_url": "https://note.com/kanu2434/n/n71a7755d96d8",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "nori_mochi2026",
+      "name": "のりもち",
+      "date": "2026-08-31",
+      "time": "",
+      "status": "self_reported",
+      "url": "https://note.com/nori_mochi2026/n/n74857eab9327",
+      "source": "manual_public_research",
+      "evidence": "本人の一ヶ月振り返りで開始日を明記",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "fukurai_mone",
+      "name": "福来モネ",
+      "date": "2026-08-31",
+      "time": "18:37",
+      "status": "candidate",
+      "url": "https://note.com/fukurai_mone/n/n84ef5a066579",
+      "source": "manual_public_research",
+      "evidence": "初回自己紹介記事。後日の振り返りと整合",
+      "evidence_url": "https://note.com/fukurai_mone/n/nb8d76d0c51e2",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "galatea_note",
+      "name": "がらてあ",
+      "date": "2026-09-05",
+      "time": "11:32",
+      "status": "candidate",
+      "url": "https://note.com/galatea_note/n/nb00dd9c9b776",
+      "source": "manual_public_research",
+      "evidence": "現アカウントの自己紹介。第三者の記事でも開始日を確認",
+      "evidence_url": "https://note.com/akari_seaart/n/n7a64c4ff93fc",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "kuromame_tsumugi",
+      "name": "黒豆つむぎ",
+      "date": "2026-09-19",
+      "time": "",
+      "status": "self_reported",
+      "url": "https://note.com/kuromame_tsumugi/n/nfa7cf8be0d71",
+      "source": "manual_public_research",
+      "evidence": "本人の開始日明記。3日目の記事でも整合",
+      "evidence_url": "https://note.com/kuromame_tsumugi/n/n8f6e477679d4",
+      "added": "2026-12-12",
+      "royal": true
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-12",
+      "added": 12,
+      "status": "指定44アカウント限定。公開記事の手動調査で初投稿日・開始日候補を12人追加。本人申告と候補を区別。",
+      "limited": true
+    }
+  ],
   "royal_members": [
     {
       "id": "nero_notelover",
@@ -29,21 +184,24 @@
       "name": "雪綴ゆき",
       "observed_date": "2026-11-16",
       "observed_url": "https://note.com/wise_rat6355/n/n58497970cd2e",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "sui_ai_drawing",
       "name": "Sui",
       "observed_date": "2026-10-19",
       "observed_url": "https://note.com/sui_ai_drawing/n/nc88546432c9c",
-      "status": "pending"
+      "status": "pending",
+      "start_month": "2025-08",
+      "start_month_url": "https://note.com/sui_ai_drawing/n/n242ec14d1a0c",
+      "research_note": "本人による開始月の明記。日付未確定。"
     },
     {
       "id": "hip_badger4262",
       "name": "ウタ",
       "observed_date": "2026-11-16",
       "observed_url": "https://note.com/hip_badger4262/n/n7a5dba85c9d4",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "kan_mina867",
@@ -55,9 +213,10 @@
     {
       "id": "hono9556",
       "name": "Hono",
-      "observed_date": "2026-11-21",
-      "observed_url": "https://note.com/hono9556/n/n3e5ed78debae",
-      "status": "pending"
+      "observed_date": "2026-08-25",
+      "observed_url": "https://note.com/hono9556/n/n672f42a1b9d2",
+      "status": "pending",
+      "research_note": "2026年8月25日の実験開始記事に2年ぶりの復帰と明記。初投稿日ではない。"
     },
     {
       "id": "fresh_loris1944",
@@ -74,9 +233,9 @@
     {
       "id": "ai_08creator",
       "name": "茉白トキ",
-      "observed_date": "2026-09-15",
-      "observed_url": "https://note.com/ai_08creator/n/nf722481843cb",
-      "status": "pending"
+      "observed_date": "2025-09-04",
+      "observed_url": "https://note.com/ai_08creator/n/n5e28a99aa2d2",
+      "status": "candidate_found"
     },
     {
       "id": "akari_seaart",
@@ -88,16 +247,16 @@
     {
       "id": "kanu2434",
       "name": "KANU",
-      "observed_date": "2026-09-25",
-      "observed_url": "https://note.com/kanu2434/n/n86485a3866c5",
-      "status": "pending"
+      "observed_date": "2026-08-27",
+      "observed_url": "https://note.com/kanu2434/n/nb060657794b8",
+      "status": "candidate_found"
     },
     {
       "id": "aiby_masuhiyo",
       "name": "あいびより。",
       "observed_date": "2026-11-21",
       "observed_url": "https://note.com/aiby_masuhiyo/n/n5e8139a69812",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "lofty_eagle5366",
@@ -130,9 +289,9 @@
     {
       "id": "galatea_note",
       "name": "がらてあ",
-      "observed_date": "2026-11-05",
-      "observed_url": "https://note.com/galatea_note/n/n453499ad9d07",
-      "status": "pending"
+      "observed_date": "2026-09-05",
+      "observed_url": "https://note.com/galatea_note/n/nb00dd9c9b776",
+      "status": "candidate_found"
     },
     {
       "id": "nisetarzan",
@@ -158,9 +317,9 @@
     {
       "id": "digital_sashimi",
       "name": "デジさしみ",
-      "observed_date": "2026-11-25",
-      "observed_url": "https://note.com/digital_sashimi/n/n6450169e0595",
-      "status": "pending"
+      "observed_date": "2025-08-25",
+      "observed_url": "https://note.com/digital_sashimi/n/n94d1b77fa2e5",
+      "status": "candidate_found"
     },
     {
       "id": "juicy_flea5682",
@@ -174,7 +333,7 @@
       "name": "イズミ",
       "observed_date": "2026-08-25",
       "observed_url": "https://note.com/lazyreiji1228/n/n9cbf9c97d1f3",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "yume_suisho",
@@ -247,9 +406,9 @@
     {
       "id": "fukurai_mone",
       "name": "福来モネ",
-      "observed_date": "2026-09-22",
-      "observed_url": "https://note.com/fukurai_mone/n/n5cd33805f563",
-      "status": "pending"
+      "observed_date": "2026-08-31",
+      "observed_url": "https://note.com/fukurai_mone/n/n84ef5a066579",
+      "status": "candidate_found"
     },
     {
       "id": "00irea00",
@@ -298,19 +457,19 @@
       "name": "のりもち",
       "observed_date": "2026-10-27",
       "observed_url": "https://note.com/nori_mochi2026/n/ndb356ce653ce",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "yokayoka5103",
       "name": "まるよか",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "kuromame_tsumugi",
       "name": "黒豆つむぎ",
       "observed_date": "2026-11-11",
       "observed_url": "https://note.com/kuromame_tsumugi/n/n24c7a18445f0",
-      "status": "pending"
+      "status": "candidate_found"
     },
     {
       "id": "okashina_cycle",
