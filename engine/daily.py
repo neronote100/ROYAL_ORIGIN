@@ -62,82 +62,74 @@ def feed(url,rules,today):
                 r=record(link,title,published,'daily_rss',today)
                 if r:yield r
             except (ValueError,TypeError):continue
-def sample_sitemap(rules,cursor,excluded):
-    index=BASE+'/sitemaps/production/note.com/sitemap.xml.gz'
-    import io
-    with gzip.GzipFile(fileobj=io.BytesIO(get(index,rules,500_000))) as z:
-        xml=z.read(1_000_001)
-    if len(xml)>1_000_000:raise ValueError('index too large')
-    root=ET.fromstring(xml)
-    links=[e.findtext(NS+'loc') for e in root]
-    links=[x for x in links if x and p.urlsplit(x).hostname=='note.com' and re.fullmatch(r'notes\d*\.xml\.gz',p.urlsplit(x).path.rsplit('/',1)[-1])]
-    if not links:return [],cursor
-    url=links[cursor%len(links)]
-    # Download at most one published shard; parse only the first 256 KiB.
-    with gzip.GzipFile(fileobj=io.BytesIO(get(url,rules,2_000_000))) as z:chunk=z.read(256*1024)
-    parser=ET.XMLPullParser(events=('end',));parser.feed(chunk)
-    ids=[]
-    for _,e in parser.read_events():
-        if e.tag!=NS+'url':continue
-        match=ARTICLE.fullmatch(e.findtext(NS+'loc') or '')
-        if match and match[1] not in excluded and match[1] not in ids:ids.append(match[1])
-    return ids,cursor+1
+def scope_catalog(data,cfg):
+    ids=set(cfg['allowed_ids'])-set(cfg.get('exclude',[]))
+    data['royal_members']=[m for m in data.get('royal_members',[]) if m['id'] in ids]
+    data['records']=[r for r in data.get('records',[]) if r['id'] in ids]
+    data['daily']['member_checked']=[x for x in data['daily'].get('member_checked',[]) if x in ids]
+    data['daily']['seen']=[]
+    data['scope']=cfg['scope']
+    return ids
+
+def member_feed(id,rules,today):
+    if not re.fullmatch(r'[A-Za-z0-9_]+',id):raise ValueError('invalid ID')
+    root=ET.fromstring(get(BASE+'/'+id+'/rss',rules))
+    if root.tag!='rss':raise ValueError('invalid RSS')
+    rows=[]
+    for item in root.findall('./channel/item'):
+        url=item.findtext('link') or '';m=ARTICLE.fullmatch(url)
+        published=item.findtext('pubDate')
+        if not m or m[1]!=id or not published:continue
+        try:
+            day,clock=parse_date(published)
+            if day<=today:rows.append((day,clock,url,item.findtext('title') or '',published))
+        except (ValueError,TypeError):continue
+    rows.sort()
+    if not rows:return None,None
+    day,clock,url,title,published=rows[0]
+    observed={'observed_date':day,'observed_url':url}
+    return observed,record(url,title,published,'member_rss',today)
+
 def main():
     now=dt.datetime.now(JST);today=now.date().isoformat()
     path=ROOT/'site/data/catalog.json';data=json.loads(path.read_text())
     cfg=json.loads((ROOT/'engine/config.json').read_text());daily=data.setdefault('daily',{})
+    ids=scope_catalog(data,cfg)
     if daily.get('last_day')==today:
         print('Already collected today; no note requests.');return
-    excluded=set(cfg.get('exclude',[]));data['royal_members']=[m for m in data.get('royal_members',[]) if m['id'] not in excluded]
-    checked=set(daily.get('member_checked',[]));seen=set(daily.get('seen',[]));records=data['records'];known={r['id'] for r in records};new=[];errors=[];tag_ok=0;member_attempts=0;discovery_attempts=0;stopped=False
-    crown={m['id']:m for m in data.get('royal_members',[])}
-    print('10% robots and daily budget check',flush=True)
+    checked=set(daily.get('member_checked',[]));records=data['records'];known={r['id'] for r in records};new=[];errors=[];attempts=0;stopped=False
+    crown={m['id']:m for m in data['royal_members']}
+    pending=[m for m in crown.values() if m['id'] in ids and m['id'] not in checked and m['id'] not in known]
+    print('10% scope and daily budget check',flush=True)
     try:
-        lines=fetch(BASE+'/robots.txt',200_000).decode().splitlines()
-        rules=rules_for(lines)
-        if not rules:raise Halt('robots rules unavailable')
-        print('25% tag RSS',flush=True)
-        for tag in cfg.get('tag_rss',[])[:3]:
-            try:
-                new.extend(feed(BASE+'/hashtag/'+p.quote(tag,safe='')+'/rss',rules,today));tag_ok+=1
-            except Halt:raise
-            except Exception as e:errors.append('tag '+type(e).__name__)
-        print('45% priority member RSS',flush=True)
-        pending=[m for m in crown.values() if m['id'] not in checked and m['id'] not in known and m['id'] not in excluded]
-        for member in pending[:min(12,int(cfg.get('member_daily_limit',12)))]:
-            id=member['id'];member_attempts+=1
-            try:
-                rr=[r for r in feed(BASE+'/'+id+'/rss',rules,today) if r['id']==id]
-                new.extend(rr);checked.add(id)
-                member['status']='candidate_found' if rr else 'needs_manual'
-            except Halt:raise
-            except Exception as e:errors.append('member '+type(e).__name__)
-        print('65% sitemap candidate sample',flush=True)
-        try:
-            ids,cursor=sample_sitemap(rules,daily.get('shard_cursor',0),known|seen|excluded|set(crown)|{r['id'] for r in new})
-            daily['shard_cursor']=cursor
-            for id in ids[:min(5,int(cfg.get('discovery_daily_limit',5)))]:
-                discovery_attempts+=1
+        if pending:
+            lines=fetch(BASE+'/robots.txt',200_000).decode().splitlines()
+            rules=rules_for(lines)
+            if not rules:raise Halt('robots rules unavailable')
+            for member in pending[:min(12,int(cfg.get('member_daily_limit',12)))]:
+                id=member['id'];attempts+=1
                 try:
-                    rr=[r for r in feed(BASE+'/'+id+'/rss',rules,today) if r['id']==id]
-                    new.extend(rr);seen.add(id)
+                    observed,r=member_feed(id,rules,today)
+                    if observed and (not member.get('observed_date') or observed['observed_date']<member['observed_date']):
+                        member.update(observed)
+                    if r and (not member.get('observed_date') or r['date']<=member['observed_date']):
+                        r['name']=member['name'];r['royal']=True;new.append(r)
+                    checked.add(id)
+                    member['status']='candidate_found' if r and r in new else 'needs_manual'
+                    print('member RSS checked',attempts,flush=True)
                 except Halt:raise
-                except Exception as e:errors.append('discovery '+type(e).__name__)
-        except Halt:raise
-        except Exception as e:errors.append('sitemap '+type(e).__name__)
+                except Exception as e:errors.append('member '+type(e).__name__)
     except Exception as e:
         stopped=True;errors.append(str(e)[:160])
-    print('80% merge and save',flush=True)
-    for r in new:
-        if r['id'] in crown:r['name']=crown[r['id']]['name'];r['royal']=True
-    data['records']=merge(records,new,excluded)
-    for r in data['records']:r['royal']=r['id'] in crown
+    data['records']=merge(records,new,set())
+    data['records']=[r for r in data['records'] if r['id'] in ids]
+    for r in data['records']:r['royal']=True
     found={r['id'] for r in data['records']}
     for member in crown.values():
         if member['id'] in found:member['status']='candidate_found'
     added=len(found-known)
-    daily.update(last_day=today,member_checked=sorted(checked),seen=sorted(seen),last_attempts=member_attempts+discovery_attempts,stopped=stopped)
-    status=f'日次収集：タグRSS {tag_ok}/3、城下町調査 {member_attempts}件、一般候補調査 {discovery_attempts}件'+(' / 一部未完了・停止: '+'; '.join(errors) if errors else '')
+    daily.update(last_day=today,member_checked=sorted(checked),last_attempts=attempts,stopped=stopped)
+    status=f'指定メンバー限定：対象 {len(ids)}件、RSS調査 {attempts}件、追加候補 {added}件'+(' / 一部未完了・停止: '+'; '.join(errors) if errors else '')
     data['updated']=now.isoformat(timespec='minutes');data['note']=status
     data['history']=([dict(at=data['updated'],added=added,status=status,limited=True)]+data.get('history',[]))[:90]
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
