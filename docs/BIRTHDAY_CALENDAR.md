@@ -29,3 +29,6 @@ D1は無料プランを確認。Worker /health が registration:true、/birthday
 
 ## 公開名・入力検証
 公開名は「はじまり日和｜みんなのデビュー記念日カレンダー」（仮採用）。既存Worker名、URL、D1、GitHubリポジトリは維持。クリエイターページと記事URLを区別して案内する。記事登録・変更時にHTTP 200、HTML、正規記事URL一致、公開日時を検証。404/410・転送・非HTML・日付不明は登録不可。アクセス拒否・レート制限は従来どおり停止。初期登録の既存記事を一括巡回・自動削除する処理は設けない。
+
+## PWA / OGP
+公開名は noteデビューカレンダー🌙、キャッチコピーは「記念日で、繋がろう。」。Cloudflareの同一URLを維持。PWA manifest、192/512 PNG、maskable、Apple touch icon、ホーム画面追加案内、ネット接続時のみ登録可能。OGP 1200x630 PNG と静的メタタグ。note公式ではない。画像生成は design/render.py から一度のみ、成果PNGはGitで管理。定期バッチ・有料サービスは追加しない。

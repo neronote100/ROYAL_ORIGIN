@@ -1,0 +1,27 @@
+name: Generate debut calendar image assets
+on:
+  push:
+    branches: ['feature/debut-pwa']
+    paths: ['design/**','.github/workflows/pwa-assets.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/debut-pwa
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python -m pip install playwright
+          python -m playwright install chromium
+          python design/render.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloudflare/public/*.png
+          git commit -m "Render PNG app icons and OGP card" 
+          git push origin HEAD:feature/debut-pwa
