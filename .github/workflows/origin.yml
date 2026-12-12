@@ -26,11 +26,16 @@ jobs:
         run: python -m unittest discover -s engine -p 'test_*.py'
       - name: Daily bounded collection
         run: python engine/daily.py
+      - name: Town-first sync discovery
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_FREE_ONLY: ${{ vars.TAVILY_FREE_ONLY }}
+        run: python engine/sync.py
       - name: Save catalog
         run: |
           git config user.name "royal-origin[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/catalog.json
+          git add site/data/catalog.json engine/sync_state.json
           if ! git diff --cached --quiet; then
             git commit -m "Daily origin catalog update"
             git push

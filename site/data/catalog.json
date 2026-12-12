@@ -910,5 +910,15 @@
     "last_attempts": 0,
     "stopped": false
   },
-  "scope": "members_20261212_v2"
+  "scope": "members_20261212_v2",
+  "sync_candidates": [],
+  "sync_stats": {
+    "target_days": 39,
+    "found_days": 0,
+    "candidates": 0,
+    "ranked": 0,
+    "queued": 78,
+    "api_enabled": false,
+    "updated": null
+  }
 }
