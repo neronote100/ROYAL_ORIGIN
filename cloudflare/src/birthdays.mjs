@@ -1,0 +1,65 @@
+const MAX_DAYS=[31,29,31,30,31,30,31,31,30,31,30,31];
+const valid=(m,d)=>Number.isInteger(m)&&m>=1&&m<=12&&Number.isInteger(d)&&d>=1&&d<=MAX_DAYS[m-1];
+const idOf=s=>typeof s==='string'&&/^[A-Za-z0-9_]{1,64}$/.test(s)?s.toLowerCase():null;
+function profile(s){if(typeof s!=='string'||s.length>200)return null;try{const u=new URL(s.trim());if(u.protocol!=='https:'||u.hostname!=='note.com'||u.port||u.username||u.password||u.search||u.hash)return null;return idOf(u.pathname.replace(/^\/|\/$/g,''));}catch{return null}}
+const hex=arr=>Array.from(new Uint8Array(arr),b=>b.toString(16).padStart(2,'0')).join('');
+const digest=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const code=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
+async function input(req){
+ if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||''))throw Error('invalid_json');
+ if(Number(req.headers.get('Content-Length')||0)>2048||!req.body)throw Error('invalid_json');
+ const reader=req.body.getReader(),chunks=[];let size=0;
+ while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>2048){await reader.cancel();throw Error('invalid_json')}chunks.push(value)}
+ const bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length}
+ const obj=JSON.parse(new TextDecoder().decode(bytes));if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('invalid_json');return obj;
+}
+const publicFields='id,name,month,day,source';
+export default {async fetch(req,env){
+ const origin=req.headers.get('Origin'),allowed=origin===env.ALLOWED_ORIGIN;
+ const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
+ if(allowed)headers['Access-Control-Allow-Origin']=origin;
+ const json=(v,status=200)=>new Response(JSON.stringify(v),{status,headers});
+ const url=new URL(req.url),path=url.pathname;
+ if(req.method==='OPTIONS'){if(!allowed)return json({error:'origin'},403);return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Max-Age':'600'}})}
+ if(path==='/health'&&req.method==='GET'){if(!env.BIRTHDAYS)return json({mode:'birthday',registration:false},503);try{await env.BIRTHDAYS.prepare('SELECT 1 FROM birthdays LIMIT 1').first();return json({mode:'birthday',registration:true})}catch{return json({mode:'birthday',registration:false},503)}}
+ if(!env.BIRTHDAYS)return json({error:'not_ready'},503);
+ try{
+  if(req.method==='GET'&&path==='/birthdays/calendar'){
+   const {results}=await env.BIRTHDAYS.prepare("SELECT month,day,COUNT(*) AS count,SUM(CASE WHEN source='town' THEN 1 ELSE 0 END) AS town FROM birthdays GROUP BY month,day ORDER BY month,day").all();
+   return json({schema:1,days:results,total:results.reduce((n,r)=>n+r.count,0)});
+  }
+  if(req.method==='GET'&&path==='/birthdays'){
+   const m=Number(url.searchParams.get('month')),d=Number(url.searchParams.get('day')),page=Number(url.searchParams.get('page')||0);
+   if(!valid(m,d)||!Number.isInteger(page)||page<0||page>2000)return json({error:'invalid_date'},400);
+   const q=(url.searchParams.get('q')||'').trim().slice(0,80);
+   const where="month=? AND day=? AND (instr(lower(id),lower(?))>0 OR instr(lower(name),lower(?))>0)";
+   const count=await env.BIRTHDAYS.prepare('SELECT count(*) AS n FROM birthdays WHERE '+where).bind(m,d,q,q).first();
+   const {results}=await env.BIRTHDAYS.prepare('SELECT '+publicFields+' FROM birthdays WHERE '+where+" ORDER BY CASE WHEN source='town' THEN 0 ELSE 1 END, id LIMIT 50 OFFSET ?").bind(m,d,q,q,page*50).all();
+   return json({schema:1,records:results,total:count.n,page});
+  }
+  if(!allowed)return json({error:'origin'},403);
+  if(req.method==='POST'&&path==='/birthdays'){
+   let v;try{v=await input(req)}catch{return json({error:'invalid_json'},400)}
+   const id=profile(v.profile),m=v.month,d=v.day;
+   if(!id||!valid(m,d))return json({error:'invalid_input'},400);
+   const secret=code(),hash=await digest(secret);
+   try{const r=await env.BIRTHDAYS.prepare("INSERT INTO birthdays(id,name,month,day,source,manage_hash) VALUES(?,?,?,?,'self',?) ON CONFLICT(id) DO NOTHING").bind(id,id,m,d,hash).run();
+    if(!r.meta.changes)return json({error:'already_registered'},409);
+   }catch(e){if(String(e).includes('daily registration limit'))return json({error:'daily_limit'},429);throw e}
+   return json({id,manage_code:secret},201);
+  }
+  const match=path.match(/^\/birthdays\/([A-Za-z0-9_]{1,64})$/);
+  if(match&&['PATCH','DELETE'].includes(req.method)){
+   const id=idOf(match[1]),auth=req.headers.get('Authorization')||'';
+   if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:'invalid_code'},403);
+   const hash=await digest(auth.slice(7));
+   let stmt;
+   if(req.method==='PATCH'){let v;try{v=await input(req)}catch{return json({error:'invalid_json'},400)}if(!valid(v.month,v.day))return json({error:'invalid_date'},400);
+    stmt=env.BIRTHDAYS.prepare("UPDATE birthdays SET month=?,day=? WHERE id=? AND source='self' AND manage_hash=?").bind(v.month,v.day,id,hash);
+   }else stmt=env.BIRTHDAYS.prepare("DELETE FROM birthdays WHERE id=? AND source='self' AND manage_hash=?").bind(id,hash);
+   const r=await stmt.run();if(!r.meta.changes)return json({error:'invalid_code_or_town'},403);return json({ok:true});
+  }
+  return json({error:'not_found'},404);
+ }catch{return json({error:'unavailable'},503)}
+}};
+export {valid,profile};

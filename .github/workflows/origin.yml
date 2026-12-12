@@ -1,19 +1,10 @@
-name: ROYAL ORIGIN daily and publish
+name: ROYAL ORIGIN birthday calendar
 on:
   push:
     branches: [main, 'feature/**']
-    paths-ignore: ['site/data/catalog.json', 'engine/debut_state.json', 'engine/historical_state.json']
-  schedule:
-    - cron: '8 * * * *'
-    - cron: '38 * * * *'
   workflow_dispatch:
-    inputs:
-      reader_json:
-        description: 'Optional: paste ROYAL ORIGIN public latest-50 JSON from the reader'
-        required: false
-        type: string
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -21,65 +12,36 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.ref != 'refs/heads/main'
-    permissions:
-      contents: read
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
-      - run: python -m unittest discover -s engine -p 'test_*.py'
-  update:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      publish: ${{ steps.changes.outputs.publish }}
-    steps:
-      # A queued run or re-run must see the last saved slot, budget and stops.
-      - uses: actions/checkout@v4
-        id: current
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Test
-        run: python -m unittest discover -s engine -p 'test_*.py'
-      - name: Import public hashtag search exports
-        env:
-          ORIGIN_READER_JSON: ${{ github.event_name == 'workflow_dispatch' && inputs.reader_json || '' }}
-        run: python engine/reader_import.py
-      - name: Daily bounded collection
-        run: python engine/daily.py
-      - name: Forward debut discovery
-        env:
-          ORIGIN_PUBLIC_NEW_ALLOWED: ${{ vars.ORIGIN_PUBLIC_NEW_ALLOWED || 'true' }}
-        run: python engine/debut.py --checkpoint
-      - name: Save catalog
-        run: bash .github/save-origin.sh "Daily origin catalog update"
-      - name: Detect scheduled runs with no public changes
-        id: changes
-        env:
-          START_SHA: ${{ steps.current.outputs.commit }}
+          node-version: '22'
+      - run: node --test tests/birthday.test.mjs
+      - run: node --check site/birthday.js
+      - name: Browser smoke test
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && git diff --quiet "$START_SHA" HEAD -- site; then
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          fi
+          python -m pip install playwright
+          python -m playwright install chromium
+          python tests/birthday_smoke.py
+      - name: Prepare only birthday calendar public files
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p public-build/data
+          cp site/index.html site/birthday.js public-build/
+          cp site/data/birthdays.json public-build/data/
+          touch public-build/.nojekyll
       - uses: actions/configure-pages@v5
-        if: steps.changes.outputs.publish == 'true'
+        if: github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.changes.outputs.publish == 'true'
+        if: github.ref == 'refs/heads/main'
         with:
-          path: site
+          path: public-build
   deploy:
-    needs: update
-    if: needs.update.outputs.publish == 'true'
+    if: github.ref == 'refs/heads/main'
+    needs: verify
     runs-on: ubuntu-latest
     environment:
       name: github-pages

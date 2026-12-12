@@ -1,7 +1,11 @@
 name = "royal-origin-api"
-main = "src/index.js"
+main = "src/birthdays.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
 [vars]
-CATALOG_URL = "https://raw.githubusercontent.com/neronote100/ROYAL_ORIGIN/main/site/data/catalog.json"
 ALLOWED_ORIGIN = "https://neronote100.github.io"
+[[d1_databases]]
+binding = "BIRTHDAYS"
+database_name = "royal-origin-birthdays"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
