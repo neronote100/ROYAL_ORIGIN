@@ -6,6 +6,11 @@ export function parseArticle(s){
  const m=u.pathname.match(/^\/([A-Za-z0-9_]{1,64})\/n\/(n[a-f0-9]{6,64})\/?$/);if(!m)return null;
  return {id:m[1].toLowerCase(),key:m[2],url:'https://note.com/'+m[1].toLowerCase()+'/n/'+m[2]};}catch{return null}
 }
+export function articleInputError(s){
+ if(parseArticle(s))return null;
+ try{const u=new URL(typeof s==='string'?s.trim():'');if(u.protocol==='https:'&&u.hostname==='note.com'&&!u.port&&!u.username&&!u.password&&/^\/[A-Za-z0-9_]{1,64}\/?$/.test(u.pathname))return 'creator_url';}catch{}
+ return 'invalid_article_url';
+}
 const entities=s=>s.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[0-9a-f]+);/gi,x=>{const k=x.slice(1,-1).toLowerCase();if(k[0]==='#'){const n=k[1]==='x'?parseInt(k.slice(2),16):Number(k.slice(1));return n>=0&&n<=0x10ffff?String.fromCodePoint(n):''}return {amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'}[k]||x});
 function attrs(s){const a={};for(const m of s.matchAll(/([^\s=\/<>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g))a[m[1].toLowerCase()]=entities(m[2]??m[3]??m[4]);return a}
 export function extractArticle(html,target,now=Date.now()){
@@ -15,7 +20,7 @@ export function extractArticle(html,target,now=Date.now()){
  for(const m of head.matchAll(/<link\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)){const a=attrs(m[0]);if(a.rel?.toLowerCase()==='canonical'&&a.href)canonical.push(a.href)}
  const one=k=>meta.get(k)?.size===1?[...meta.get(k)][0]:null;
  const urls=[...canonical,...(one('og:url')?[one('og:url')]:[])];if(!urls.length||urls.some(u=>parseArticle(u)?.url!==target.url))return null;
- if(meta.get('article:published_time')?.size>1||meta.get('datePublished')?.size>1)return null;
+ if(meta.get('og:url')?.size>1||meta.get('article:published_time')?.size>1||meta.get('datePublished')?.size>1)return null;
  // note's actual article HTML contains datePublished in structured data, not a meta tag.
  // Require the canonical article identity above and one unambiguous structured date.
  const structured=[...new Set([...html.matchAll(/"datePublished"\s*:\s*"([^"]+)"/g)].map(m=>m[1]))];
@@ -50,14 +55,17 @@ export async function lookup(target,db,fetcher=fetch){
  const budget=await db.prepare('INSERT INTO lookup_budget(day,used) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET used=used+1 WHERE used<100 RETURNING used').bind(day).first();
  if(!budget)throw Error('lookup_limit');
  async function get(url){const r=await fetcher(url,{redirect:'manual',headers:{'User-Agent':UA,Accept:'text/html,text/plain'},signal:AbortSignal.timeout(10000)});
- if([401,403,429,503].includes(r.status)||r.status>=300&&r.status<400){
+ if([401,403,429,503].includes(r.status)||(url.endsWith('/robots.txt')&&r.status>=300&&r.status<400)){
   const nextJst=Math.floor((now+9*3600000)/86400000+1)*86400000-9*3600000;
   const retry=r.headers.get('Retry-After'),until=retry&&/^\d+$/.test(retry)?now+Number(retry)*1000:Date.parse(retry||'');
   await db.prepare('INSERT INTO lookup_stop(id,until_ms) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET until_ms=max(until_ms,excluded.until_ms)').bind(Math.max(nextJst,Number.isFinite(until)?until:0)).run();throw Error('note_paused');
  }
+ if(url===target.url&&[404,410].includes(r.status))throw Error('article_not_found');
+ if(url===target.url&&r.status>=300&&r.status<400)throw Error('article_redirect');
  if(!r.ok)throw Error('article_unavailable');return r}
  if(!robotsCache||now-robotsAt>3600000){const r=await get('https://note.com/robots.txt');robotsCache=await limitedText(r,200000);robotsAt=now}
  if(!robotsAllows(robotsCache,target.url))throw Error('note_paused');
- const r=await get(target.url),html=await limitedText(r,3000000),result=extractArticle(html,target,now);
+ const r=await get(target.url);if(r.status!==200||!/^text\/html(?:;|$)/i.test(r.headers.get('Content-Type')||''))throw Error('article_unavailable');
+ const html=await limitedText(r,3000000),result=extractArticle(html,target,now);
  if(!result)throw Error('date_unavailable');return result;
 }

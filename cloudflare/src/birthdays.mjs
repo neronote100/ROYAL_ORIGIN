@@ -1,4 +1,4 @@
-import {parseArticle,lookup} from './article.mjs';
+import {parseArticle,articleInputError,lookup} from './article.mjs';
 const MAX_DAYS=[31,29,31,30,31,30,31,31,30,31,30,31];
 const valid=(m,d)=>Number.isInteger(m)&&m>=1&&m<=12&&Number.isInteger(d)&&d>=1&&d<=MAX_DAYS[m-1];
 const idOf=s=>typeof s==='string'&&/^[A-Za-z0-9_]{1,64}$/.test(s)?s.toLowerCase():null;
@@ -15,7 +15,7 @@ async function input(req){
  const obj=JSON.parse(new TextDecoder().decode(bytes));if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('invalid_json');return obj;
 }
 const publicFields='id,name,month,day,source,article_url';
-const lookupError=(e,json)=>json({error:['note_paused','lookup_limit','article_unavailable','date_unavailable'].includes(e.message)?e.message:'article_unavailable'},e.message==='lookup_limit'?429:e.message==='note_paused'?503:422);
+const lookupError=(e,json)=>json({error:['note_paused','lookup_limit','article_unavailable','date_unavailable','article_not_found','article_redirect'].includes(e.message)?e.message:'article_unavailable'},e.message==='lookup_limit'?429:e.message==='note_paused'?503:422);
 export function createWorker(resolveArticle=lookup){return {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;
  const origin=req.headers.get('Origin'),allowed=origin===url.origin;
@@ -44,7 +44,8 @@ export function createWorker(resolveArticle=lookup){return {async fetch(req,env)
   if(req.method==='POST'&&path==='/birthdays'){
    let v;try{v=await input(req)}catch{return json({error:'invalid_json'},400)}
    const target=parseArticle(v.article_url);
-   if(!target||v.consent!==true)return json({error:'invalid_input'},400);
+   if(v.consent!==true)return json({error:'invalid_input'},400);
+   if(!target)return json({error:articleInputError(v.article_url)},400);
    const id=target.id;
    const existing=await env.BIRTHDAYS.prepare('SELECT id,name,month,day,article_url,article_key,source,manage_hash FROM birthdays WHERE id=?').bind(id).first();
    if(await env.BIRTHDAYS.prepare('SELECT id FROM birthdays WHERE article_key=? AND id<>?').bind(target.key,id).first())return json({error:'article_conflict'},409);
