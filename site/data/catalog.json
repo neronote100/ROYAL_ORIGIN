@@ -1,17 +1,109 @@
 {
   "updated": "2026-12-12T09:58+09:00",
-  "note": "指定44アカウント限定。公開記事の手動調査で初投稿日・開始日候補を12人追加。本人申告と候補を区別。",
+  "note": "Muse提供CSVの43人と王子の既存記録を登録。44/44人。最古公開記事の日付を採用し、全履歴の独立確認は未実施。",
   "backfill_cursor": "2026-08-25",
   "records": [
+    {
+      "id": "hono9556",
+      "name": "Hono",
+      "date": "2024-06-24",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/hono9556/n/n0604bea009d7",
+      "title": "職場の「昼休み」がキライなのでクリエイティブに過ごしてみる宣言",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "yume_suisho",
+      "name": "水晶ゆめ",
+      "date": "2025-03-25",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/yume_suisho/n/ncbf5abfd3ac9",
+      "title": "はじめてのnoteとサイトマップ（8/15）",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "fresh_loris1944",
+      "name": "名前もと",
+      "date": "2025-06-17",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/fresh_loris1944/n/ncba30cce402d",
+      "title": "初めまして、自己紹介します。はじめてのnoteです",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "airoumu_rin",
+      "name": "凛",
+      "date": "2025-07-05",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/airoumu_rin/n/nd8ed7d4842ae",
+      "title": "「分析なんて無理」と思っていた私が、離職分析をやり遂げた話。AIが鍵だった。",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "akari_seaart",
+      "name": "赤髪のあかり",
+      "date": "2025-07-20",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/akari_seaart/n/n2ff5ad67e79a",
+      "title": "はじめまして〜✨ あかりです！元フリーランスライター挫折組の自己紹介とサイトマップ（準備中）12月30日更新",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "sui_ai_drawing",
+      "name": "スイ",
+      "date": "2025-08-01",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/sui_ai_drawing/n/n9a15b0775bdf",
+      "title": "AI イラスト記録はじめました",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
     {
       "id": "digital_sashimi",
       "name": "デジさしみ",
       "date": "2025-08-25",
       "time": "02:15",
-      "status": "candidate",
+      "status": "supplied",
       "url": "https://note.com/digital_sashimi/n/n94d1b77fa2e5",
-      "source": "manual_public_research",
-      "evidence": "古い自己紹介記事。最古の投稿であることは未確認",
+      "title": "はじめまして！デジさしみです。｜M365の効率化とAI画像生成、ときどき子育て",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "prettyracoon_c",
+      "name": "ちびたぬき",
+      "date": "2025-08-26",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/prettyracoon_c/n/n2d5c984736b4",
+      "title": "Netflix独占配信で変わるWBC観戦。モヤモヤするけど、結局は合理的？",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -21,21 +113,24 @@
       "date": "2025-08-31",
       "time": "",
       "status": "self_reported",
-      "url": "https://note.com/wise_rat6355/n/na10dd42233e9",
-      "source": "manual_public_research",
-      "evidence": "本人の一周年記事に記載された開始日",
+      "url": "https://note.com/wise_rat6355/n/n2fe7eb989099",
+      "title": "初投稿｜公務員×夢はライトノベル作家｜運命を呑み込む物語",
+      "source": "muse_csv_20261212",
+      "evidence": "Muse調査CSVの最古公開記事と既存の本人申告が一致。",
       "added": "2026-12-12",
-      "royal": true
+      "royal": true,
+      "evidence_url": "https://note.com/wise_rat6355/n/na10dd42233e9"
     },
     {
       "id": "ai_08creator",
       "name": "茉白トキ",
       "date": "2025-09-04",
       "time": "20:30",
-      "status": "candidate",
+      "status": "supplied",
       "url": "https://note.com/ai_08creator/n/n5e28a99aa2d2",
-      "source": "manual_public_research",
-      "evidence": "自己紹介記事で当日から発信開始を表明",
+      "title": "自己紹介|About me|茉白トキ",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -43,23 +138,221 @@
       "id": "yokayoka5103",
       "name": "まるよか",
       "date": "2025-09-10",
-      "time": "20:10",
+      "time": "",
       "status": "self_reported",
-      "url": "https://note.com/yokayoka5103/n/n19223d843b5a",
-      "source": "manual_public_research",
-      "evidence": "本人が最初の記事の投稿日・時刻を回顧",
+      "url": "https://note.com/yokayoka5103/n/n2c2d2a93333b",
+      "title": "noteをはじめましてみました　ドキドキ",
+      "source": "muse_csv_20261212",
+      "evidence": "Muse調査CSVの最古公開記事と既存の本人申告が一致。",
       "added": "2026-12-12",
-      "royal": true
+      "royal": true,
+      "evidence_url": "https://note.com/yokayoka5103/n/n19223d843b5a"
     },
     {
       "id": "aiby_masuhiyo",
       "name": "あいびより。",
-      "date": "2025-10-06",
+      "date": "2025-10-07",
       "time": "",
-      "status": "self_reported",
-      "url": "https://note.com/aiby_masuhiyo/n/n2a563f661e20",
-      "source": "manual_public_research",
-      "evidence": "本人の一周年記事による活動開始日。初投稿原文は未確認",
+      "status": "supplied",
+      "url": "https://note.com/aiby_masuhiyo/n/nb44d0090a9c5",
+      "title": "あいびより。です！スキル無し、実績無しで副業失敗から始まったnote【サイトマップ】｜2026年7月7日リライト中🐾",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "juicy_flea5682",
+      "name": "くみっきー",
+      "date": "2025-11-13",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/juicy_flea5682/n/nc11e062cfc9a",
+      "title": "ぶうぶううさぎの悟り講義🐰💭～怒りを笑いに変える、まぁるい魔法",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "kan_mina867",
+      "name": "Mina",
+      "date": "2025-12-20",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/kan_mina867/n/n19344b43ba17",
+      "title": "“誰かのため”をがんばるあなたに、ほんの少しの余白を",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "tenkai_notes",
+      "name": "天界記録",
+      "date": "2026-01-31",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/tenkai_notes/n/nc3be2ec0624c",
+      "title": "誓約の夜｜プロローグ｜落下（世界観版）",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "ojisan_chinpan",
+      "name": "ちんぱん",
+      "date": "2026-02-07",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/ojisan_chinpan/n/nd849ffa759a1",
+      "title": "死ぬのが先か、完済が先か。45歳独身・持病持ちの私が、あえて「守り」を捨てて「攻めの投資」に全振りした理由",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "vivid_honest7436",
+      "name": "ルミエル．Ｈ",
+      "date": "2026-03-24",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/vivid_honest7436/n/n3da20a952fd3",
+      "title": "▶AIとこそ そこ話し蒼と藍と黒の三重螺旋構造１ 【サトシは此処！】",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "noble_yarrow4431",
+      "name": "止まらない総務ママ",
+      "date": "2026-04-13",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/noble_yarrow4431/n/nd1a7ce957ea1",
+      "title": "子どもが熱でも仕事が止まらない人と止まる人の違い・定時で帰れる人がやっていること",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "mulcombox",
+      "name": "マツリカ",
+      "date": "2026-05-18",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/mulcombox/n/n62ca69dfcda6",
+      "title": "うるさいヤンキーなのに好き！｜HUNTER×HUNTERの絶対的至高、“ナックル＝バイン”大解剖",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "holy_zebra4796",
+      "name": "真智｜machi",
+      "date": "2026-05-21",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/holy_zebra4796/n/nc03cdcf168dd",
+      "title": "初めての投稿です。",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "lithe_murre6431",
+      "name": "花乃（かの）",
+      "date": "2026-06-16",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/lithe_murre6431/n/ndc0f8b943353",
+      "title": "はじめまして",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "fashion_life01",
+      "name": "マミー",
+      "date": "2026-06-29",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/fashion_life01/n/n1c33eabeaf40",
+      "title": "サッカーよりバッグ！？カゴバックの魅力に気づいたアラフォー女子の葛藤",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "gifted_owl2148",
+      "name": "こじまる",
+      "date": "2026-07-03",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/gifted_owl2148/n/n2c4f466ee673",
+      "title": "第1話「47歳。今日から、小さな一歩を始めます。」",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "late_mugi6",
+      "name": "らて",
+      "date": "2026-08-05",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/late_mugi6/n/n4b5f7f9fa8bc",
+      "title": "はじめてのnote🗒️🎀",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "lofty_eagle5366",
+      "name": "久世 拓弥",
+      "date": "2026-08-22",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/lofty_eagle5366/n/n39c2a199411f",
+      "title": "水着1 GoldenEXP 画像の追加 2026/8/28",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "nisetarzan",
+      "name": "マボロシプロレス",
+      "date": "2026-08-22",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/nisetarzan/n/nccb7338ceb79",
+      "title": "2026年5★STAR GP――これは「世代交代」じゃない。「時代の強奪」だ！",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "saigo_wa_kan",
+      "name": "山田、最後は勘。",
+      "date": "2026-08-24",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/saigo_wa_kan/n/n8ddccb9e5ba4",
+      "title": "調べるのは好き。最後は直感。そんな私がnoteを始めました。",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -79,10 +372,24 @@
       "name": "イズミ",
       "date": "2026-08-25",
       "time": "21:25",
-      "status": "candidate",
+      "status": "supplied",
       "url": "https://note.com/lazyreiji1228/n/n9cbf9c97d1f3",
-      "source": "manual_public_research",
-      "evidence": "現アカウントのはじめてのnote。過去の別活動と区別",
+      "title": "note副業について詳しいのに、1円も稼げていない。だから「とにかく手を動かす」ことにした。【はじめてのnote】",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "zoohones",
+      "name": "zoo",
+      "date": "2026-08-26",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/zoohones/n/n56a862323bf6",
+      "title": "CLAUDE.mdを書いた日から、Claude Codeが別人になった",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -91,10 +398,11 @@
       "name": "ウタ",
       "date": "2026-08-27",
       "time": "",
-      "status": "candidate",
-      "url": "https://note.com/kanu2434/n/n71a7755d96d8",
-      "source": "manual_public_research",
-      "evidence": "KANU本人がウタとの同日初投稿を明記。ウタ本人の初投稿URLは未確認",
+      "status": "supplied",
+      "url": "https://note.com/hip_badger4262/n/nc22faf5fc979",
+      "title": "【副業未経験】はじめまして。30代二児の父、今日から副業始めます。",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -105,9 +413,23 @@
       "time": "21:19",
       "status": "self_reported",
       "url": "https://note.com/kanu2434/n/nb060657794b8",
-      "source": "manual_public_research",
-      "evidence": "本人の同期探し記事で初投稿日を明記",
-      "evidence_url": "https://note.com/kanu2434/n/n71a7755d96d8",
+      "title": "ダイエット動画を保存した。今日の運動は以上です。",
+      "source": "muse_csv_20261212",
+      "evidence": "Muse調査CSVの最古公開記事と既存の本人申告が一致。",
+      "added": "2026-12-12",
+      "royal": true,
+      "evidence_url": "https://note.com/kanu2434/n/n71a7755d96d8"
+    },
+    {
+      "id": "good_ixia6698",
+      "name": "堂安咲和",
+      "date": "2026-08-29",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/good_ixia6698/n/n72ba36fb12af",
+      "title": "はじめてのnote|恋には、誰にも言わない顔がある。",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -117,22 +439,50 @@
       "date": "2026-08-31",
       "time": "",
       "status": "self_reported",
-      "url": "https://note.com/nori_mochi2026/n/n74857eab9327",
-      "source": "manual_public_research",
-      "evidence": "本人の一ヶ月振り返りで開始日を明記",
+      "url": "https://note.com/nori_mochi2026/n/n5c9045cedfdd",
+      "title": "はじめてのnote",
+      "source": "muse_csv_20261212",
+      "evidence": "Muse調査CSVの最古公開記事と既存の本人申告が一致。",
       "added": "2026-12-12",
-      "royal": true
+      "royal": true,
+      "evidence_url": "https://note.com/nori_mochi2026/n/n74857eab9327"
     },
     {
       "id": "fukurai_mone",
       "name": "福来モネ",
       "date": "2026-08-31",
       "time": "18:37",
-      "status": "candidate",
+      "status": "supplied",
       "url": "https://note.com/fukurai_mone/n/n84ef5a066579",
-      "source": "manual_public_research",
-      "evidence": "初回自己紹介記事。後日の振り返りと整合",
-      "evidence_url": "https://note.com/fukurai_mone/n/nb8d76d0c51e2",
+      "title": "はじめまして福来モネです。AIで楽して稼いで毎日たこ焼き食べたい！",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "fcs_homecenter",
+      "name": "伊藤ポップ",
+      "date": "2026-09-04",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/fcs_homecenter/n/nd9d6428bc726",
+      "title": "【バンドレポート】FCS HAS COME",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "00irea00",
+      "name": "紡えり",
+      "date": "2026-09-05",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/00irea00/n/n7198c13191c5",
+      "title": "自己紹介【初めてのnote】",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -141,11 +491,11 @@
       "name": "がらてあ",
       "date": "2026-09-05",
       "time": "11:32",
-      "status": "candidate",
+      "status": "supplied",
       "url": "https://note.com/galatea_note/n/nb00dd9c9b776",
-      "source": "manual_public_research",
-      "evidence": "現アカウントの自己紹介。第三者の記事でも開始日を確認",
-      "evidence_url": "https://note.com/akari_seaart/n/n7a64c4ff93fc",
+      "title": "【はじめてのnote】なぜ、あなたのnote副業は続かないのか【自己紹介】",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     },
@@ -155,15 +505,87 @@
       "date": "2026-09-19",
       "time": "",
       "status": "self_reported",
-      "url": "https://note.com/kuromame_tsumugi/n/nfa7cf8be0d71",
-      "source": "manual_public_research",
-      "evidence": "本人の開始日明記。3日目の記事でも整合",
-      "evidence_url": "https://note.com/kuromame_tsumugi/n/n8f6e477679d4",
+      "url": "https://note.com/kuromame_tsumugi/n/n9f54dc5c2bbb",
+      "title": "ChatGPTを専用秘書にしたら、毎日がちょっと生きやすくなった",
+      "source": "muse_csv_20261212",
+      "evidence": "Muse調査CSVの最古公開記事と既存の本人申告が一致。",
+      "added": "2026-12-12",
+      "royal": true,
+      "evidence_url": "https://note.com/kuromame_tsumugi/n/n8f6e477679d4"
+    },
+    {
+      "id": "miyavin03",
+      "name": "mman.｜ままん。",
+      "date": "2026-09-21",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/miyavin03/n/n609d989e74f8",
+      "title": "【1日目】このまま30歳は、ちょっと困る",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "okashina_cycle",
+      "name": "みんとのみ",
+      "date": "2026-10-03",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/okashina_cycle/n/n8fa02e571724",
+      "title": "はじめてのnote/自己紹介",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "soh_style_work",
+      "name": "まりも",
+      "date": "2026-10-05",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/soh_style_work/n/n985b25e099a6",
+      "title": "はじめてのnote",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "mute_mink3681",
+      "name": "賢者スタン",
+      "date": "2026-10-07",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/mute_mink3681/n/n270e1714839f",
+      "title": "異世界の大賢者、noteに降臨。──だが、魔力が足りずに現代の路地裏で途方に暮れる。",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
+      "added": "2026-12-12",
+      "royal": true
+    },
+    {
+      "id": "sharotto",
+      "name": "シャーロット",
+      "date": "2026-10-08",
+      "time": "",
+      "status": "supplied",
+      "url": "https://note.com/sharotto/n/n9456348406ab",
+      "title": "はじめまして。修行にやってきたシャーロットです🌟",
+      "source": "muse_csv_20261212",
+      "evidence": "提供されたMuse調査CSVの最古公開記事。独立した全履歴確認は未実施。",
       "added": "2026-12-12",
       "royal": true
     }
   ],
   "history": [
+    {
+      "at": "2026-12-12",
+      "added": 31,
+      "status": "Muse提供CSVの43人と王子の既存記録を登録。44/44人。最古公開記事の日付を採用し、全履歴の独立確認は未実施。",
+      "limited": true
+    },
     {
       "at": "2026-12-12",
       "added": 12,
@@ -182,53 +604,51 @@
     {
       "id": "wise_rat6355",
       "name": "雪綴ゆき",
-      "observed_date": "2026-11-16",
-      "observed_url": "https://note.com/wise_rat6355/n/n58497970cd2e",
+      "observed_date": "2025-08-31",
+      "observed_url": "https://note.com/wise_rat6355/n/n2fe7eb989099",
       "status": "candidate_found"
     },
     {
       "id": "sui_ai_drawing",
-      "name": "Sui",
-      "observed_date": "2026-10-19",
-      "observed_url": "https://note.com/sui_ai_drawing/n/nc88546432c9c",
-      "status": "pending",
-      "start_month": "2025-08",
-      "start_month_url": "https://note.com/sui_ai_drawing/n/n242ec14d1a0c",
-      "research_note": "本人による開始月の明記。日付未確定。"
+      "name": "スイ",
+      "observed_date": "2025-08-01",
+      "observed_url": "https://note.com/sui_ai_drawing/n/n9a15b0775bdf",
+      "status": "candidate_found"
     },
     {
       "id": "hip_badger4262",
       "name": "ウタ",
-      "observed_date": "2026-11-16",
-      "observed_url": "https://note.com/hip_badger4262/n/n7a5dba85c9d4",
+      "observed_date": "2026-08-27",
+      "observed_url": "https://note.com/hip_badger4262/n/nc22faf5fc979",
       "status": "candidate_found"
     },
     {
       "id": "kan_mina867",
       "name": "Mina",
-      "observed_date": "2026-10-31",
-      "observed_url": "https://note.com/kan_mina867/n/neba44c21743c",
-      "status": "pending"
+      "observed_date": "2025-12-20",
+      "observed_url": "https://note.com/kan_mina867/n/n19344b43ba17",
+      "status": "candidate_found"
     },
     {
       "id": "hono9556",
       "name": "Hono",
-      "observed_date": "2026-08-25",
-      "observed_url": "https://note.com/hono9556/n/n672f42a1b9d2",
-      "status": "pending",
-      "research_note": "2026年8月25日の実験開始記事に2年ぶりの復帰と明記。初投稿日ではない。"
+      "observed_date": "2024-06-24",
+      "observed_url": "https://note.com/hono9556/n/n0604bea009d7",
+      "status": "candidate_found"
     },
     {
       "id": "fresh_loris1944",
       "name": "名前もと",
-      "status": "pending"
+      "status": "candidate_found",
+      "observed_date": "2025-06-17",
+      "observed_url": "https://note.com/fresh_loris1944/n/ncba30cce402d"
     },
     {
       "id": "zoohones",
       "name": "zoo",
-      "observed_date": "2026-11-18",
-      "observed_url": "https://note.com/zoohones/n/n6062289d934f",
-      "status": "pending"
+      "observed_date": "2026-08-26",
+      "observed_url": "https://note.com/zoohones/n/n56a862323bf6",
+      "status": "candidate_found"
     },
     {
       "id": "ai_08creator",
@@ -240,9 +660,9 @@
     {
       "id": "akari_seaart",
       "name": "赤髪のあかり",
-      "observed_date": "2026-11-30",
-      "observed_url": "https://note.com/akari_seaart/n/n6aeaa8eb35c6",
-      "status": "pending"
+      "observed_date": "2025-07-20",
+      "observed_url": "https://note.com/akari_seaart/n/n2ff5ad67e79a",
+      "status": "candidate_found"
     },
     {
       "id": "kanu2434",
@@ -254,37 +674,37 @@
     {
       "id": "aiby_masuhiyo",
       "name": "あいびより。",
-      "observed_date": "2026-11-21",
-      "observed_url": "https://note.com/aiby_masuhiyo/n/n5e8139a69812",
+      "observed_date": "2025-10-07",
+      "observed_url": "https://note.com/aiby_masuhiyo/n/nb44d0090a9c5",
       "status": "candidate_found"
     },
     {
       "id": "lofty_eagle5366",
-      "name": "久世",
-      "observed_date": "2026-11-10",
-      "observed_url": "https://note.com/lofty_eagle5366/n/n866d0f5eec74",
-      "status": "pending"
+      "name": "久世 拓弥",
+      "observed_date": "2026-08-22",
+      "observed_url": "https://note.com/lofty_eagle5366/n/n39c2a199411f",
+      "status": "candidate_found"
     },
     {
       "id": "tenkai_notes",
       "name": "天界記録",
-      "observed_date": "2026-11-19",
-      "observed_url": "https://note.com/tenkai_notes/n/nbef40e7bf291",
-      "status": "pending"
+      "observed_date": "2026-01-31",
+      "observed_url": "https://note.com/tenkai_notes/n/nc3be2ec0624c",
+      "status": "candidate_found"
     },
     {
       "id": "holy_zebra4796",
-      "name": "真智",
-      "observed_date": "2026-11-05",
-      "observed_url": "https://note.com/holy_zebra4796/n/n0466bb4ab298",
-      "status": "pending"
+      "name": "真智｜machi",
+      "observed_date": "2026-05-21",
+      "observed_url": "https://note.com/holy_zebra4796/n/nc03cdcf168dd",
+      "status": "candidate_found"
     },
     {
       "id": "lithe_murre6431",
-      "name": "花乃",
-      "observed_date": "2026-10-03",
-      "observed_url": "https://note.com/lithe_murre6431/n/n9298a9696548",
-      "status": "pending"
+      "name": "花乃（かの）",
+      "observed_date": "2026-06-16",
+      "observed_url": "https://note.com/lithe_murre6431/n/ndc0f8b943353",
+      "status": "candidate_found"
     },
     {
       "id": "galatea_note",
@@ -296,23 +716,23 @@
     {
       "id": "nisetarzan",
       "name": "マボロシプロレス",
-      "observed_date": "2026-11-02",
-      "observed_url": "https://note.com/nisetarzan/n/n0cc8ef75cbea",
-      "status": "pending"
+      "observed_date": "2026-08-22",
+      "observed_url": "https://note.com/nisetarzan/n/nccb7338ceb79",
+      "status": "candidate_found"
     },
     {
       "id": "gifted_owl2148",
       "name": "こじまる",
-      "observed_date": "2026-10-22",
-      "observed_url": "https://note.com/gifted_owl2148/n/n0bd52b61c0ff",
-      "status": "pending"
+      "observed_date": "2026-07-03",
+      "observed_url": "https://note.com/gifted_owl2148/n/n2c4f466ee673",
+      "status": "candidate_found"
     },
     {
       "id": "sharotto",
       "name": "シャーロット",
-      "observed_date": "2026-10-10",
-      "observed_url": "https://note.com/sharotto/n/n8dc89e1f2109",
-      "status": "pending"
+      "observed_date": "2026-10-08",
+      "observed_url": "https://note.com/sharotto/n/n9456348406ab",
+      "status": "candidate_found"
     },
     {
       "id": "digital_sashimi",
@@ -323,10 +743,10 @@
     },
     {
       "id": "juicy_flea5682",
-      "name": "くみっきー（emi）",
-      "observed_date": "2026-11-22",
-      "observed_url": "https://note.com/juicy_flea5682/n/n1eb0382e580a",
-      "status": "pending"
+      "name": "くみっきー",
+      "observed_date": "2025-11-13",
+      "observed_url": "https://note.com/juicy_flea5682/n/nc11e062cfc9a",
+      "status": "candidate_found"
     },
     {
       "id": "lazyreiji1228",
@@ -338,70 +758,72 @@
     {
       "id": "yume_suisho",
       "name": "水晶ゆめ",
-      "observed_date": "2026-11-30",
-      "observed_url": "https://note.com/yume_suisho/n/n5cec55836bf7",
-      "status": "pending"
+      "observed_date": "2025-03-25",
+      "observed_url": "https://note.com/yume_suisho/n/ncbf5abfd3ac9",
+      "status": "candidate_found"
     },
     {
       "id": "ojisan_chinpan",
       "name": "ちんぱん",
-      "observed_date": "2026-11-01",
-      "observed_url": "https://note.com/ojisan_chinpan/n/n8b26ee33341b",
-      "status": "pending"
+      "observed_date": "2026-02-07",
+      "observed_url": "https://note.com/ojisan_chinpan/n/nd849ffa759a1",
+      "status": "candidate_found"
     },
     {
       "id": "vivid_honest7436",
       "name": "ルミエル．Ｈ",
-      "status": "pending"
+      "status": "candidate_found",
+      "observed_date": "2026-03-24",
+      "observed_url": "https://note.com/vivid_honest7436/n/n3da20a952fd3"
     },
     {
       "id": "late_mugi6",
       "name": "らて",
-      "observed_date": "2026-10-28",
-      "observed_url": "https://note.com/late_mugi6/n/ndac897f21601",
-      "status": "pending"
+      "observed_date": "2026-08-05",
+      "observed_url": "https://note.com/late_mugi6/n/n4b5f7f9fa8bc",
+      "status": "candidate_found"
     },
     {
       "id": "miyavin03",
-      "name": "mman.",
-      "observed_date": "2026-10-06",
-      "observed_url": "https://note.com/miyavin03/n/n50421c261f97",
-      "status": "pending"
+      "name": "mman.｜ままん。",
+      "observed_date": "2026-09-21",
+      "observed_url": "https://note.com/miyavin03/n/n609d989e74f8",
+      "status": "candidate_found"
     },
     {
       "id": "soh_style_work",
       "name": "まりも",
-      "observed_date": "2026-10-21",
-      "observed_url": "https://note.com/soh_style_work/n/nabc4d35dc2b0",
-      "status": "pending"
+      "observed_date": "2026-10-05",
+      "observed_url": "https://note.com/soh_style_work/n/n985b25e099a6",
+      "status": "candidate_found"
     },
     {
       "id": "prettyracoon_c",
       "name": "ちびたぬき",
-      "observed_date": "2026-11-28",
-      "observed_url": "https://note.com/prettyracoon_c/n/n4113c8ff57b1",
-      "status": "pending"
+      "observed_date": "2025-08-26",
+      "observed_url": "https://note.com/prettyracoon_c/n/n2d5c984736b4",
+      "status": "candidate_found"
     },
     {
       "id": "mute_mink3681",
       "name": "賢者スタン",
-      "observed_date": "2026-11-18",
-      "observed_url": "https://note.com/mute_mink3681/n/n1f46a6e061f4",
-      "status": "pending"
+      "observed_date": "2026-10-07",
+      "observed_url": "https://note.com/mute_mink3681/n/n270e1714839f",
+      "status": "candidate_found"
     },
     {
       "id": "good_ixia6698",
       "name": "堂安咲和",
-      "observed_date": "2026-11-26",
-      "observed_url": "https://note.com/good_ixia6698/n/ne41938bf5f59",
-      "status": "pending"
+      "observed_date": "2026-08-29",
+      "observed_url": "https://note.com/good_ixia6698/n/n72ba36fb12af",
+      "status": "candidate_found"
     },
     {
       "id": "fcs_homecenter",
       "name": "伊藤ポップ",
-      "observed_date": "2026-11-22",
-      "observed_url": "https://note.com/fcs_homecenter/n/n719f0492e45f",
-      "status": "pending"
+      "observed_date": "2026-09-04",
+      "observed_url": "https://note.com/fcs_homecenter/n/nd9d6428bc726",
+      "status": "candidate_found"
     },
     {
       "id": "fukurai_mone",
@@ -413,62 +835,64 @@
     {
       "id": "00irea00",
       "name": "紡えり",
-      "observed_date": "2026-11-18",
-      "observed_url": "https://note.com/00irea00/n/n75006fed57ce",
-      "status": "pending"
+      "observed_date": "2026-09-05",
+      "observed_url": "https://note.com/00irea00/n/n7198c13191c5",
+      "status": "candidate_found"
     },
     {
       "id": "mulcombox",
       "name": "マツリカ",
-      "observed_date": "2026-10-24",
-      "observed_url": "https://note.com/mulcombox/n/ne2f8ebbd3ac3",
-      "status": "pending"
+      "observed_date": "2026-05-18",
+      "observed_url": "https://note.com/mulcombox/n/n62ca69dfcda6",
+      "status": "candidate_found"
     },
     {
       "id": "fashion_life01",
       "name": "マミー",
-      "observed_date": "2026-10-31",
-      "observed_url": "https://note.com/fashion_life01/n/n1c9c91e83383",
-      "status": "pending"
+      "observed_date": "2026-06-29",
+      "observed_url": "https://note.com/fashion_life01/n/n1c33eabeaf40",
+      "status": "candidate_found"
     },
     {
       "id": "noble_yarrow4431",
       "name": "止まらない総務ママ",
-      "observed_date": "2026-10-14",
-      "observed_url": "https://note.com/noble_yarrow4431/n/nca228b22d8f7",
-      "status": "pending"
+      "observed_date": "2026-04-13",
+      "observed_url": "https://note.com/noble_yarrow4431/n/nd1a7ce957ea1",
+      "status": "candidate_found"
     },
     {
       "id": "airoumu_rin",
       "name": "凛",
-      "observed_date": "2026-08-31",
-      "observed_url": "https://note.com/airoumu_rin/n/nf592367711ce",
-      "status": "pending"
+      "observed_date": "2025-07-05",
+      "observed_url": "https://note.com/airoumu_rin/n/nd8ed7d4842ae",
+      "status": "candidate_found"
     },
     {
       "id": "saigo_wa_kan",
       "name": "山田、最後は勘。",
-      "observed_date": "2026-11-30",
-      "observed_url": "https://note.com/saigo_wa_kan/n/n2fb84b506c29",
-      "status": "pending"
+      "observed_date": "2026-08-24",
+      "observed_url": "https://note.com/saigo_wa_kan/n/n8ddccb9e5ba4",
+      "status": "candidate_found"
     },
     {
       "id": "nori_mochi2026",
       "name": "のりもち",
-      "observed_date": "2026-10-27",
-      "observed_url": "https://note.com/nori_mochi2026/n/ndb356ce653ce",
+      "observed_date": "2026-08-31",
+      "observed_url": "https://note.com/nori_mochi2026/n/n5c9045cedfdd",
       "status": "candidate_found"
     },
     {
       "id": "yokayoka5103",
       "name": "まるよか",
-      "status": "candidate_found"
+      "status": "candidate_found",
+      "observed_date": "2025-09-10",
+      "observed_url": "https://note.com/yokayoka5103/n/n2c2d2a93333b"
     },
     {
       "id": "kuromame_tsumugi",
       "name": "黒豆つむぎ",
-      "observed_date": "2026-11-11",
-      "observed_url": "https://note.com/kuromame_tsumugi/n/n24c7a18445f0",
+      "observed_date": "2026-09-19",
+      "observed_url": "https://note.com/kuromame_tsumugi/n/n9f54dc5c2bbb",
       "status": "candidate_found"
     },
     {
@@ -476,7 +900,7 @@
       "name": "みんとのみ",
       "observed_date": "2026-10-03",
       "observed_url": "https://note.com/okashina_cycle/n/n8fa02e571724",
-      "status": "pending"
+      "status": "candidate_found"
     }
   ],
   "daily": {

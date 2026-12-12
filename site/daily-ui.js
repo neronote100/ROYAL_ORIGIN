@@ -5,9 +5,9 @@
   const d=window.originCatalog;if(!d)return;
   const list=d.royal_members||[],by=new Map((d.records||[]).map(r=>[r.id,r]));
   const found=list.filter(m=>by.has(m.id)).length,checked=(d.daily?.member_checked||[]).length;
-  e('memberSummary').textContent='登録 '+list.length+'アカウント ｜ 開始日候補・本人申告 '+found+' ｜ RSS確認済 '+checked;
+  e('memberSummary').textContent='登録 '+list.length+'アカウント ｜ 初回投稿日登録 '+found+' ｜ RSS確認済 '+checked;
   const box=e('memberList');box.replaceChildren();
-  for(const m of list){const r=by.get(m.id);const c=node('article','','card');c.append(link('👑 '+m.name,'https://note.com/'+m.id),node('p',r?'候補日：'+r.date:'初投稿日：未確定','muted'));if(r){c.append(link('根拠記事',r.url));if(r.evidence)c.append(node('small',r.evidence))}else if(m.observed_date){c.append(node('small','参考日（観測） '+m.observed_date));if(m.observed_url)c.append(node('p',''),link('観測記事',m.observed_url))}if(m.start_month){c.append(node('p','開始月（本人申告） '+m.start_month),link('開始月の根拠',m.start_month_url))}if(m.research_note)c.append(node('small',m.research_note));box.append(c)}
+  for(const m of list){const r=by.get(m.id);const c=node('article','','card');c.append(link('👑 '+m.name,'https://note.com/'+m.id),node('p',r?'登録日付：'+r.date:'初投稿日：未確定','muted'));if(r){c.append(link(r.title||'根拠記事',r.url));if(r.evidence)c.append(node('small',r.evidence))}else if(m.observed_date){c.append(node('small','参考日（観測） '+m.observed_date));if(m.observed_url)c.append(node('p',''),link('観測記事',m.observed_url))}if(m.start_month){c.append(node('p','開始月（本人申告） '+m.start_month),link('開始月の根拠',m.start_month_url))}if(m.research_note)c.append(node('small',m.research_note));box.append(c)}
  }
  async function status(){
   try{
