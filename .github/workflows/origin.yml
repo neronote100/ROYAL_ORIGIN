@@ -26,6 +26,8 @@ jobs:
         run: python -m unittest discover -s engine -p 'test_*.py'
       - name: Daily bounded collection
         run: python engine/daily.py
+      - name: Import public hashtag search exports
+        run: python engine/reader_import.py
       - name: Forward debut discovery
         run: python engine/debut.py
       - name: Save catalog

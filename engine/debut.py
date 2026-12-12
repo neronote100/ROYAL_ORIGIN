@@ -62,8 +62,8 @@ def rss_record(rows,x,today):
     r=next(r for r in rows if r['url']==x['url'])
     tags=x.get('tags',[])
     if not START<=r['date']<=today or not intro(r['title'],tags):return 'title_mismatch',None
-    if not x.get('trusted_tag') and not FIRST.search(r['title']):return 'tag_unverified',None
-    return verdict,dict(id=r['id'],name=r['name'],date=r['date'],time=r['time'],published_at=stamp(r),title=r['title'],url=r['url'],thumbnail=r.get('thumbnail') or x.get('thumbnail'),status='rss_single' if verdict=='single_match' else 'rss_oldest',royal=False,source='tag_and_creator_rss',tags=tags,evidence='本人の公開RSS '+str(len(rows))+'件の最古記事と一致。25件未満でも全履歴や削除・非公開記事は確認不可。',added=today,checked=today)
+    if not x.get('trusted_tag') and not x.get('reader_reported') and not FIRST.search(r['title']):return 'tag_unverified',None
+    return verdict,dict(id=r['id'],name=r['name'],date=r['date'],time=r['time'],published_at=stamp(r),title=r['title'],url=r['url'],thumbnail=r.get('thumbnail') or x.get('thumbnail'),status='rss_single' if verdict=='single_match' else 'rss_oldest',royal=False,source='reader_export_and_creator_rss' if x.get('reader_reported') and not x.get('trusted_tag') else 'tag_and_creator_rss',tags=tags,evidence=('リーダーのタグ検索結果（提供データ）と' if x.get('reader_reported') and not x.get('trusted_tag') else '')+'本人の公開RSS '+str(len(rows))+'件の最古記事と一致。25件未満でも全履歴や削除・非公開記事は確認不可。',added=today,checked=today)
 def observe(seen,r,today):
     old=seen.get(r['id'])
     if not old or stamp(r)<old['stamp']:
@@ -120,12 +120,14 @@ def reader_items(payload,today):
         if not m:continue
         id=m[1]
         if row.get('urlname')!=id:continue
-        try:day,clock=parse_date(row.get('publishAt') or '')
+        try:
+            published=timestamp(row.get('publishAt') or '')
+            day,clock=parse_date(published)
         except (ValueError,TypeError,AttributeError):continue
         title=row.get('name','');name=row.get('nickname','')
         if not isinstance(title,str) or not isinstance(name,str) or not START<=day<=today or not intro(title,[tag]):continue
-        result.append(dict(id=id,url=url,date=day,time=clock,title=title[:300],name=name[:120] or id,tags=[tag]))
-    return result
+        result.append(dict(id=id,url=url,date=day,time=clock,published_at=published,title=title[:300],name=name[:120] or id,tags=[tag],thumbnail=image_url(row.get('thumbnail')),reader_reported=True))
+    return sorted({r['url']:r for r in result}.values(),key=stamp,reverse=True)[:50]
 
 def slot_key(now):
     return now.date().isoformat()+'-'+str(now.hour)+'-'+str(now.minute//30)
@@ -158,6 +160,9 @@ def main():
                 if x['id'] not in exclude and x['id'] not in rows and x['url'] not in done:
                     item=queue.setdefault(x['url'],{**x,'tags':[]})
                     item['tags']=sorted(set(item.get('tags',[]))|set(x['tags']))
+                    item['reader_reported']=True
+                    if not item.get('thumbnail'):item['thumbnail']=x.get('thumbnail')
+                    if not item.get('published_at'):item['published_at']=x['published_at']
         except (ValueError,OSError):errors.append('import invalid')
     # Allow seven-day discovery plus up to 14 days for the verification backlog.
     expiry=max(START,str(now.date()-dt.timedelta(days=14)))
@@ -185,7 +190,7 @@ def main():
         print('DEBUT capture saved',len(queue),'local excluded',stats['local_older'],flush=True)
         # Prefer explicit first-post markers, alternate age to avoid starving old leads.
         order=sorted(queue.values(),key=lambda x:(stamp(x),x['url']),reverse=not bool(now.hour%2))
-        order.sort(key=lambda x:not bool(FIRST.search(x['title'])))
+        order.sort(key=lambda x:(not x.get('reader_reported'),not bool(FIRST.search(x['title']))))
         print('DEBUT verify phase budget',budget,flush=True)
         for x in order[:budget]:
             url=x['url'];id=x['id']

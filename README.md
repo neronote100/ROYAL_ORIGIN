@@ -39,3 +39,6 @@ Hourly public RSS capture, primary tag plus rotating secondary, five tags at ini
 
 ## Current policy v3 — はじめてのnote only
 Only the exact official hashtag はじめてのnote is used for new discovery and reader imports. Other-tag-only leads are removed from the active verification queue; earlier observed public articles remain as local negative evidence. Scheduled capture at :08 and :38 JST, one verification in the second half of each hour, 24/day max (12 migration day). Previously registered town and historical sync records are retained. No claim of complete coverage. No internal API.
+
+## Hashtag search bridge (v4)
+The reader feature branch adds a user-triggered exact-tag latest-50 search, including previously liked articles, and a separate public metadata export button. No background note API calls or credential transfer. Upload the generated JSON into engine/debut_imports/ on GitHub; the workflow imports immediately before the regular collection guard, prioritizes imported candidates and deduplicates by file hash and URL. Creator RSS remains required for verification; imported tag membership is reported evidence, not independently verified. Public RSS remains the unattended fallback; there is no authorized server-side hashtag API connection. No automatic browser upload or release of the reader extension has been performed.
