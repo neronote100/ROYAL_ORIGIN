@@ -1,6 +1,6 @@
 # Comment Reader 連携と初投稿候補の検証
 
-2026-12-12 に ROYAL_ORIGIN の `35b1807` から調査。運用経路は公開タグRSSと、利用を許された取得済みデータのオフライン取込。対象は完全一致の「#はじめてのnote」のみ。
+2026-12-12 に ROYAL_ORIGIN の `35b1807` から調査。運用経路は公開お題ページの新着一覧、代替の公開タグRSS、利用を許された取得済みデータのオフライン取込。対象は完全一致の「#はじめてのnote」のみ。
 
 ## 公開お題ページでの新着50件実測
 
@@ -17,9 +17,11 @@
 
 ### 運用と切り戻し
 
-- 今回確認した [robots.txt](https://note.com/robots.txt) で公開お題ページは一般クローラーの除外対象外。定期的な機械取得や第三者のメタデータ再掲の許諾までは確認できていない。現行の既定値はタグRSS。公開ページの定期利用は有効化していない。
-- 利用範囲が確認できた場合に限り、main への反映後、リポジトリの Actions 変数 `ORIGIN_PUBLIC_NEW_ALLOWED` を `true` にすると、同じ時間枠の一覧取得を新着ページ1回に切り替える。本人RSSの確認条件・上限は変わらない。新規サービス、認証、Worker変更は不要。変数を削除するとRSSに戻る。
-- 取得制限・robots拒否・リダイレクト時は既存の停止処理を使い、同じ日に別経路へ切り替えない。新着ページの構造不一致やタイムアウトでは直近の正常値を保持し、その枠で一覧を再取得しない。次の枠からRSSへ戻す。原因を解決し、変数を外して一度通常枠が完了すると休止状態が解除される。
+- 本番の GitHub Actions は毎時08分と38分に実行予定。遅延・未実行があり得る。対象は公開お題ページの新着一覧で、実行時刻が同じ30分枠の再起動は取得を省略する。一覧の取得は最大48回/日。robots.txt 確認と上限付きの本人RSS確認は別に数える。閲覧操作では収集しない。
+- [robots.txt](https://note.com/robots.txt) の一般クローラー規則で対象ページの除外は確認されなかった。個別許諾を取得したという意味ではない。規約や配信条件の変更時には運用を見直す。緊急に全収集を止める場合は Actions で origin.yml を無効にし、実行中なら中止する。
+- 本番でリポジトリの Actions 変数 `ORIGIN_PUBLIC_NEW_ALLOWED` が未設定のときは `true` として扱う。タグRSSへ戻すには `false` にする。ローカルの Python 単独実行は明示的に `true` とした場合のみ新着一覧を使う。Workerの再配備や新たな認証は不要。
+- 401・403・429・503、robots拒否、リダイレクトの場合はその日（JST）の取得を止める。Retry-After が翌日以降まで続く場合も指定時刻まで両経路を停止する。新着一覧の不一致や通信障害では前回正常値を維持し、同じ枠で再取得しない。次の枠からタグRSSを使う。通信障害なら翌日から新着一覧に復帰する。形式不一致なら、原因を解消後に `false` で一度新しい枠の収集を終えてから変数を削除して再開する。
+- 検証は Actions の `DEBUT RESULTS` と、main の `site/data/catalog.json`、Pages、Worker の `debut_stats.feed_ranges["はじめてのnote"]` で行う。`source` が `contest_new`、`count` が50、`sampled_at` が更新されていることを確認する。`stopped`、`capture_failed`、`contest_suspended` も見る。定期実行は `event=schedule` で確認する。
 - 利用可能な取得済みの初期HTMLがある場合、次のコマンドは通信せずにURL・投稿者ID・公開日時・先行投稿の判定だけをCSVに出力する。HTMLを GitHub に送らない。
 
 ```sh
@@ -32,7 +34,7 @@ python engine/previous_report.py --new-page < /path/to/new.html > /tmp/royal-ori
 - [画面](https://github.com/neronote100/nero_comment_reader/blob/e297893/app.js#L510-L555) は取得直後にコメント確認へ進み、未コメントだけを表示する。`/event/search` も加工済みで最大10件。今回使えるのは加工前の一覧。定期同期はコメント用で、秋の企画の保存データは別マガジン用。対象タグ50件の定期保存先は確認できなかった。Worker の /health は正常。稼働中のコミットとイベント検索の実応答は未確認。
 - Swipe Reader の main は `84bfee9`。新着50件の公開JSON出力は[試験ブランチ](https://github.com/neronote100/nero-swipe-reader/commit/b2177c43cde5f098ee9fd69351e7322481a544ad)のみ。[ビルド成功](https://github.com/neronote100/nero-swipe-reader/actions/runs/48929996092)。拡張側の重複除去前の件数は受信側では復元できない。ouji-note-mcp の `8c7406f` の OIDC は別用途。認証・Cookie・スキ操作は使わない。
 - [利用規約 第25版](https://note.com/terms)、[robots.txt](https://note.com/robots.txt)、[公式APIの案内](https://www.help-note.com/hc/ja/articles/46643492548121)、[RSSの案内](https://www.help-note.com/hc/ja/articles/4402395202841)を確認。一般クローラーの /api/* は除外。公式APIの案内は note pro の法人連携向け。無料で任意の第三者のタグ新着50件を無人取得し、メタデータを再掲できる許諾は確認できていない。RSSの案内にもタグの50件取得保証はない。Comment Reader 経由を含め、内部APIの無人取得は追加しない。
-- 無人50件の再開条件は、note から対象タグ、新着順、取得頻度、上限、公開メタデータの保存・再掲範囲について無料で利用できる公式経路か個別の許諾を確認すること。HTTP 200 や模擬テストは許諾の根拠にならない。
+- 内部APIは対象外のままとする。今回の運用対象は上記の公開ページに限定し、一般公開されている一覧情報を少ない回数で読み取る。HTTP 200 や模擬テストは利用許諾の根拠にならない。
 
 ## 取得済みデータを渡す
 
@@ -53,7 +55,7 @@ python engine/comment_reader.py < /path/to/authorized-pages.json > /tmp/royal-pu
 
 ## 状態と運用
 
-- `windows` に取得元別の直近記事キー、`feed_ranges` と `reader_windows` に除外前件数、ユニーク数、JST範囲、前回重複数を保持。初回重複は null、0 は取得漏れの可能性。取得時刻不明の旧形式では取込時刻を使用。公開RSSの欠落・失敗時は前回正常値を維持する。リーダー入力があっても公式タグの証拠を得る定期RSSの回数は増減しない。
+- `windows` に取得元別の直近記事キー、`feed_ranges` と `reader_windows` に除外前件数、ユニーク数、JST範囲、前回重複数を保持。初回重複は null、0 は取得漏れの可能性。取得時刻不明の旧形式では取込時刻を使用。一覧の欠落・失敗時は前回正常値を維持する。リーダー入力があっても定期取得の回数は増減しない。
 - タグ根拠と本人RSS一致を別に記録。本人RSSが25件未満、記事と時刻が一致し、先行記事・同秒の別記事・欠損がないときだけ候補にする。旧キューの分単位の日時は同じ分まで照合し、秒は本人RSSから取得。既知の先行記事はローカル除外。登録後の先行記事は `review_older` で要確認とし自動削除しない。
 - 旧キュー22件は [旧状態](https://github.com/neronote100/ROYAL_ORIGIN/blob/f526d9b/engine/debut_state.json) と対象タグ、URL、日時、タイトル等が一致。当時の [1回目](https://github.com/neronote100/ROYAL_ORIGIN/actions/runs/48923190125) はRSSのみ、[2回目](https://github.com/neronote100/ROYAL_ORIGIN/actions/runs/48924103135) も入力JSONなし。これらだけ取得元を補った。タイトルはタグ所属の根拠にしない。
 - `queue` は保留を含む。確認失敗・対象不在・不完全なRSSは翌日以降1回再評価できる。満杯、同秒、時刻不一致、証拠不足は保留。従来の14日を過ぎた候補は待ち行列から外し、保留を処理済み台帳に書かない。1時間に最大1人、通常24人/日なので、全件合格でも100人/日は達成できない。

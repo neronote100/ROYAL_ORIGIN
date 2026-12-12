@@ -170,6 +170,60 @@ class DiscoveryTest(unittest.TestCase):
         self.assertTrue(self.get.call_args.args[0].endswith('/rss'))
         self.assertEqual(self.read()[1]['debut_stats']['feed_ranges'][TAG]['source'], 'tag_rss')
 
+    def test_rss_override_and_restore(self):
+        self.clock.now.return_value = NOW.replace(minute=8)
+        self.state.write_text(json.dumps(dict(contest_suspended=True)))
+        self.get.side_effect = [TAG_RSS, page()]
+        os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'false'
+        debut.main()
+        self.assertTrue(self.get.call_args.args[0].endswith('/rss'))
+        self.assertNotIn('contest_suspended', self.read()[0])
+        self.clock.now.return_value += dt.timedelta(hours=1)
+        os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'true'
+        debut.main()
+        self.assertEqual(self.get.call_args.args[0], contest.URL)
+        self.assertEqual(self.get.call_count, 2)
+
+    def test_timeout_does_not_disable_new_list_permanently(self):
+        os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'true'
+        self.clock.now.return_value = NOW.replace(minute=8)
+        self.get.side_effect = [TimeoutError(), TAG_RSS, page()]
+        debut.main()
+        self.assertEqual(self.get.call_count, 1)
+        self.clock.now.return_value += dt.timedelta(hours=1)
+        debut.main()
+        self.assertTrue(self.get.call_args.args[0].endswith('/rss'))
+        self.clock.now.return_value += dt.timedelta(days=1)
+        debut.main()
+        self.assertEqual(self.get.call_args.args[0], contest.URL)
+        self.assertFalse(self.read()[1]['debut_stats']['contest_suspended'])
+
+    def test_retry_after_across_midnight(self):
+        os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'true'
+        self.clock.now.return_value = NOW.replace(hour=23, minute=58)
+        until = daily.retry_time('7200')
+        self.assertEqual(until, '2026-12-14T01:58:00+09:00')
+        self.assertEqual(daily.retry_time('Sun, 13 Dec 2026 16:58:00 GMT'), until)
+        self.assertIsNone(daily.retry_time('invalid'))
+        self.get.side_effect = [daily.Halt('note access limited: 429', until), page()]
+        debut.main()
+        self.assertEqual(self.read()[1]['note_retry_after'], until)
+        self.clock.now.return_value += dt.timedelta(minutes=40)
+        debut.main()
+        self.assertEqual(self.get.call_count, 1)
+        self.assertEqual(self.robots.call_count, 1)
+        self.clock.now.return_value += dt.timedelta(minutes=90)
+        debut.main()
+        self.assertEqual(self.get.call_count, 2)
+        self.assertNotIn('note_retry_after', self.read()[1])
+
+    def test_retry_after_header_reaches_collector(self):
+        error = urllib.error.HTTPError(URL, 429, 'limit', {'Retry-After': '86400'}, None)
+        with patch.object(daily.opener, 'open', side_effect=error), patch.object(daily.time, 'sleep'):
+            with self.assertRaises(daily.Halt) as halted:
+                daily.fetch(URL)
+        self.assertEqual(halted.exception.retry_after, (NOW + dt.timedelta(days=1)).isoformat())
+
     def test_no_fallback_on_denial(self):
         os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'true'
         self.get.side_effect = daily.Halt('note access limited: 429')

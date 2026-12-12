@@ -4,7 +4,8 @@ on:
     branches: [main, 'feature/**']
     paths-ignore: ['site/data/catalog.json', 'engine/debut_state.json']
   schedule:
-    - cron: '8,38 * * * *'
+    - cron: '8 * * * *'
+    - cron: '38 * * * *'
   workflow_dispatch:
     inputs:
       reader_json:
@@ -38,7 +39,11 @@ jobs:
     outputs:
       publish: ${{ steps.changes.outputs.publish }}
     steps:
+      # A queued run or re-run must see the last saved slot, budget and stops.
       - uses: actions/checkout@v4
+        id: current
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -52,14 +57,16 @@ jobs:
         run: python engine/daily.py
       - name: Forward debut discovery
         env:
-          ORIGIN_PUBLIC_NEW_ALLOWED: ${{ vars.ORIGIN_PUBLIC_NEW_ALLOWED }}
+          ORIGIN_PUBLIC_NEW_ALLOWED: ${{ vars.ORIGIN_PUBLIC_NEW_ALLOWED || 'true' }}
         run: python engine/debut.py --checkpoint
       - name: Save catalog
         run: bash .github/save-origin.sh "Daily origin catalog update"
       - name: Detect scheduled runs with no public changes
         id: changes
+        env:
+          START_SHA: ${{ steps.current.outputs.commit }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && git diff --quiet "$GITHUB_SHA" HEAD -- site; then
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && git diff --quiet "$START_SHA" HEAD -- site; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"

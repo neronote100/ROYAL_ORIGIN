@@ -11,7 +11,7 @@ from collections import Counter
 from http.client import HTTPException
 
 import contest
-from daily import ARTICLE, JST, ROOT, Halt, fetch, get, parse_date, rules_for
+from daily import ARTICLE, JST, ROOT, Halt, delayed, fetch, get, parse_date, rules_for
 from previous import earlier_observation as known_older, previous_status
 from snapshots import TAG, article_key, image_url, measure, snapshot
 from sync import metadata
@@ -359,6 +359,8 @@ def main(checkpoint=None):
     data = json.loads(PATH.read_text())
     cfg = json.loads((ROOT / 'engine/config.json').read_text())
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    if delayed(data, now):
+        return
     v2 = state.get('engine_version') == 3
     if v2 and state.get('last_slot') == slot:
         print('Debut already ran this half-hour; no requests.')
@@ -416,10 +418,11 @@ def main(checkpoint=None):
         rules = rules_for(fetch('https://note.com/robots.txt', 200_000).decode().splitlines())
         if not rules:
             raise Halt('robots rules unavailable')
-        # The default remains RSS. Use only one list request in a slot.
+        # Production selects the public list. Local runs opt in explicitly.
         enabled = os.getenv('ORIGIN_PUBLIC_NEW_ALLOWED') == 'true'
-        if not enabled:
+        if not enabled or (state.get('contest_retry_on') and today >= state['contest_retry_on']):
             state.pop('contest_suspended', None)
+            state.pop('contest_retry_on', None)
         source = contest.SOURCE if enabled and not state.get('contest_suspended') else 'tag_rss'
         for tag in scheduled_tags(now.hour, not v2):
             try:
@@ -442,6 +445,10 @@ def main(checkpoint=None):
             except (OSError, ValueError, ET.ParseError, OverflowError, HTTPException) as e:
                 if source == contest.SOURCE:
                     state['contest_suspended'] = True
+                    # Only transport failures recover automatically. A changed list
+                    # format requires an explicit review before resuming this source.
+                    if isinstance(e, (OSError, HTTPException)):
+                        state['contest_retry_on'] = str(now.date() + dt.timedelta(days=1))
                 stats['capture_failed'] += 1
                 errors.append(source + ' ' + type(e).__name__)
         # First persist captured leads. Verification is separate and cannot erase discovery progress.
@@ -510,6 +517,8 @@ def main(checkpoint=None):
             else:
                 hold_candidate(x, verdict, tries, now)
     except Halt as e:
+        if e.retry_after:
+            data['note_retry_after'] = e.retry_after
         stopped = True
         errors.append(str(e)[:120])
     except (OSError, ValueError, HTTPException) as e:
@@ -559,6 +568,8 @@ def main(checkpoint=None):
     )
     for path, obj in [(PATH, data), (STATE, state)]:
         save(path, obj)
+    if stopped or stats['capture_failed']:
+        print('::warning::Discovery stopped or incomplete. Check DEBUT RESULTS before resuming.', flush=True)
     print('DEBUT RESULTS', json.dumps(data['debut_stats'], ensure_ascii=False), flush=True)
 
 
