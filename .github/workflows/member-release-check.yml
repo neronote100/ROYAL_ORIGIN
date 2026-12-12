@@ -1,0 +1,27 @@
+name: Member release public verification
+on:
+  push:
+    branches: ['research/cloudflare-probe']
+    paths: ['.github/workflows/member-release-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check public catalog release
+        run: |
+          python - <<'PY'
+          import urllib.request as u, json
+          urls=['https://neronote100.github.io/ROYAL_ORIGIN/data/catalog.json','https://royal-origin-api.nero-prince.workers.dev/catalog']
+          for url in urls:
+              try:
+                  with u.urlopen(u.Request(url,headers={'User-Agent':'RoyalOriginHealthCheck/1.0 (+https://github.com/neronote100/ROYAL_ORIGIN)','Origin':'https://neronote100.github.io'}),timeout=15) as r:
+                      d=json.load(r)
+                      ids={m['id'] for m in d.get('royal_members',[])}
+                      records=d.get('records',[])
+                      print(url,'HTTP',r.status,'scope',d.get('scope'),'members',len(ids),'records',len(records),'nero',any(x['id']=='nero_notelover' for x in records),'outside',sum(x['id'] not in ids for x in records))
+              except Exception as e:
+                  print(url,'ERROR',type(e).__name__,str(e))
+          PY
