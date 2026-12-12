@@ -57,7 +57,7 @@ with sync_playwright() as p:
     page.goto(base+'/?month=8&day=25')
     page.wait_for_function("document.getElementById('total').textContent==='44'")
     assert 'noteデビューカレンダー' in page.title()
-    assert page.locator('meta[property="og:image"]').get_attribute('content').endswith('/ogp-v1.png')
+    assert page.locator('meta[property="og:image"]').get_attribute('content').endswith('/ogp-v2.png')
     assert page.locator('link[rel="manifest"]').get_attribute('href')=='/manifest.webmanifest'
     page.wait_for_function("document.querySelector('.app-logo').naturalWidth===192")
     page.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller !== null")
