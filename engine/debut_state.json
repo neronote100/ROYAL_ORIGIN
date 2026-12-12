@@ -668,22 +668,385 @@
       "official_sources": [
         "contest_new"
       ]
+    },
+    {
+      "id": "irodori_1212",
+      "url": "https://note.com/irodori_1212/n/nc6d039cb3ec2",
+      "name": "人生を彩るアトリエ",
+      "title": "はじめまして。「人生を彩るアトリエ」です。",
+      "date": "2026-12-12",
+      "time": "16:42",
+      "published_at": "2026-12-12T16:42:40+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348508126/rectangle_large_type_2_5d6b1610c129e3d80de7e692bf6d17fe.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "eno_seitai",
+      "url": "https://note.com/eno_seitai/n/ndc18378dd81e",
+      "name": "eno.鍼灸整体院",
+      "title": "はじめまして。大阪・北浜で食いしばり・歯ぎしりを専門に施術しています。",
+      "date": "2026-12-12",
+      "time": "16:42",
+      "published_at": "2026-12-12T16:42:04+09:00",
+      "thumbnail": null,
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "keibaslf",
+      "url": "https://note.com/keibaslf/n/nd3104a2da4a1",
+      "name": "競馬予想slf",
+      "title": "はじめまして。JRA重賞の「なぜこの馬に◎を打ったか」を書きます",
+      "date": "2026-12-12",
+      "time": "16:40",
+      "published_at": "2026-12-12T16:40:03+09:00",
+      "thumbnail": null,
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "mild_yak1291",
+      "url": "https://note.com/mild_yak1291/n/n095432701326",
+      "name": "プリマヴェーラ。",
+      "title": "小さな引っ越し〜🔑🛻",
+      "date": "2026-12-12",
+      "time": "16:38",
+      "published_at": "2026-12-12T16:38:14+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348486755/picture_mobile_29f54d7248c5223077c7de9ff11b856d.jpg",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "hojosen_note",
+      "url": "https://note.com/hojosen_note/n/n6adafd9f76db",
+      "name": "補助線ノート",
+      "title": "はじめに｜補助線ノートについて。開示書類に、一本の補助線を。",
+      "date": "2026-12-12",
+      "time": "16:38",
+      "published_at": "2026-12-12T16:38:03+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348492832/rectangle_large_type_2_f5c557de8a606a17e306ddfffe8cc22c.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "gudan31",
+      "url": "https://note.com/gudan31/n/n453aaee96104",
+      "name": "ぐだぐだ銀河団",
+      "title": "高校中退した活発ニート、noteを始める。",
+      "date": "2026-12-12",
+      "time": "16:36",
+      "published_at": "2026-12-12T16:36:02+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348512137/rectangle_large_type_2_335289d0cdec74eb93ee8f0105a3d738.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "makki1210",
+      "url": "https://note.com/makki1210/n/nf21f95951625",
+      "name": "まっきー | 在宅ワーカーの日常",
+      "title": "はじめましてのnote",
+      "date": "2026-12-12",
+      "time": "16:35",
+      "published_at": "2026-12-12T16:35:27+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348490936/rectangle_large_type_2_059038b1dce4e9aadb40b24b6437d5ab.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "kiriko_zaitaku",
+      "url": "https://note.com/kiriko_zaitaku/n/nb7aa205db4bb",
+      "name": "きりこ〔子育て主婦が在宅で働く話〕",
+      "title": "自己紹介。保育園全落ちから、子どもを育てながら在宅で働いてきました",
+      "date": "2026-12-12",
+      "time": "16:30",
+      "published_at": "2026-12-12T16:30:07+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348507905/rectangle_large_type_2_c90171aed666bf7d02d76bbebd2cb6be.jpeg?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "arupaka_life",
+      "url": "https://note.com/arupaka_life/n/nc02f5dd85958",
+      "name": "ただのアルパカ｜noteはじめて7日目",
+      "title": "不登校だった私が、書くことに救われた話。",
+      "date": "2026-12-12",
+      "time": "16:29",
+      "published_at": "2026-12-12T16:29:12+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348507111/rectangle_large_type_2_e280fd1bf5bc60a384a227f457a4d57f.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "yuri1169",
+      "url": "https://note.com/yuri1169/n/n0e3e85b9aaa8",
+      "name": "海牛",
+      "title": "140字じゃ足りない、＆TEAMへの愛を叫びたい",
+      "date": "2026-12-12",
+      "time": "16:27",
+      "published_at": "2026-12-12T16:27:54+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348241144/rectangle_large_type_2_3a19f8aa295da1b0b95143e5dd02a64e.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "fresh_bobcat8441",
+      "url": "https://note.com/fresh_bobcat8441/n/n8465cd805f11",
+      "name": "sakana",
+      "title": "ギックリ腰からはじまった、わたしのランニングのこと",
+      "date": "2026-12-12",
+      "time": "16:26",
+      "published_at": "2026-12-12T16:26:27+09:00",
+      "thumbnail": null,
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "clear_abelia6076",
+      "url": "https://note.com/clear_abelia6076/n/ned38b522902a",
+      "name": "りじゅん",
+      "title": "58歳,ただいまアップデート中",
+      "date": "2026-12-12",
+      "time": "16:24",
+      "published_at": "2026-12-12T16:24:29+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348501385/rectangle_large_type_2_89b0afed37ff4f9738eb8f486a44b92f.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "you_hata",
+      "url": "https://note.com/you_hata/n/n72cb9dcce43e",
+      "name": "秦 洋輔｜高校教員×地域×探究",
+      "title": "はじめまして。教育を探究する高校教員です。",
+      "date": "2026-12-12",
+      "time": "16:23",
+      "published_at": "2026-12-12T16:23:37+09:00",
+      "thumbnail": null,
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "ochinashi_life",
+      "url": "https://note.com/ochinashi_life/n/nb8a774af0d12",
+      "name": "からすけ｜オチのない生活",
+      "title": "「#はじめてのnote」の魔力",
+      "date": "2026-12-12",
+      "time": "16:21",
+      "published_at": "2026-12-12T16:21:37+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348504721/rectangle_large_type_2_95f578974372a1735d14b4daa3fd11a8.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "chic_coyote4099",
+      "url": "https://note.com/chic_coyote4099/n/nb03b16a06fe2",
+      "name": "くみ",
+      "title": "【自己紹介】仕事はできる。恋愛はポンコツ。そんな長女の私が「いい女の第二章」を始める理由。",
+      "date": "2026-12-12",
+      "time": "16:20",
+      "published_at": "2026-12-12T16:20:36+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348504141/rectangle_large_type_2_8d2d97f97a27a2465704916698891c6f.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "kurashinotsuzuki",
+      "url": "https://note.com/kurashinotsuzuki/n/n1a30276a07a4",
+      "name": "暮らしのつづき",
+      "title": "第1話　68歳、本当は私は何がしたかったのだろう",
+      "date": "2026-12-12",
+      "time": "16:12",
+      "published_at": "2026-12-12T16:12:30+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348499393/rectangle_large_type_2_a7baa989695d8432aa646e2ad98456b9.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "saku_minori",
+      "url": "https://note.com/saku_minori/n/n4c1784f402a5",
+      "name": "さくみのり",
+      "title": "考えすぎてしまう私が、それでも考えることをやめない理由",
+      "date": "2026-12-12",
+      "time": "16:11",
+      "published_at": "2026-12-12T16:11:07+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348479887/rectangle_large_type_2_fa6862a62195d62254c43c690bbd9b7e.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "sane_hawk8574",
+      "url": "https://note.com/sane_hawk8574/n/n233f2d925e2a",
+      "name": "1 D20",
+      "title": "『緑のローズマリーさん 』宝石を持たない女について",
+      "date": "2026-12-12",
+      "time": "16:09",
+      "published_at": "2026-12-12T16:09:18+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348499123/rectangle_large_type_2_340614718480cb6ec76571f430b85621.jpg?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "kokoniiru_note",
+      "url": "https://note.com/kokoniiru_note/n/n5724f6af5de1",
+      "name": "それでも、ここにいる。",
+      "title": "それでも、ここにいる。",
+      "date": "2026-12-12",
+      "time": "15:54",
+      "published_at": "2026-12-12T15:54:08+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348495033/rectangle_large_type_2_56c71497b9f140c191b18fd4633437f0.jpeg?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "raku_fuku14",
+      "url": "https://note.com/raku_fuku14/n/n5cb5aa120bbb",
+      "name": "会社員の副業をラクにする",
+      "title": "14日間テスト、始めます｜会社員の副業をラクにする",
+      "date": "2026-12-12",
+      "time": "15:49",
+      "published_at": "2026-12-12T15:49:12+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348491072/rectangle_large_type_2_790edf1381d5d7cec4a1ee52039bdef1.png?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
+    },
+    {
+      "id": "hstn2662",
+      "url": "https://note.com/hstn2662/n/n387d2aa13257",
+      "name": "星谷(ほしたに)",
+      "title": "AIは、いつの間にか私の相棒になっていた。｜はじめてのnote",
+      "date": "2026-12-12",
+      "time": "15:48",
+      "published_at": "2026-12-12T15:48:27+09:00",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/347224431/rectangle_large_type_2_cd73727c6ff74f542e8e3431c41954c8.jpg?fit=bounds&format=jpeg&quality=85&width=300",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "trusted_tag": true,
+      "official_sources": [
+        "contest_new"
+      ]
     }
   ],
   "done": [
     "https://note.com/ai_life60/n/nd5b5fb4fa0a2",
+    "https://note.com/cyclone_t/n/n00d143be9d3d",
     "https://note.com/cyclone_t/n/n31526317f4f8",
     "https://note.com/cyclone_t/n/n3c0663144307",
+    "https://note.com/cyclone_t/n/n485a8323a822",
     "https://note.com/cyclone_t/n/n6f31e778269b",
+    "https://note.com/cyclone_t/n/n7abc13198dd5",
     "https://note.com/cyclone_t/n/n89b93f997507",
     "https://note.com/cyclone_t/n/n8fa646601ce3",
+    "https://note.com/cyclone_t/n/n97a37f99ddf2",
     "https://note.com/cyclone_t/n/nabc5fac20cf4",
     "https://note.com/cyclone_t/n/ncda6c9166b6a",
     "https://note.com/cyclone_t/n/ne1d98636d214",
     "https://note.com/dai_keirin/n/n0d124526a645",
     "https://note.com/dai_keirin/n/n60eb7ce715f8",
     "https://note.com/dai_keirin/n/n898d20554f06",
+    "https://note.com/dai_keirin/n/n924f2641cb0e",
     "https://note.com/dai_keirin/n/nb018903533f2",
+    "https://note.com/dai_keirin/n/nbd83cbd5146d",
     "https://note.com/dai_keirin/n/ncf22196a3ea5",
     "https://note.com/dai_keirin/n/ndf777f39c9e3",
     "https://note.com/dai_keirin/n/nf9bd1bbc50bd",
@@ -692,40 +1055,63 @@
     "https://note.com/drmtaiga/n/n14a6086b7a64",
     "https://note.com/drmtaiga/n/n15e6c95e67dd",
     "https://note.com/drmtaiga/n/n2f6b38e67c6c",
+    "https://note.com/drmtaiga/n/n4462a3959fe5",
+    "https://note.com/drmtaiga/n/n46195c1ab103",
+    "https://note.com/drmtaiga/n/n53c1eacc24ea",
     "https://note.com/drmtaiga/n/n7699739657e0",
     "https://note.com/drmtaiga/n/n8b0e1bcc38a3",
     "https://note.com/drmtaiga/n/n8c56d30e32ee",
     "https://note.com/drmtaiga/n/n901982c95b39",
+    "https://note.com/drmtaiga/n/n977e1fde2d39",
     "https://note.com/drmtaiga/n/n99fd9fb0987c",
+    "https://note.com/drmtaiga/n/n9ab4fc0741a4",
     "https://note.com/drmtaiga/n/na5dae381e575",
     "https://note.com/furin_xxx/n/n11a87093f0fb",
+    "https://note.com/furin_xxx/n/n30caae5b3d2d",
     "https://note.com/furin_xxx/n/n67ab2710e192",
     "https://note.com/furin_xxx/n/n75ea61ad6675",
+    "https://note.com/furin_xxx/n/n8305dd012752",
     "https://note.com/furin_xxx/n/n87de7190b6eb",
     "https://note.com/furin_xxx/n/n8e8a599a715b",
     "https://note.com/furin_xxx/n/n98eae98e5c3f",
+    "https://note.com/furin_xxx/n/na070f73bb9d0",
     "https://note.com/furin_xxx/n/nd580eb4f65a2",
     "https://note.com/furin_xxx/n/nd8dd78fa8f68",
+    "https://note.com/furin_xxx/n/nfc0f426de8b0",
+    "https://note.com/harukaaaaa00/n/n296ed616e6cd",
     "https://note.com/harukaaaaa00/n/n41f84a1f79db",
     "https://note.com/harukaaaaa00/n/n4897833c4bcb",
     "https://note.com/harukaaaaa00/n/n4db587f0faf8",
+    "https://note.com/harukaaaaa00/n/n7b9ffcf8e1e2",
     "https://note.com/harukaaaaa00/n/na0d73b612d1b",
+    "https://note.com/harukaaaaa00/n/na9c0696e805c",
+    "https://note.com/harukaaaaa00/n/ncdde6e0c9388",
+    "https://note.com/harukaaaaa00/n/ndaf0bc9273c2",
     "https://note.com/harukaaaaa00/n/ne086fb0e9030",
     "https://note.com/harukaaaaa00/n/ne2886f12aefc",
     "https://note.com/hiyori7/n/n1ccb1efc9693",
     "https://note.com/hiyori7/n/n28a699ee75f3",
+    "https://note.com/hiyori7/n/n32547b899bfc",
     "https://note.com/hiyori7/n/n34d6890209d4",
     "https://note.com/hiyori7/n/n416933792432",
     "https://note.com/hiyori7/n/n4de07137b54d",
     "https://note.com/hiyori7/n/n589325c5baf2",
     "https://note.com/hiyori7/n/n88915ddeddf5",
     "https://note.com/hiyori7/n/n8a8d65326c5e",
+    "https://note.com/hiyori7/n/n9c8bc42dc637",
     "https://note.com/hiyori7/n/nb27c3406ed35",
+    "https://note.com/hiyori7/n/nd1675ab1f98f",
+    "https://note.com/hiyori7/n/nd8c74ae8c33e",
     "https://note.com/miyu__sugar/n/n2b71e3c65a6f",
     "https://note.com/nigori_254/n/nb71be3954cd4",
+    "https://note.com/rina_keirin/n/n0b3d91485dda",
     "https://note.com/rina_keirin/n/n155849f1bb29",
     "https://note.com/rina_keirin/n/n16a800b0ed8a",
     "https://note.com/rina_keirin/n/n1f06311865e8",
+    "https://note.com/rina_keirin/n/n28e3093612e4",
+    "https://note.com/rina_keirin/n/n3e5062b20a64",
+    "https://note.com/rina_keirin/n/n4e0501375fd8",
+    "https://note.com/rina_keirin/n/n53db2ff831a7",
     "https://note.com/rina_keirin/n/n5c46199a9d7b",
     "https://note.com/rina_keirin/n/n73859786c4cf",
     "https://note.com/rina_keirin/n/n88292db56149",
@@ -739,7 +1125,7 @@
     "https://note.com/wakamon_manga/n/n5413c9c0d1cd"
   ],
   "tries": {},
-  "last_slot": "2026-12-12-14-1",
+  "last_slot": "2026-12-12-16-1",
   "daily_attempts": 12,
   "halted": false,
   "engine_version": 3,
@@ -1433,76 +1819,181 @@
       "stamp": "2026-12-12T13:51:27+09:00",
       "url": "https://note.com/kana_note40/n/ndc29f740d322",
       "seen": "2026-12-12"
+    },
+    "irodori_1212": {
+      "stamp": "2026-12-12T16:42:40+09:00",
+      "url": "https://note.com/irodori_1212/n/nc6d039cb3ec2",
+      "seen": "2026-12-12"
+    },
+    "eno_seitai": {
+      "stamp": "2026-12-12T16:42:04+09:00",
+      "url": "https://note.com/eno_seitai/n/ndc18378dd81e",
+      "seen": "2026-12-12"
+    },
+    "keibaslf": {
+      "stamp": "2026-12-12T16:40:03+09:00",
+      "url": "https://note.com/keibaslf/n/nd3104a2da4a1",
+      "seen": "2026-12-12"
+    },
+    "mild_yak1291": {
+      "stamp": "2026-12-12T16:38:14+09:00",
+      "url": "https://note.com/mild_yak1291/n/n095432701326",
+      "seen": "2026-12-12"
+    },
+    "hojosen_note": {
+      "stamp": "2026-12-12T16:38:03+09:00",
+      "url": "https://note.com/hojosen_note/n/n6adafd9f76db",
+      "seen": "2026-12-12"
+    },
+    "gudan31": {
+      "stamp": "2026-12-12T16:36:02+09:00",
+      "url": "https://note.com/gudan31/n/n453aaee96104",
+      "seen": "2026-12-12"
+    },
+    "makki1210": {
+      "stamp": "2026-12-12T16:35:27+09:00",
+      "url": "https://note.com/makki1210/n/nf21f95951625",
+      "seen": "2026-12-12"
+    },
+    "kiriko_zaitaku": {
+      "stamp": "2026-12-12T16:30:07+09:00",
+      "url": "https://note.com/kiriko_zaitaku/n/nb7aa205db4bb",
+      "seen": "2026-12-12"
+    },
+    "arupaka_life": {
+      "stamp": "2026-12-12T16:29:12+09:00",
+      "url": "https://note.com/arupaka_life/n/nc02f5dd85958",
+      "seen": "2026-12-12"
+    },
+    "yuri1169": {
+      "stamp": "2026-12-12T16:27:54+09:00",
+      "url": "https://note.com/yuri1169/n/n0e3e85b9aaa8",
+      "seen": "2026-12-12"
+    },
+    "fresh_bobcat8441": {
+      "stamp": "2026-12-12T16:26:27+09:00",
+      "url": "https://note.com/fresh_bobcat8441/n/n8465cd805f11",
+      "seen": "2026-12-12"
+    },
+    "clear_abelia6076": {
+      "stamp": "2026-12-12T16:24:29+09:00",
+      "url": "https://note.com/clear_abelia6076/n/ned38b522902a",
+      "seen": "2026-12-12"
+    },
+    "you_hata": {
+      "stamp": "2026-12-12T16:23:37+09:00",
+      "url": "https://note.com/you_hata/n/n72cb9dcce43e",
+      "seen": "2026-12-12"
+    },
+    "ochinashi_life": {
+      "stamp": "2026-12-12T16:21:37+09:00",
+      "url": "https://note.com/ochinashi_life/n/nb8a774af0d12",
+      "seen": "2026-12-12"
+    },
+    "chic_coyote4099": {
+      "stamp": "2026-12-12T16:20:36+09:00",
+      "url": "https://note.com/chic_coyote4099/n/nb03b16a06fe2",
+      "seen": "2026-12-12"
+    },
+    "kurashinotsuzuki": {
+      "stamp": "2026-12-12T16:12:30+09:00",
+      "url": "https://note.com/kurashinotsuzuki/n/n1a30276a07a4",
+      "seen": "2026-12-12"
+    },
+    "saku_minori": {
+      "stamp": "2026-12-12T16:11:07+09:00",
+      "url": "https://note.com/saku_minori/n/n4c1784f402a5",
+      "seen": "2026-12-12"
+    },
+    "sane_hawk8574": {
+      "stamp": "2026-12-12T16:09:18+09:00",
+      "url": "https://note.com/sane_hawk8574/n/n233f2d925e2a",
+      "seen": "2026-12-12"
+    },
+    "kokoniiru_note": {
+      "stamp": "2026-12-12T15:54:08+09:00",
+      "url": "https://note.com/kokoniiru_note/n/n5724f6af5de1",
+      "seen": "2026-12-12"
+    },
+    "raku_fuku14": {
+      "stamp": "2026-12-12T15:49:12+09:00",
+      "url": "https://note.com/raku_fuku14/n/n5cb5aa120bbb",
+      "seen": "2026-12-12"
+    },
+    "hstn2662": {
+      "stamp": "2026-12-12T15:48:27+09:00",
+      "url": "https://note.com/hstn2662/n/n387d2aa13257",
+      "seen": "2026-12-12"
     }
   },
   "feed_ranges": {
     "はじめてのnote": {
       "source": "contest_new",
-      "sampled_at": "2026-12-12T14:51:36+09:00",
+      "sampled_at": "2026-12-12T16:44:36+09:00",
       "count": 50,
       "unique": 50,
-      "oldest": "2026-12-12T13:51:27+09:00",
-      "newest": "2026-12-12T14:51:21+09:00",
-      "overlap": null,
-      "possible_gap": false,
-      "images": 49
+      "oldest": "2026-12-12T15:42:20+09:00",
+      "newest": "2026-12-12T16:42:40+09:00",
+      "overlap": 0,
+      "possible_gap": true,
+      "images": 46
     }
   },
   "windows": {
     "contest_new": {
       "keys": [
-        "n14a6086b7a64",
-        "n1f06311865e8",
-        "n28a699ee75f3",
-        "n34d6890209d4",
-        "n3c0663144307",
-        "n3cb335ad2c61",
-        "n416933792432",
-        "n4897833c4bcb",
-        "n49f2cc7a1777",
-        "n4c5d16ef836f",
-        "n50c343b333cb",
-        "n589325c5baf2",
-        "n5c46199a9d7b",
-        "n5eabb9f35ca0",
-        "n60eb7ce715f8",
-        "n67ab2710e192",
-        "n6ea89193756c",
-        "n6f31e778269b",
-        "n75ea61ad6675",
-        "n7699739657e0",
-        "n77ed8be4f8ec",
-        "n832f500e0794",
-        "n88292db56149",
-        "n88915ddeddf5",
-        "n898d20554f06",
-        "n89b93f997507",
-        "n89cf7d15eb15",
-        "n89e353eab29e",
-        "n8b0e1bcc38a3",
-        "n8e8a599a715b",
-        "n901982c95b39",
-        "n93843d6bd072",
-        "n95dbedd055ba",
-        "n99fd9fb0987c",
-        "na04c60d4b44a",
-        "na0d73b612d1b",
-        "nb018903533f2",
-        "nb66962c6bded",
-        "nbf37ba299b9e",
-        "nc75bd41aeaa2",
-        "ncb6c851d34a5",
-        "nd580eb4f65a2",
-        "ndc29f740d322",
-        "ndf777f39c9e3",
-        "ne1d98636d214",
-        "ne2886f12aefc",
-        "nf268e5b8df7a",
-        "nf569aaa2fbbd",
-        "nf9bd1bbc50bd",
-        "nfb5251f8d3bb"
+        "n00d143be9d3d",
+        "n095432701326",
+        "n0b3d91485dda",
+        "n0e3e85b9aaa8",
+        "n1a30276a07a4",
+        "n233f2d925e2a",
+        "n28e3093612e4",
+        "n296ed616e6cd",
+        "n30caae5b3d2d",
+        "n32547b899bfc",
+        "n387d2aa13257",
+        "n3e5062b20a64",
+        "n4462a3959fe5",
+        "n453aaee96104",
+        "n46195c1ab103",
+        "n485a8323a822",
+        "n4c1784f402a5",
+        "n4e0501375fd8",
+        "n53c1eacc24ea",
+        "n53db2ff831a7",
+        "n5724f6af5de1",
+        "n5cb5aa120bbb",
+        "n6adafd9f76db",
+        "n72cb9dcce43e",
+        "n7abc13198dd5",
+        "n7b9ffcf8e1e2",
+        "n8305dd012752",
+        "n8465cd805f11",
+        "n924f2641cb0e",
+        "n977e1fde2d39",
+        "n97a37f99ddf2",
+        "n9ab4fc0741a4",
+        "n9c8bc42dc637",
+        "na070f73bb9d0",
+        "na9c0696e805c",
+        "nb03b16a06fe2",
+        "nb7aa205db4bb",
+        "nb8a774af0d12",
+        "nbd83cbd5146d",
+        "nc02f5dd85958",
+        "nc6d039cb3ec2",
+        "ncdde6e0c9388",
+        "nd1675ab1f98f",
+        "nd3104a2da4a1",
+        "nd8c74ae8c33e",
+        "ndaf0bc9273c2",
+        "ndc18378dd81e",
+        "ned38b522902a",
+        "nf21f95951625",
+        "nfc0f426de8b0"
       ],
-      "sampled_at": "2026-12-12T14:51:36+09:00"
+      "sampled_at": "2026-12-12T16:44:36+09:00"
     }
   },
   "review_older": []
