@@ -15,6 +15,7 @@ with sync_playwright() as p:
         page.wait_for_function("document.getElementById('total').textContent==='44'")
         page.wait_for_function("document.querySelectorAll('#results .entry').length===3")
         assert page.locator('#registerButton').is_disabled()
+        assert page.locator('#results a').count()==6
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#monthSelect').select_option('2')
         assert page.locator('#cal button').count()==29
@@ -22,7 +23,7 @@ with sync_playwright() as p:
         assert '2月29日' in page.locator('#resultTitle').inner_text()
         page.close()
     page=browser.new_page()
-    records=seed['records']+[dict(id='sample',name='sample',month=8,day=25,source='self')]
+    records=seed['records']+[dict(id='sample',name='sample',month=8,day=25,source='self',article_url='https://note.com/sample/n/nabcdef123456')]
     def api(route):
         from urllib.parse import urlparse,parse_qs
         u=urlparse(route.request.url);q=parse_qs(u.query)
@@ -31,7 +32,7 @@ with sync_playwright() as p:
             c=Counter((r['month'],r['day']) for r in records)
             body=dict(schema=1,total=len(records),days=[dict(month=m,day=d,count=k,town=0) for (m,d),k in c.items()])
         elif route.request.method=='POST':
-            body=dict(id='sample',manage_code='a'*64)
+            body=dict(id='sample',month=8,day=25,article_url='https://note.com/sample/n/nabcdef123456',manage_code='a'*64)
         else:
             rr=[r for r in records if r['month']==int(q.get('month',[8])[0]) and r['day']==int(q.get('day',[25])[0])]
             body=dict(schema=1,total=len(rr),records=rr,page=0)
@@ -41,7 +42,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.getElementById('total').textContent==='45'")
     page.wait_for_function("document.querySelectorAll('#results .entry').length===4")
     assert not page.locator('#registerButton').is_disabled()
-    page.locator('#profile').fill('https://note.com/sample')
+    page.locator('#profile').fill('https://note.com/sample/n/nabcdef123456')
     page.locator('#consent').check()
     page.locator('#registerButton').click()
     page.wait_for_function("document.getElementById('manageCode').value.length===64")
