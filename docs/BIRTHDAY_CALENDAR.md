@@ -32,3 +32,6 @@ D1は無料プランを確認。Worker /health が registration:true、/birthday
 
 ## PWA / OGP
 公開名は noteデビューカレンダー🌙、キャッチコピーは「記念日で、繋がろう。」。Cloudflareの同一URLを維持。PWA manifest、192/512 PNG、maskable、Apple touch icon、ホーム画面追加案内、ネット接続時のみ登録可能。OGP 1200x630 PNG と静的メタタグ。note公式ではない。画像生成は design/render.py から一度のみ、成果PNGはGitで管理。定期バッチ・有料サービスは追加しない。
+
+## TOP歓迎バナー
+`cloudflare/public/welcome-banner.webp` に原画（1536×512）を配置すると、タイトルより上に全幅・3:1・トリミングなしで表示。読み込み完了まで非表示とし、ファイルがない場合は従来画面を維持する。OGP・アイコン・D1は変更なし。

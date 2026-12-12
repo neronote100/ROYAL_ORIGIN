@@ -36,7 +36,12 @@ with sync_playwright() as p:
     for width in [320,390,1024]:
         page=browser.new_page(viewport={'width':width,'height':900})
         page.route('**/birthdays**',api)
+        page.route('**/welcome-banner.webp',lambda route:route.fulfill(status=200,content_type='image/svg+xml',body='<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="512"><rect width="1536" height="512" fill="#233b58"/></svg>'))
         page.goto(base+'/?month=8&day=25')
+        page.wait_for_function("!document.getElementById('welcomeBanner').hidden")
+        assert page.locator('#welcomeBanner').is_visible()
+        assert page.evaluate("(()=>{const r=document.getElementById('welcomeBanner').getBoundingClientRect();return Math.abs(r.width/r.height-3)<0.02})()")
+        assert page.evaluate("document.getElementById('welcomeBanner').getBoundingClientRect().bottom <= document.querySelector('header').getBoundingClientRect().top")
         page.wait_for_function("document.getElementById('total').textContent==='44'")
         page.wait_for_function("document.querySelectorAll('#results .entry').length===3")
         assert page.locator('#results a').count()==6

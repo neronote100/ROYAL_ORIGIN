@@ -19,7 +19,7 @@ const lookupError=(e,json)=>json({error:['note_paused','lookup_limit','article_u
 export function createWorker(resolveArticle=lookup){return {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;
  const origin=req.headers.get('Origin'),allowed=origin===url.origin;
- if((req.method==='GET'||req.method==='HEAD')&&['/','/index.html','/birthday.js','/install.js','/sw.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png','/apple-touch-icon.png','/ogp-v1.png','/logo.svg'].includes(path)&&env.ASSETS)return env.ASSETS.fetch(req);
+ if((req.method==='GET'||req.method==='HEAD')&&['/','/index.html','/birthday.js','/install.js','/sw.js','/manifest.webmanifest','/icon-192.png','/icon-512.png','/icon-maskable.png','/apple-touch-icon.png','/ogp-v1.png','/logo.svg','/welcome-banner.webp'].includes(path)&&env.ASSETS)return env.ASSETS.fetch(req);
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
  // Same-origin requests only; no cross-origin write access.
  const json=(v,status=200)=>new Response(JSON.stringify(v),{status,headers});
