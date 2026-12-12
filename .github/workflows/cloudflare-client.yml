@@ -1,0 +1,29 @@
+name: Cloudflare application client verification
+on:
+  push:
+    branches: ['research/cloudflare-probe']
+    paths: ['.github/workflows/cloudflare-client.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify public endpoints
+        run: |
+          python - <<'PY'
+          import json, urllib.request as u
+          base='https://royal-origin-api.nero-prince.workers.dev'
+          for path in ['/health','/catalog','/search?from=2026-08-25&to=2026-08-25','/search?royal=1']:
+              with u.urlopen(u.Request(base+path,headers={'Origin':'https://neronote100.github.io','User-Agent':'RoyalOriginHealthCheck/1.0 (+https://github.com/neronote100/ROYAL_ORIGIN)'}),timeout=15) as r:
+                  data=json.load(r)
+                  print(path,'HTTP',r.status,'CORS',r.headers.get('Access-Control-Allow-Origin'))
+                  assert r.headers.get('Access-Control-Allow-Origin')=='https://neronote100.github.io'
+                  if path=='/health':
+                      print(data);assert data['status']=='ok' and data['note_requests']==0
+                  else:
+                      rows=data['records'];print('rows',len(rows),'updated',data.get('updated'))
+                      if 'from=' in path:assert all(x['date']=='2026-08-25' for x in rows)
+                      if 'royal=' in path:assert all(x['royal'] for x in rows)
+          PY
