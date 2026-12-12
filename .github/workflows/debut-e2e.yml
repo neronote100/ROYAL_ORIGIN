@@ -1,0 +1,77 @@
+name: Debut release end-to-end check
+on:
+  push:
+    branches: ['research/cloudflare-probe']
+    paths: ['.github/workflows/debut-e2e.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f526d9b674915a924f4ee79231827c884c1a0d8f
+      - name: Unit tests
+        run: python -m unittest discover -s engine -p 'test_*.py' -v
+      - name: Verify published metadata
+        run: |
+          python - <<'PY'
+          import urllib.request as u, json, re
+          ua='RoyalOriginHealthCheck/1.0 (+https://github.com/neronote100/ROYAL_ORIGIN)'
+          for url in ['https://neronote100.github.io/ROYAL_ORIGIN/data/catalog.json','https://royal-origin-api.nero-prince.workers.dev/catalog','https://royal-origin-api.nero-prince.workers.dev/debuts']:
+              try:
+                  with u.urlopen(u.Request(url,headers={'User-Agent':ua,'Origin':'https://neronote100.github.io'}),timeout=15) as r:
+                      d=json.load(r)
+                      rows=d.get('debuts',d.get('records',[]) if url.endswith('/debuts') else [])
+                      print('PUBLIC',url,'HTTP',r.status,'debuts',len(rows),'schema',d.get('debut_schema'),'members',len(d.get('royal_members',[])),'thumbnail',sum(bool(x.get('thumbnail')) for x in rows),flush=True)
+                      if 'royal_members' in d: assert len(d['royal_members'])==44
+                      assert all(re.fullmatch(r'https://note\.com/[A-Za-z0-9_]+/n/n[a-f0-9]+',x['url']) and x['date']>='2026-12-05' for x in rows)
+                      assert len({x['id'] for x in rows})==len(rows)
+              except Exception as e:
+                  print('PUBLIC ERROR',url,type(e).__name__,str(e)[:120],flush=True)
+                  if 'github.io' in url:raise
+          PY
+      - name: Browser test dependencies
+        run: npm install --no-save --no-package-lock playwright
+      - name: Browser test
+        run: |
+          cat > browser-check.cjs <<'JS'
+          const {chromium}=require('playwright');const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              // Do not load note or its CDN during this test. Inspect the actual image URL instead.
+              await page.route('https://**/*',route=>{
+                const host=new URL(route.request().url()).hostname;
+                if(host==='note.com'||host.endsWith('.st-note.com')||host==='note-cdn.com')return route.abort();
+                return route.continue();
+              });
+              await page.goto('https://neronote100.github.io/ROYAL_ORIGIN/',{waitUntil:'domcontentloaded'});
+              await page.waitForFunction(()=>window.originCatalog?.debut_schema===1,{},{timeout:30000});
+              const info=await page.evaluate(()=>({members:window.originCatalog.royal_members.length,debuts:window.originCatalog.debuts.length,source:window.originSource}));
+              console.log('BROWSER catalog',JSON.stringify(info));
+              assert.equal(info.members,44);assert.ok(info.debuts>=1);
+              await page.locator('#debutResults .debut-card').first().waitFor();
+              assert.ok(await page.locator('#debutResults .debut-card .debut-title').first().getAttribute('href'));
+              const thumbnail=await page.evaluate(()=>window.originCatalog.debuts[0].thumbnail);
+              assert.match(thumbnail,/^https:\/\/assets\.st-note\.com\//);
+              await page.locator('#debutQuery').fill('not-a-real-title-843029');
+              assert.equal(await page.locator('#debutResults .debut-card').count(),0);
+              await page.locator('#debutQuery').fill('');
+              assert.ok(await page.locator('#debutResults .debut-card').count()>0);
+              await page.locator('#debutSort').selectOption('old');
+              await page.locator('#syncMember').selectOption('nero_notelover');
+              assert.match(await page.locator('#syncSummary').innerText(),/2026-08-25/);
+              await page.locator('#memberToggle').click();
+              assert.equal(await page.locator('#memberList .card').count(),44);
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
+              assert.deepEqual(errors,[]);
+              console.log('BROWSER PASS mobile layout, cards, article links, image URL, text filter, sort control, town selector, 44 members, no JS errors');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node browser-check.cjs
