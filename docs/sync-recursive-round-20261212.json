@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-12",
+  "rounds": [
+    {
+      "searched_dates": [
+        "2026-08-25",
+        "2026-08-26",
+        "2026-08-27",
+        "2026-08-31",
+        "2026-09-05"
+      ],
+      "added": 13
+    },
+    {
+      "searched_dates": [
+        "2024-06-24",
+        "2025-03-25",
+        "2025-06-17",
+        "2025-07-05"
+      ],
+      "added": 5
+    }
+  ],
+  "total": 58,
+  "added": [
+    {
+      "id": "e_mayu",
+      "url": "https://note.com/e_mayu/n/n53aa7aeb4fd1",
+      "date": "2026-08-31"
+    },
+    {
+      "id": "joya10",
+      "url": "https://note.com/joya10/n/n790f2e86e34d",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "hinako0007",
+      "url": "https://note.com/hinako0007/n/n97413767e0f2",
+      "date": "2026-08-31"
+    },
+    {
+      "id": "ishokujuu_mai",
+      "url": "https://note.com/ishokujuu_mai/n/nbd7ac81a3e93",
+      "date": "2026-08-25"
+    },
+    {
+      "id": "irumi_2525",
+      "url": "https://note.com/irumi_2525/n/n33ce44f668fe",
+      "date": "2026-08-25"
+    },
+    {
+      "id": "muni_note6553",
+      "url": "https://note.com/muni_note6553/n/n7bdf4b35d0f7",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "odango_tango",
+      "url": "https://note.com/odango_tango/n/n1715fcf3196e",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "uk_barrel_cask",
+      "url": "https://note.com/uk_barrel_cask/n/n7d69252339dd",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "cordless_timer",
+      "url": "https://note.com/cordless_timer/n/n927e5f627786",
+      "date": "2026-08-31"
+    },
+    {
+      "id": "vip_master2035",
+      "url": "https://note.com/vip_master2035/n/n06e81ecbe17f",
+      "date": "2026-08-25"
+    },
+    {
+      "id": "kotonoha2026",
+      "url": "https://note.com/kotonoha2026/n/n8b8e43cd75c5",
+      "date": "2026-08-27"
+    },
+    {
+      "id": "i_eat_ebi",
+      "url": "https://note.com/i_eat_ebi/n/nbea3a0596a07",
+      "date": "2026-08-26"
+    },
+    {
+      "id": "note2yoda",
+      "url": "https://note.com/note2yoda/n/ncb8b467148a5",
+      "date": "2026-09-05"
+    },
+    {
+      "id": "fu_mei1319",
+      "url": "https://note.com/fu_mei1319/n/n5750816badd8",
+      "date": "2025-07-05"
+    },
+    {
+      "id": "lovecomedy_comic",
+      "url": "https://note.com/lovecomedy_comic/n/nd0671545a20a",
+      "date": "2025-07-05"
+    },
+    {
+      "id": "note__identity",
+      "url": "https://note.com/note__identity/n/nc38ca97dd172",
+      "date": "2025-03-25"
+    },
+    {
+      "id": "kotatu_nemuru",
+      "url": "https://note.com/kotatu_nemuru/n/n1eccc4f1020d",
+      "date": "2025-03-25"
+    },
+    {
+      "id": "fio_aimaid_",
+      "url": "https://note.com/fio_aimaid_/n/ncd50117e997d",
+      "date": "2025-06-17"
+    }
+  ],
+  "counts": {
+    "2024-06-24": 1,
+    "2025-03-25": 3,
+    "2025-06-17": 2,
+    "2025-07-05": 3,
+    "2025-07-20": 1,
+    "2025-08-01": 1,
+    "2025-08-25": 1,
+    "2025-08-26": 1,
+    "2025-08-31": 1,
+    "2025-09-04": 1,
+    "2025-09-10": 1,
+    "2025-10-07": 1,
+    "2025-11-13": 1,
+    "2025-12-20": 1,
+    "2026-01-31": 1,
+    "2026-02-07": 1,
+    "2026-03-24": 1,
+    "2026-04-13": 1,
+    "2026-05-18": 1,
+    "2026-05-21": 1,
+    "2026-06-16": 1,
+    "2026-06-29": 1,
+    "2026-07-03": 1,
+    "2026-08-05": 1,
+    "2026-08-22": 2,
+    "2026-08-24": 1,
+    "2026-08-25": 4,
+    "2026-08-26": 4,
+    "2026-08-27": 4,
+    "2026-08-29": 1,
+    "2026-08-31": 4,
+    "2026-09-04": 1,
+    "2026-09-05": 2,
+    "2026-09-19": 1,
+    "2026-09-21": 1,
+    "2026-10-03": 1,
+    "2026-10-05": 1,
+    "2026-10-07": 1,
+    "2026-10-08": 1
+  },
+  "method": "Public web search, linked article exact hashtag and date; first-post history not independently verified."
+}
