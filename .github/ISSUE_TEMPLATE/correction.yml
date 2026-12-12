@@ -1,0 +1,17 @@
+name: 訂正・掲載除外
+description: 公開記録の訂正・削除依頼
+body:
+  - type: input
+    id: id
+    attributes:
+      label: note ID
+      description: 公開IDのみ
+    validations:
+      required: true
+  - type: input
+    id: action
+    attributes:
+      label: 希望内容
+      description: 訂正または掲載除外。個人情報を書かないでください
+    validations:
+      required: true

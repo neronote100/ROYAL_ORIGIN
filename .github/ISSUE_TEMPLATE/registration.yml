@@ -1,0 +1,24 @@
+name: 自己登録
+description: 自分の初投稿の登録依頼
+body:
+  - type: input
+    id: profile
+    attributes:
+      label: noteプロフィールURL
+      description: 公開URLのみ
+    validations:
+      required: true
+  - type: input
+    id: article
+    attributes:
+      label: 初投稿記事URL
+      description: 自分の記事の公開URL
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 初投稿日
+      description: YYYY-MM-DD（本人申告）
+    validations:
+      required: true

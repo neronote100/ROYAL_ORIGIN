@@ -1,0 +1,62 @@
+name: ROYAL ORIGIN update and publish
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'site/data/catalog.json'
+  schedule:
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: '追加調査日 YYYY-MM-DD（空欄は通常調査）'
+        required: false
+        type: string
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: royal-origin
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test
+        run: python -m unittest discover -s engine -p 'test_*.py'
+      - name: Collect
+        if: github.event_name != 'push'
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          TARGET_DATE: ${{ inputs.target_date }}
+        run: python engine/collect.py --date "$TARGET_DATE"
+      - name: Save changes
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "royal-origin[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/catalog.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update discovery catalog"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,10 @@
+name: 調査依頼
+description: 日付から同期を調査
+body:
+  - type: input
+    id: range
+    attributes:
+      label: 希望調査日または期間
+      description: YYYY-MM-DD。個人情報不要
+    validations:
+      required: true

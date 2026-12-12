@@ -3,10 +3,16 @@
 
 非公式のnote投稿開始日検索。公開記事の初投稿候補を日付から検索するコミュニティプロジェクトです。
 
-- 公開サイト: https://neronote100.github.io/ROYAL_ORIGIN/
-- GitHub Pages の Settings → Pages → Source を GitHub Actions に設定してください。
-- 初投稿日は登録日とは異なり、削除・非公開記事や検索未収録記事は確認できません。候補と本人申告を区別します。
-- 自動収集は robots.txt に従い、内部API・月別アーカイブ・note検索ページは巡回しません。公式RSSと許可された外部検索APIを使用します。
-- 外部検索の自動発掘は任意の BRAVE_SEARCH_API_KEY secret が必要です。未設定の場合はRSS・手動登録のみです。
-- 投稿本文、画像、個人属性は保存しません。掲載除外は Issues から申請できます（個人情報を書かないでください）。公開Git履歴に情報が残る場合があるため、運営者は必要に応じて履歴削除も検討します。
+- 公開予定: https://neronote100.github.io/ROYAL_ORIGIN/
+- 管理者: Settings → Pages → Source を GitHub Actions に設定。Actions → ROYAL ORIGIN update and publish → Run workflow で初回公開。
+- 毎日 05:23 JST 頃に実行（遅延・停止の可能性あり）。手動実行では target_date を指定できます。
+- 外部検索を有効化する場合、Brave Search API の契約・利用条件・課金を確認したうえで Settings → Secrets and variables → Actions に BRAVE_SEARCH_API_KEY を設定。未設定はRSSのみ。初回のバックフィルは2026-08-25から過去へ1日ずつ進みます。
+- 自動収集は robots.txt に従い、内部API・月別アーカイブ・note検索ページは巡回しません。公式RSSと許可された外部検索APIを使用。外部検索候補の公開日時は記事のメタデータが取得できる場合のみ採用。RSSは最新記事のみで網羅性なし。
+- 初投稿日は登録日とは異なり、削除・非公開記事や検索未収録記事は確認できません。候補・本人申告・公開履歴確認済を区別します。本人申告・確認済は管理者レビューで追加するものとし、自動昇格しません。
+- 自己登録、訂正、除外、調査依頼は Issues を管理者が確認。自己登録は本人性と根拠を確認し site/data/catalog.json に追加、調査依頼は手動workflow入力、掲載除外は engine/config.json の exclude に ID を加え、カタログからも削除して公開します。公開Git履歴に残る場合は履歴削除も検討してください。
+- 記録項目は公開ID、表示名、候補日、根拠URL、確認区分、発見日。本文・画像・個人属性は保存しません。個人情報をIssuesに投稿しないでください。
+- 公開検索の結果は網羅性を保証しません。アクセス拒否・規約変更があれば停止・見直し。
 - note株式会社とは無関係です。
+
+## ローカル
+Python 3.12（外部ライブラリ不要）。python -m unittest discover -s engine -p 'test_*.py'。python -m http.server 8000 --directory site で閲覧。

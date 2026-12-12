@@ -1,0 +1,108 @@
+{
+  "updated": "2026-12-12（初期調査）",
+  "note": "初期調査データ・定期実行未確認",
+  "backfill_cursor": "2026-08-25",
+  "records": [
+    {
+      "id": "nero_notelover",
+      "name": "ネロ🌙",
+      "date": "2026-08-25",
+      "time": "05:16",
+      "status": "self_reported",
+      "url": "https://note.com/nero_notelover/n/ne4843208abbe",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "nekomanma__e",
+      "name": "nekomanma__e",
+      "date": "2026-08-25",
+      "time": "00:49",
+      "status": "candidate",
+      "url": "https://note.com/nekomanma__e/n/n0059aa4a3196",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "lush_mint7991",
+      "name": "しい",
+      "date": "2026-08-25",
+      "time": "00:50",
+      "status": "candidate",
+      "url": "https://note.com/lush_mint7991/n/n985b94a8c9f7",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "irumi_2525",
+      "name": "いるみ",
+      "date": "2026-08-25",
+      "time": "13:58",
+      "status": "candidate",
+      "url": "https://note.com/irumi_2525/n/n33ce44f668fe",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "sarabellkai",
+      "name": "大学で日本語を教えるママの日常",
+      "date": "2026-08-25",
+      "time": "14:15",
+      "status": "candidate",
+      "url": "https://note.com/sarabellkai/n/nd7da2b37ff9e",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "aoba_ha",
+      "name": "碧葉のおと",
+      "date": "2026-08-25",
+      "time": "17:19",
+      "status": "candidate",
+      "url": "https://note.com/aoba_ha/n/nb2e603fb3fdb",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "ishokujuu_mai",
+      "name": "mai",
+      "date": "2026-08-25",
+      "time": "19:29",
+      "status": "candidate",
+      "url": "https://note.com/ishokujuu_mai/n/nbd7ac81a3e93",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "mame___ko",
+      "name": "mame",
+      "date": "2026-08-25",
+      "time": "21:39",
+      "status": "candidate",
+      "url": "https://note.com/mame___ko/n/n6c0b1161e607",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "baseball_1415",
+      "name": "ゆーた",
+      "date": "2026-08-25",
+      "time": "21:33",
+      "status": "candidate",
+      "url": "https://note.com/baseball_1415/n/n15d2f58d35ed",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "light_moose8784",
+      "name": "小さな旅人と世界へ",
+      "date": "2026-08-25",
+      "time": "17:36",
+      "status": "candidate",
+      "url": "https://note.com/light_moose8784/n/n02bfc3cd15b4",
+      "source": "public_search",
+      "added": "2026-12-12"
+    }
+  ],
+  "history": []
+}
