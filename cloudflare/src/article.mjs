@@ -16,7 +16,11 @@ export function extractArticle(html,target,now=Date.now()){
  const one=k=>meta.get(k)?.size===1?[...meta.get(k)][0]:null;
  const urls=[...canonical,...(one('og:url')?[one('og:url')]:[])];if(!urls.length||urls.some(u=>parseArticle(u)?.url!==target.url))return null;
  if(meta.get('article:published_time')?.size>1||meta.get('datePublished')?.size>1)return null;
- const stamps=[one('article:published_time'),one('datePublished')].filter(Boolean);if(!stamps.length)return null;
+ // note's actual article HTML contains datePublished in structured data, not a meta tag.
+ // Require the canonical article identity above and one unambiguous structured date.
+ const structured=[...new Set([...html.matchAll(/"datePublished"\s*:\s*"([^"]+)"/g)].map(m=>m[1]))];
+ if(structured.length>1)return null;
+ const stamps=[one('article:published_time'),one('datePublished'),...structured].filter(Boolean);if(!stamps.length)return null;
  const times=stamps.map(s=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(s)?Date.parse(s):NaN);
  if(times.some(t=>!Number.isFinite(t)||t>now||t!==times[0]))return null;
  const jst=new Date(times[0]+9*3600000),title=one('og:title');
