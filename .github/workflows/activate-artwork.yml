@@ -1,0 +1,37 @@
+name: Activate approved calendar artwork
+on:
+  push:
+    branches: [main]
+    paths: ['design/debut-brand-assets.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: calendar-artwork
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python design/activate_artwork.py
+      - run: python tests/pwa_assets.py
+      - run: node --test tests/birthday.test.mjs
+      - run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python tests/birthday_smoke.py
+      - name: Commit validated assets and metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloudflare/public cloudflare/src/birthdays.mjs tests/pwa_assets.py tests/birthday_smoke.py
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Activate approved prince OGP, PWA icons and welcome banner"
+          git push origin HEAD:main
