@@ -2,5 +2,13 @@
   "rss_ids": [
     "nero_notelover"
   ],
-  "exclude": []
+  "exclude": [],
+  "member_daily_limit": 12,
+  "discovery_daily_limit": 5,
+  "tag_rss": [
+    "はじめてのnote",
+    "初投稿",
+    "自己紹介"
+  ],
+  "sitemap_shards_per_day": 1
 }

@@ -1,0 +1,3 @@
+# Cloudflare Free deployment
+No payment, paid features, API keys, D1 or Queues required in this version. Worker only reads and edge-caches the public GitHub catalog. GitHub Actions is the sole daily collector. Pages remains usable even if Worker quota is exhausted.
+Deploy: Cloudflare dashboard → Workers & Pages → Create application → Worker → Free. Use cloudflare/src/index.js and set CATALOG_URL and ALLOWED_ORIGIN as in wrangler.toml, or run `npx wrangler deploy` from this folder after authenticating. Verify /health and /search?from=2026-08-25&to=2026-08-25. Do not upgrade plans. D1 can be added later when the catalog size warrants indexed storage.

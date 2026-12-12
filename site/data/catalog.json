@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-12T09:34+09:00",
-  "note": "限定調査: RSSのみ（外部検索キー未設定・過去日網羅不可） / タグRSS成功 3/3",
+  "note": "城下町の初期調査対象を登録。参考日は過去の観測記事であり、初投稿日ではありません。",
   "backfill_cursor": "2026-08-25",
   "records": [
     {
@@ -11,7 +11,8 @@
       "status": "candidate",
       "url": "https://note.com/nekomanma__e/n/n0059aa4a3196",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "lush_mint7991",
@@ -21,7 +22,8 @@
       "status": "candidate",
       "url": "https://note.com/lush_mint7991/n/n985b94a8c9f7",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "nero_notelover",
@@ -31,7 +33,8 @@
       "status": "self_reported",
       "url": "https://note.com/nero_notelover/n/ne4843208abbe",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": true
     },
     {
       "id": "irumi_2525",
@@ -41,7 +44,8 @@
       "status": "candidate",
       "url": "https://note.com/irumi_2525/n/n33ce44f668fe",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "sarabellkai",
@@ -51,7 +55,8 @@
       "status": "candidate",
       "url": "https://note.com/sarabellkai/n/nd7da2b37ff9e",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "aoba_ha",
@@ -61,7 +66,8 @@
       "status": "candidate",
       "url": "https://note.com/aoba_ha/n/nb2e603fb3fdb",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "light_moose8784",
@@ -71,7 +77,8 @@
       "status": "candidate",
       "url": "https://note.com/light_moose8784/n/n02bfc3cd15b4",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "ishokujuu_mai",
@@ -81,7 +88,8 @@
       "status": "candidate",
       "url": "https://note.com/ishokujuu_mai/n/nbd7ac81a3e93",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "baseball_1415",
@@ -91,7 +99,8 @@
       "status": "candidate",
       "url": "https://note.com/baseball_1415/n/n15d2f58d35ed",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
     },
     {
       "id": "mame___ko",
@@ -101,7 +110,19 @@
       "status": "candidate",
       "url": "https://note.com/mame___ko/n/n6c0b1161e607",
       "source": "public_search",
-      "added": "2026-12-12"
+      "added": "2026-12-12",
+      "royal": false
+    },
+    {
+      "id": "hurry_room",
+      "name": "ハリー🦔",
+      "date": "2026-08-25",
+      "time": "20:00",
+      "status": "self_reported",
+      "url": "https://note.com/hurry_room/n/n5e47d108e965",
+      "source": "public_self_report",
+      "added": "2026-12-12",
+      "royal": true
     }
   ],
   "history": [
@@ -115,5 +136,538 @@
       "issue": "1",
       "limited": true
     }
-  ]
+  ],
+  "royal_members": [
+    {
+      "id": "nero_notelover",
+      "name": "ネロ🌙",
+      "status": "candidate_found",
+      "observed_date": "2026-08-25",
+      "observed_url": "https://note.com/nero_notelover/n/ne4843208abbe"
+    },
+    {
+      "id": "kanu2434",
+      "name": "KANU",
+      "observed_date": "2026-09-25",
+      "observed_url": "https://note.com/kanu2434/n/n86485a3866c5",
+      "status": "pending"
+    },
+    {
+      "id": "gifted_owl2148",
+      "name": "こじまる",
+      "observed_date": "2026-10-22",
+      "observed_url": "https://note.com/gifted_owl2148/n/n0bd52b61c0ff",
+      "status": "pending"
+    },
+    {
+      "id": "fukurai_mone",
+      "name": "福来モネ",
+      "observed_date": "2026-09-22",
+      "observed_url": "https://note.com/fukurai_mone/n/n5cd33805f563",
+      "status": "pending"
+    },
+    {
+      "id": "aiby_masuhiyo",
+      "name": "あいびより。",
+      "observed_date": "2026-11-21",
+      "observed_url": "https://note.com/aiby_masuhiyo/n/n5e8139a69812",
+      "status": "pending"
+    },
+    {
+      "id": "akari_seaart",
+      "name": "赤髪のあかり",
+      "observed_date": "2026-11-30",
+      "observed_url": "https://note.com/akari_seaart/n/n6aeaa8eb35c6",
+      "status": "pending"
+    },
+    {
+      "id": "sharotto",
+      "name": "シャーロット",
+      "observed_date": "2026-10-10",
+      "observed_url": "https://note.com/sharotto/n/n8dc89e1f2109",
+      "status": "pending"
+    },
+    {
+      "id": "ojisan_chinpan",
+      "name": "ちんぱん",
+      "observed_date": "2026-11-01",
+      "observed_url": "https://note.com/ojisan_chinpan/n/n8b26ee33341b",
+      "status": "pending"
+    },
+    {
+      "id": "digital_sashimi",
+      "name": "デジさしみ",
+      "observed_date": "2026-11-25",
+      "observed_url": "https://note.com/digital_sashimi/n/n6450169e0595",
+      "status": "pending"
+    },
+    {
+      "id": "galatea_note",
+      "name": "がらてあ",
+      "observed_date": "2026-11-05",
+      "observed_url": "https://note.com/galatea_note/n/n453499ad9d07",
+      "status": "pending"
+    },
+    {
+      "id": "fcs_homecenter",
+      "name": "伊藤ポップ",
+      "observed_date": "2026-11-22",
+      "observed_url": "https://note.com/fcs_homecenter/n/n719f0492e45f",
+      "status": "pending"
+    },
+    {
+      "id": "lithe_murre6431",
+      "name": "花乃",
+      "observed_date": "2026-10-03",
+      "observed_url": "https://note.com/lithe_murre6431/n/n9298a9696548",
+      "status": "pending"
+    },
+    {
+      "id": "hono9556",
+      "name": "Hono",
+      "observed_date": "2026-11-21",
+      "observed_url": "https://note.com/hono9556/n/n3e5ed78debae",
+      "status": "pending"
+    },
+    {
+      "id": "kuromame_tsumugi",
+      "name": "黒豆つむぎ",
+      "observed_date": "2026-11-11",
+      "observed_url": "https://note.com/kuromame_tsumugi/n/n24c7a18445f0",
+      "status": "pending"
+    },
+    {
+      "id": "lazyreiji1228",
+      "name": "イズミ",
+      "observed_date": "2026-08-25",
+      "observed_url": "https://note.com/lazyreiji1228/n/n9cbf9c97d1f3",
+      "status": "pending"
+    },
+    {
+      "id": "gentle_gecko1078",
+      "name": "丁寧な暮らし（LOVEちゃん）",
+      "observed_date": "2026-07-20",
+      "observed_url": "https://note.com/gentle_gecko1078/n/n5358885a0797",
+      "status": "pending"
+    },
+    {
+      "id": "nisetarzan",
+      "name": "マボロシプロレス",
+      "observed_date": "2026-11-02",
+      "observed_url": "https://note.com/nisetarzan/n/n0cc8ef75cbea",
+      "status": "pending"
+    },
+    {
+      "id": "holy_zebra4796",
+      "name": "真智",
+      "observed_date": "2026-11-05",
+      "observed_url": "https://note.com/holy_zebra4796/n/n0466bb4ab298",
+      "status": "pending"
+    },
+    {
+      "id": "fashion_life01",
+      "name": "マミー",
+      "observed_date": "2026-10-31",
+      "observed_url": "https://note.com/fashion_life01/n/n1c9c91e83383",
+      "status": "pending"
+    },
+    {
+      "id": "soh_style_work",
+      "name": "まりも",
+      "observed_date": "2026-10-21",
+      "observed_url": "https://note.com/soh_style_work/n/nabc4d35dc2b0",
+      "status": "pending"
+    },
+    {
+      "id": "ai_08creator",
+      "name": "茉白トキ",
+      "observed_date": "2026-09-15",
+      "observed_url": "https://note.com/ai_08creator/n/nf722481843cb",
+      "status": "pending"
+    },
+    {
+      "id": "kan_mina867",
+      "name": "Mina",
+      "observed_date": "2026-10-31",
+      "observed_url": "https://note.com/kan_mina867/n/neba44c21743c",
+      "status": "pending"
+    },
+    {
+      "id": "okashina_cycle",
+      "name": "みんとのみ",
+      "observed_date": "2026-10-03",
+      "observed_url": "https://note.com/okashina_cycle/n/n8fa02e571724",
+      "status": "pending"
+    },
+    {
+      "id": "miyavin03",
+      "name": "mman.",
+      "observed_date": "2026-10-06",
+      "observed_url": "https://note.com/miyavin03/n/n50421c261f97",
+      "status": "pending"
+    },
+    {
+      "id": "juicy_flea5682",
+      "name": "くみっきー（emi）",
+      "observed_date": "2026-11-22",
+      "observed_url": "https://note.com/juicy_flea5682/n/n1eb0382e580a",
+      "status": "pending"
+    },
+    {
+      "id": "nori_mochi2026",
+      "name": "のりもち",
+      "observed_date": "2026-10-27",
+      "observed_url": "https://note.com/nori_mochi2026/n/ndb356ce653ce",
+      "status": "pending"
+    },
+    {
+      "id": "prettyracoon_c",
+      "name": "ちびたぬき",
+      "observed_date": "2026-11-28",
+      "observed_url": "https://note.com/prettyracoon_c/n/n4113c8ff57b1",
+      "status": "pending"
+    },
+    {
+      "id": "late_mugi6",
+      "name": "らて",
+      "observed_date": "2026-10-28",
+      "observed_url": "https://note.com/late_mugi6/n/ndac897f21601",
+      "status": "pending"
+    },
+    {
+      "id": "airoumu_rin",
+      "name": "凛",
+      "observed_date": "2026-08-31",
+      "observed_url": "https://note.com/airoumu_rin/n/nf592367711ce",
+      "status": "pending"
+    },
+    {
+      "id": "good_ixia6698",
+      "name": "堂安咲和",
+      "observed_date": "2026-11-26",
+      "observed_url": "https://note.com/good_ixia6698/n/ne41938bf5f59",
+      "status": "pending"
+    },
+    {
+      "id": "saigo_wa_kan",
+      "name": "山田、最後は勘。",
+      "observed_date": "2026-11-30",
+      "observed_url": "https://note.com/saigo_wa_kan/n/n2fb84b506c29",
+      "status": "pending"
+    },
+    {
+      "id": "sui_ai_drawing",
+      "name": "Sui",
+      "observed_date": "2026-10-19",
+      "observed_url": "https://note.com/sui_ai_drawing/n/nc88546432c9c",
+      "status": "pending"
+    },
+    {
+      "id": "mute_mink3681",
+      "name": "賢者スタン",
+      "observed_date": "2026-11-18",
+      "observed_url": "https://note.com/mute_mink3681/n/n1f46a6e061f4",
+      "status": "pending"
+    },
+    {
+      "id": "tenkai_notes",
+      "name": "天界記録",
+      "observed_date": "2026-11-19",
+      "observed_url": "https://note.com/tenkai_notes/n/nbef40e7bf291",
+      "status": "pending"
+    },
+    {
+      "id": "noble_yarrow4431",
+      "name": "止まらない総務ママ",
+      "observed_date": "2026-10-14",
+      "observed_url": "https://note.com/noble_yarrow4431/n/nca228b22d8f7",
+      "status": "pending"
+    },
+    {
+      "id": "00irea00",
+      "name": "紡えり",
+      "observed_date": "2026-11-18",
+      "observed_url": "https://note.com/00irea00/n/n75006fed57ce",
+      "status": "pending"
+    },
+    {
+      "id": "hip_badger4262",
+      "name": "ウタ",
+      "observed_date": "2026-11-16",
+      "observed_url": "https://note.com/hip_badger4262/n/n7a5dba85c9d4",
+      "status": "pending"
+    },
+    {
+      "id": "mulcombox",
+      "name": "マツリカ",
+      "observed_date": "2026-10-24",
+      "observed_url": "https://note.com/mulcombox/n/ne2f8ebbd3ac3",
+      "status": "pending"
+    },
+    {
+      "id": "wise_rat6355",
+      "name": "雪綴ゆき",
+      "observed_date": "2026-11-16",
+      "observed_url": "https://note.com/wise_rat6355/n/n58497970cd2e",
+      "status": "pending"
+    },
+    {
+      "id": "yume_suisho",
+      "name": "水晶ゆめ",
+      "observed_date": "2026-11-30",
+      "observed_url": "https://note.com/yume_suisho/n/n5cec55836bf7",
+      "status": "pending"
+    },
+    {
+      "id": "lofty_eagle5366",
+      "name": "久世",
+      "observed_date": "2026-11-10",
+      "observed_url": "https://note.com/lofty_eagle5366/n/n866d0f5eec74",
+      "status": "pending"
+    },
+    {
+      "id": "zoohones",
+      "name": "zoo",
+      "observed_date": "2026-11-18",
+      "observed_url": "https://note.com/zoohones/n/n6062289d934f",
+      "status": "pending"
+    },
+    {
+      "id": "koko_kei",
+      "name": "けいか",
+      "observed_date": "2026-11-22",
+      "observed_url": "https://note.com/koko_kei/n/n299d445ab6a3",
+      "status": "pending"
+    },
+    {
+      "id": "hawaiiofjapan",
+      "name": "パンダ",
+      "observed_date": "2026-10-11",
+      "observed_url": "https://note.com/hawaiiofjapan/n/n4d9356c73a67",
+      "status": "pending"
+    },
+    {
+      "id": "traveler_light",
+      "name": "灯の旅人",
+      "observed_date": "2026-11-20",
+      "observed_url": "https://note.com/traveler_light/n/nef5b25710b32",
+      "status": "pending"
+    },
+    {
+      "id": "mama_ca",
+      "name": "Pajama de mama",
+      "observed_date": "2026-10-08",
+      "observed_url": "https://note.com/mama_ca/n/nc6171d74aae0",
+      "status": "pending"
+    },
+    {
+      "id": "calm_carp9367",
+      "name": "FAY",
+      "observed_date": "2026-10-27",
+      "observed_url": "https://note.com/calm_carp9367/n/nc95f7dfe60dc",
+      "status": "pending"
+    },
+    {
+      "id": "kyownruby",
+      "name": "きょん",
+      "observed_date": "2026-10-30",
+      "observed_url": "https://note.com/kyownruby/n/nb5dde38616ff",
+      "status": "pending"
+    },
+    {
+      "id": "open_tulip9172",
+      "name": "ミノリ",
+      "observed_date": "2026-09-06",
+      "observed_url": "https://note.com/open_tulip9172/n/n2c45a7ca2a4b",
+      "status": "pending"
+    },
+    {
+      "id": "oshikatsu_seaart",
+      "name": "OSHIKATSU",
+      "observed_date": "2026-11-24",
+      "observed_url": "https://note.com/oshikatsu_seaart/n/nf9db16d4f348",
+      "status": "pending"
+    },
+    {
+      "id": "shiratama_usagi",
+      "name": "しらたまうさぎ",
+      "observed_date": "2026-10-29",
+      "observed_url": "https://note.com/shiratama_usagi/n/nab9b5f60add8",
+      "status": "pending"
+    },
+    {
+      "id": "77_noa",
+      "name": "NOA",
+      "observed_date": "2026-11-20",
+      "observed_url": "https://note.com/77_noa/n/nbab21cd77b7f",
+      "status": "pending"
+    },
+    {
+      "id": "mild_sheep8979",
+      "name": "アメリ",
+      "observed_date": "2026-11-12",
+      "observed_url": "https://note.com/mild_sheep8979/n/n1fb62f9033d7",
+      "status": "pending"
+    },
+    {
+      "id": "yuu_boy3_mom",
+      "name": "ゆう@you too",
+      "observed_date": "2026-11-18",
+      "observed_url": "https://note.com/yuu_boy3_mom/n/n38b8e41d512b",
+      "status": "pending"
+    },
+    {
+      "id": "okamoto_takuo",
+      "name": "岡本",
+      "observed_date": "2026-11-20",
+      "observed_url": "https://note.com/okamoto_takuo/n/n22365fc2c128",
+      "status": "pending"
+    },
+    {
+      "id": "selcject",
+      "name": "おにぎり",
+      "observed_date": "2026-11-25",
+      "observed_url": "https://note.com/selcject/n/na5e009fad20b",
+      "status": "pending"
+    },
+    {
+      "id": "n_kazumai55633",
+      "name": "ミナト",
+      "observed_date": "2026-11-16",
+      "observed_url": "https://note.com/n_kazumai55633/n/n680b459f0c6c",
+      "status": "pending"
+    },
+    {
+      "id": "futurelnve5r",
+      "name": "Labo．",
+      "observed_date": "2026-11-13",
+      "observed_url": "https://note.com/futurelnve5r/n/n086532b7a884",
+      "status": "pending"
+    },
+    {
+      "id": "open_myway",
+      "name": "星ねこ",
+      "observed_date": "2026-10-11",
+      "observed_url": "https://note.com/open_myway/n/nab5843a06a0d",
+      "status": "pending"
+    },
+    {
+      "id": "natty_skink7179",
+      "name": "枢木経介",
+      "observed_date": "2026-10-28",
+      "observed_url": "https://note.com/natty_skink7179/n/nefbf53fcfdd0",
+      "status": "pending"
+    },
+    {
+      "id": "apiosfanclub",
+      "name": "アピオスファンクラブ",
+      "observed_date": "2026-10-05",
+      "observed_url": "https://note.com/apiosfanclub/n/nc253d921fdb5",
+      "status": "pending"
+    },
+    {
+      "id": "uchu_kasan",
+      "name": "宇宙人かあさん",
+      "observed_date": "2026-10-04",
+      "observed_url": "https://note.com/uchu_kasan/n/n0cda800f27bd",
+      "status": "pending"
+    },
+    {
+      "id": "mm_903",
+      "name": "玉響",
+      "observed_date": "2026-11-10",
+      "observed_url": "https://note.com/mm_903/n/n7ce3ec93361f",
+      "status": "pending"
+    },
+    {
+      "id": "hurry_room",
+      "name": "ハリー",
+      "observed_date": "2026-11-16",
+      "observed_url": "https://note.com/hurry_room/n/n0c14e9a7b182",
+      "status": "candidate_found"
+    },
+    {
+      "id": "358frog",
+      "name": "ゴリ姫",
+      "observed_date": "2026-12-06",
+      "observed_url": "https://note.com/358frog/n/n8e52ef12cca6",
+      "status": "pending"
+    },
+    {
+      "id": "hekutaro_0520",
+      "name": "ヘクたろー",
+      "observed_date": "2026-11-27",
+      "observed_url": "https://note.com/hekutaro_0520/n/n39f467fb7411",
+      "status": "pending"
+    },
+    {
+      "id": "hasyamo",
+      "name": "はしゃも",
+      "observed_date": "2026-11-17",
+      "observed_url": "https://note.com/hasyamo/n/n1809be63de37",
+      "status": "pending"
+    },
+    {
+      "id": "bold_slug9390",
+      "name": "UTAKO",
+      "observed_date": "2026-11-09",
+      "observed_url": "https://note.com/bold_slug9390/n/nfa2af8b96ab4",
+      "status": "pending"
+    },
+    {
+      "id": "morinotukihi",
+      "name": "つきひ",
+      "observed_date": "2026-11-07",
+      "observed_url": "https://note.com/morinotukihi/n/n4b5cf96de3ee",
+      "status": "pending"
+    },
+    {
+      "id": "lafey",
+      "name": "浅葱りう",
+      "observed_date": "2026-09-15",
+      "observed_url": "https://note.com/lafey/n/nddf014ea2827",
+      "status": "pending"
+    },
+    {
+      "id": "ho_hi_fu",
+      "name": "ホーヒーフ",
+      "observed_date": "2026-11-26",
+      "observed_url": "https://note.com/ho_hi_fu/n/n638a90fec9a2",
+      "status": "pending"
+    },
+    {
+      "id": "alice_ai_blog",
+      "name": "えいりす",
+      "observed_date": "2026-11-23",
+      "observed_url": "https://note.com/alice_ai_blog/n/n9d2226087a55",
+      "status": "pending"
+    },
+    {
+      "id": "sankasei",
+      "name": "りぼんぼん",
+      "observed_date": "2026-11-21",
+      "observed_url": "https://note.com/sankasei/n/nd864d9e9c1ae",
+      "status": "pending"
+    },
+    {
+      "id": "real_crow6063",
+      "name": "ハムカツ",
+      "observed_date": "2026-11-01",
+      "observed_url": "https://note.com/real_crow6063/n/n811485ddf398",
+      "status": "pending"
+    },
+    {
+      "id": "kokoninokos",
+      "name": "パンダ（サブ垢）",
+      "observed_date": "2026-09-06",
+      "observed_url": "https://note.com/kokoninokos/n/n2839be570d81",
+      "status": "pending"
+    }
+  ],
+  "daily": {
+    "last_day": null,
+    "member_checked": [],
+    "shard_cursor": 0,
+    "seen": []
+  }
 }

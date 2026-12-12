@@ -1,22 +1,13 @@
-name: ROYAL ORIGIN update and publish
+name: ROYAL ORIGIN daily and publish
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'site/data/catalog.json'
-  issues:
-    types: [opened]
+    paths-ignore: ['site/data/catalog.json']
   schedule:
     - cron: '23 20 * * *'
   workflow_dispatch:
-    inputs:
-      target_date:
-        description: '追加調査日 YYYY-MM-DD（空欄は通常調査）'
-        required: false
-        type: string
 permissions:
   contents: write
-  issues: write
   pages: write
   id-token: write
 concurrency:
@@ -24,56 +15,30 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
-    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[ORIGIN] ')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      GH_TOKEN: ${{ github.token }}
-      ORIGIN_ISSUE: ${{ github.event.issue.number }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Test
         run: python -m unittest discover -s engine -p 'test_*.py'
-      - name: Validate request
-        id: request
-        if: github.event_name == 'issues'
-        run: python engine/request.py
-      - name: Collect
-        id: collect
-        if: github.event_name != 'push'
-        env:
-          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
-          TARGET_DATE: ${{ steps.request.outputs.start || inputs.target_date }}
-          END_DATE: ${{ steps.request.outputs.end }}
-        run: python engine/collect.py --date "$TARGET_DATE" --end "$END_DATE"
-      - name: Save changes
-        if: github.event_name != 'push'
+      - name: Daily bounded collection
+        run: python engine/daily.py
+      - name: Save catalog
         run: |
           git config user.name "royal-origin[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/catalog.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update discovery catalog"
+            git commit -m "Daily origin catalog update"
             git push
           fi
-      - name: Mark saved
-        if: github.event_name == 'issues'
-        run: PYTHONPATH=engine python -c "from collect import progress; progress(90, 'データ保存完了。GitHub Pagesへの反映中。')"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - name: Report failure
-        if: failure() && github.event_name == 'issues'
-        run: |
-          if gh issue view "$ORIGIN_ISSUE" --comments | grep -q 'ROYAL_ORIGIN_PROGRESS 0 rejected'; then exit 0; fi
-          gh issue comment "$ORIGIN_ISSUE" --body '<!-- ROYAL_ORIGIN_PROGRESS 0 failed -->
-          処理が失敗しました。Actionsの実行ログを確認してください。'
   deploy:
     needs: update
     runs-on: ubuntu-latest
@@ -84,28 +49,3 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
-  report:
-    needs: [update, deploy]
-    if: always() && github.event_name == 'issues' && startsWith(github.event.issue.title, '[ORIGIN] ') && needs.update.result == 'success'
-    runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
-      ORIGIN_ISSUE: ${{ github.event.issue.number }}
-      DEPLOY_RESULT: ${{ needs.deploy.result }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Final progress
-        run: |
-          python - <<'PY'
-          import json, os, sys
-          sys.path.insert(0,'engine')
-          from collect import progress
-          issue=os.environ['ORIGIN_ISSUE']
-          h=next((x for x in json.load(open('site/data/catalog.json'))['history'] if str(x.get('issue'))==issue),None)
-          if os.environ['DEPLOY_RESULT']!='success' or not h:
-              progress(90,'公開処理が失敗しました。Actionsを確認してください。','failed')
-          else:
-              progress(100,'新規 '+str(h['added'])+'件。'+h['status'],'limited' if h.get('limited') else 'success')
-          PY
