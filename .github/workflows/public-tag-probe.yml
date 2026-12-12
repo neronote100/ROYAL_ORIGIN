@@ -1,0 +1,43 @@
+name: Public tag pagination probe
+on:
+  push:
+    branches: ['research/cloudflare-probe']
+    paths: ['.github/workflows/public-tag-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect public navigation without internal API
+        run: |
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, urllib.robotparser as rp, re, time
+          from html.parser import HTMLParser
+          ua='RoyalOrigin/1.0 (+https://github.com/neronote100/ROYAL_ORIGIN)'
+          def fetch(url):
+              with u.urlopen(u.Request(url,headers={'User-Agent':ua}),timeout=15) as r:
+                  return r.read(3000000).decode('utf-8','replace')
+          robots=rp.RobotFileParser();robots.parse(fetch('https://note.com/robots.txt').splitlines())
+          class Links(HTMLParser):
+              def __init__(self):super().__init__();self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag in ('a','link') and a.get('href'):self.links.append((a.get('href'),a.get('rel',''),a.get('aria-label','')))
+          for tag in ('はじめてのnote','自己紹介'):
+              url='https://note.com/hashtag/'+p.quote(tag,safe='')+'?f=new'
+              if not robots.can_fetch(ua,url): print(tag,'disallowed');continue
+              time.sleep(2)
+              try:
+                  page=fetch(url);links=Links();links.feed(page)
+                  articles=set()
+                  nav=set()
+                  for href,rel,label in links.links:
+                      full=p.urljoin(url,href)
+                      if re.fullmatch(r'https://note\.com/[A-Za-z0-9_]+/n/n[a-f0-9]+',full):articles.add(full)
+                      if p.urlsplit(full).hostname=='note.com' and ('next' in rel or 'page=' in full or '次へ' in label):nav.add(full)
+                  print(tag,'public article links',len(articles),'pagination links',sorted(nav)[:10])
+                  print('date metadata range',sorted(set(re.findall(r'20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]+',page)))[:2])
+              except Exception as e:print(tag,type(e).__name__,str(e)[:100])
+          PY
