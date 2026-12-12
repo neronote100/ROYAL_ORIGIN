@@ -1,0 +1,35 @@
+name: RSS capacity and metadata check
+on:
+  push:
+    branches: ['research/cloudflare-probe']
+    paths: ['.github/workflows/rss-capacity-check.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 22790ea555b2278b984aaa641ecb8bd351265dcc
+      - run: |
+          PYTHONPATH=engine python - <<'PY'
+          import json, urllib.parse as p, xml.etree.ElementTree as ET
+          from daily import fetch,get,rules_for,Halt
+          from debut import rss_items
+          try:
+              rules=rules_for(fetch('https://note.com/robots.txt',200000).decode().splitlines())
+              if not rules:raise Halt('robots unavailable')
+              for tag in ('はじめてのnote','自己紹介','初投稿','note初投稿','初note','初note投稿'):
+                  try:
+                      raw=get('https://note.com/hashtag/'+p.quote(tag,safe='')+'/rss',rules)
+                      items=ET.fromstring(raw).findall('./channel/item')
+                      rows=rss_items(raw)
+                      keys=sorted({c.tag for i in items for c in i})
+                      image_fields={c.tag:dict(c.attrib) for i in items[:1] for c in i if any(k in c.tag.lower() for k in ('image','thumbnail','enclosure','media'))}
+                      print('FEED',tag,'items',len(items),'oldest',min((r['date']+' '+r['time'] for r in rows),default=None),'newest',max((r['date']+' '+r['time'] for r in rows),default=None),'keys',keys,'image attributes',json.dumps(image_fields,ensure_ascii=False)[:400],flush=True)
+                  except Halt:raise
+                  except Exception as e:print('FEED ERROR',tag,type(e).__name__,str(e)[:80],flush=True)
+          except Halt as e:print('STOP',e,flush=True)
+          PY
