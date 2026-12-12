@@ -1,3 +1,4 @@
+import {parseArticle,lookup} from './article.mjs';
 const MAX_DAYS=[31,29,31,30,31,30,31,31,30,31,30,31];
 const valid=(m,d)=>Number.isInteger(m)&&m>=1&&m<=12&&Number.isInteger(d)&&d>=1&&d<=MAX_DAYS[m-1];
 const idOf=s=>typeof s==='string'&&/^[A-Za-z0-9_]{1,64}$/.test(s)?s.toLowerCase():null;
@@ -13,8 +14,9 @@ async function input(req){
  const bytes=new Uint8Array(size);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.length}
  const obj=JSON.parse(new TextDecoder().decode(bytes));if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('invalid_json');return obj;
 }
-const publicFields='id,name,month,day,source';
-export default {async fetch(req,env){
+const publicFields='id,name,month,day,source,article_url';
+const lookupError=(e,json)=>json({error:['note_paused','lookup_limit','article_unavailable','date_unavailable'].includes(e.message)?e.message:'article_unavailable'},e.message==='lookup_limit'?429:e.message==='note_paused'?503:422);
+export function createWorker(resolveArticle=lookup){return {async fetch(req,env){
  const origin=req.headers.get('Origin'),allowed=origin===env.ALLOWED_ORIGIN;
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
  if(allowed)headers['Access-Control-Allow-Origin']=origin;
@@ -40,13 +42,17 @@ export default {async fetch(req,env){
   if(!allowed)return json({error:'origin'},403);
   if(req.method==='POST'&&path==='/birthdays'){
    let v;try{v=await input(req)}catch{return json({error:'invalid_json'},400)}
-   const id=profile(v.profile),m=v.month,d=v.day;
-   if(!id||!valid(m,d))return json({error:'invalid_input'},400);
+   const target=parseArticle(v.article_url);
+   if(!target||v.consent!==true)return json({error:'invalid_input'},400);
+   const id=target.id;
+   if(await env.BIRTHDAYS.prepare('SELECT id FROM birthdays WHERE id=? OR article_key=?').bind(id,target.key).first())return json({error:'already_registered'},409);
+   let entry;try{entry=await resolveArticle(target,env.BIRTHDAYS)}catch(e){return lookupError(e,json)}
+   const {month:m,day:d,name}=entry;if(!valid(m,d))return json({error:'date_unavailable'},422);
    const secret=code(),hash=await digest(secret);
-   try{const r=await env.BIRTHDAYS.prepare("INSERT INTO birthdays(id,name,month,day,source,manage_hash) VALUES(?,?,?,?,'self',?) ON CONFLICT(id) DO NOTHING").bind(id,id,m,d,hash).run();
+   try{const r=await env.BIRTHDAYS.prepare("INSERT INTO birthdays(id,name,month,day,source,article_url,article_key,manage_hash) VALUES(?,?,?,?,'self',?,?,?) ON CONFLICT DO NOTHING").bind(id,name,m,d,target.url,target.key,hash).run();
     if(!r.meta.changes)return json({error:'already_registered'},409);
    }catch(e){if(String(e).includes('daily registration limit'))return json({error:'daily_limit'},429);throw e}
-   return json({id,manage_code:secret},201);
+   return json({id,month:m,day:d,article_url:target.url,manage_code:secret},201);
   }
   const match=path.match(/^\/birthdays\/([A-Za-z0-9_]{1,64})$/);
   if(match&&['PATCH','DELETE'].includes(req.method)){
@@ -54,12 +60,19 @@ export default {async fetch(req,env){
    if(!/^Bearer [a-f0-9]{64}$/.test(auth))return json({error:'invalid_code'},403);
    const hash=await digest(auth.slice(7));
    let stmt;
-   if(req.method==='PATCH'){let v;try{v=await input(req)}catch{return json({error:'invalid_json'},400)}if(!valid(v.month,v.day))return json({error:'invalid_date'},400);
-    stmt=env.BIRTHDAYS.prepare("UPDATE birthdays SET month=?,day=? WHERE id=? AND source='self' AND manage_hash=?").bind(v.month,v.day,id,hash);
+   if(req.method==='PATCH'){let v;try{v=await input(req)}catch{return json({error:'invalid_json'},400)}
+    const target=parseArticle(v.article_url);if(!target||target.id!==id)return json({error:'invalid_input'},400);
+    if(!await env.BIRTHDAYS.prepare("SELECT id FROM birthdays WHERE id=? AND source='self' AND manage_hash=?").bind(id,hash).first())return json({error:'invalid_code_or_town'},403);
+    if(await env.BIRTHDAYS.prepare('SELECT id FROM birthdays WHERE article_key=? AND id<>?').bind(target.key,id).first())return json({error:'already_registered'},409);
+    let entry;try{entry=await resolveArticle(target,env.BIRTHDAYS)}catch(e){return lookupError(e,json)}
+    if(!valid(entry.month,entry.day))return json({error:'date_unavailable'},422);
+    stmt=env.BIRTHDAYS.prepare("UPDATE birthdays SET month=?,day=?,name=?,article_url=?,article_key=? WHERE id=? AND source='self' AND manage_hash=?").bind(entry.month,entry.day,entry.name,target.url,target.key,id,hash);
+    const r=await stmt.run();if(!r.meta.changes)return json({error:'invalid_code_or_town'},403);return json({ok:true,month:entry.month,day:entry.day});
    }else stmt=env.BIRTHDAYS.prepare("DELETE FROM birthdays WHERE id=? AND source='self' AND manage_hash=?").bind(id,hash);
    const r=await stmt.run();if(!r.meta.changes)return json({error:'invalid_code_or_town'},403);return json({ok:true});
   }
   return json({error:'not_found'},404);
  }catch{return json({error:'unavailable'},503)}
-}};
+}};}
+export default createWorker();
 export {valid,profile};
