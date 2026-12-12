@@ -1070,12 +1070,13 @@
     }
   ],
   "debut_stats": {
+    "engine_version": 2,
     "start": "2026-12-05",
     "window_start": "2026-12-05",
-    "updated": "2026-12-12T12:16+09:00",
+    "updated": "2026-12-12T13:01+09:00",
     "total": 1,
     "added": 0,
-    "queued": 30,
+    "queued": 107,
     "daily_attempts": 12,
     "daily_limit": 12,
     "stopped": false,
@@ -1083,17 +1084,45 @@
     "feed_ranges": {
       "はじめてのnote": {
         "count": 25,
-        "oldest": "2026-12-12",
-        "newest": "2026-12-12"
+        "oldest": "2026-12-12T12:34:56+09:00",
+        "newest": "2026-12-12T13:01:22+09:00",
+        "sampled_at": "2026-12-12T13:01+09:00",
+        "images": 25
       },
       "自己紹介": {
         "count": 25,
-        "oldest": "2026-12-12",
-        "newest": "2026-12-12"
+        "oldest": "2026-12-12T12:23:51+09:00",
+        "newest": "2026-12-12T13:01:26+09:00",
+        "sampled_at": "2026-12-12T13:01+09:00",
+        "images": 17
+      },
+      "初投稿": {
+        "count": 25,
+        "oldest": "2026-12-11T21:27:11+09:00",
+        "newest": "2026-12-12T11:23:09+09:00",
+        "sampled_at": "2026-12-12T13:01+09:00",
+        "images": 22
+      },
+      "note初投稿": {
+        "count": 25,
+        "oldest": "2026-12-06T16:55:10+09:00",
+        "newest": "2026-12-12T06:59:35+09:00",
+        "sampled_at": "2026-12-12T13:01+09:00",
+        "images": 20
+      },
+      "初note": {
+        "count": 25,
+        "oldest": "2026-11-09T21:25:47+09:00",
+        "newest": "2026-12-12T09:10:13+09:00",
+        "sampled_at": "2026-12-12T13:01+09:00",
+        "images": 17
       }
     },
+    "observed_creators": 108,
     "expired": 0,
-    "rss_ok": 2,
-    "feed_items": 50
+    "rss_ok": 5,
+    "feed_items": 125,
+    "local_older": 9,
+    "captured": 80
   }
 }
