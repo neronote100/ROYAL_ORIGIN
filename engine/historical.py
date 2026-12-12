@@ -79,7 +79,9 @@ def run(data,state,cfg,now,searcher=None,reader=None,checkpoint=lambda:None,benc
     rounds=state.setdefault('rounds',{});queue=state.setdefault('queue',{});done=set(state.get('done',[]))
     counts=Counter(r['date'] for r in known.values())
     if state.get('month')!=month:state.update(month=month,monthly_search=0)
-    if state.get('day')!=today:state.update(day=today,daily_search=0,daily_article=0,halted=False)
+    if state.get('day')!=today:
+        state.pop('reserved',None)
+        state.update(day=today,daily_search=0,daily_article=0,halted=False)
     report=dict(date=today,provider_ready=bool(searcher),queries=0,search_urls=0,rediscovered=0,verified_rediscovered=0,added=0,verified=0,checked=0,errors=[],target_days=len(days),searched=[],matches=[],new_ids=[],halted=False)
     if state.get('halted') or state.get('reserved'):
         report['halted']=True;return report
@@ -99,10 +101,14 @@ def run(data,state,cfg,now,searcher=None,reader=None,checkpoint=lambda:None,benc
             report['search_urls']+=1
             if (day,url) in expected:
                 report['rediscovered']+=1;report['matches'].append(url)
-            if url not in done and (match[1] not in known or benchmark):queue.setdefault(url,day)
+            task=day+'|'+url
+            if task not in done and (match[1] not in known or benchmark):queue.setdefault(task,day)
         checkpoint()
     if not state.get('halted') and reader:
-        for url,day in sorted(queue.items(),key=lambda x:(counts[x[1]],x[1],x[0]))[:max(0,MAX_ARTICLE-state['daily_article'])]:
+        for task,day in sorted(queue.items(),key=lambda x:(not (benchmark and (x[1],x[0].split('|',1)[-1]) in expected),counts[x[1]],x[1],x[0]))[:max(0,MAX_ARTICLE-state['daily_article'])]:
+            url=task.split('|',1)[-1]
+            if ARTICLE.fullmatch(url)[1] in known and not benchmark:
+                queue.pop(task,None);done.add(task);continue
             state['daily_article']+=1;state['reserved']='article';checkpoint()
             report['checked']+=1
             try:
@@ -112,10 +118,12 @@ def run(data,state,cfg,now,searcher=None,reader=None,checkpoint=lambda:None,benc
                     if (day,url) in expected:report['verified_rediscovered']+=1
                     if r['id'] not in known:
                         known[r['id']]=r;counts[day]+=1;report['added']+=1;report['new_ids'].append(r['id'])
+                        data['sync_candidates']=sorted(known.values(),key=lambda r:(r['date'],r.get('time',''),r['id']))
                 # Unconfirmed data is not published; record checked URL separately.
-                done.add(url);queue.pop(url,None)
+                done.add(task);queue.pop(task,None)
             except Halt as e:
                 state['halted']=True;report['errors'].append(str(e))
+                data.setdefault('daily',{}).update(last_day=today,stopped=True)
                 if e.retry_after:data['note_retry_after']=e.retry_after
                 break
             except Exception as e:

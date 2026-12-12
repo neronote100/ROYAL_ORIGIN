@@ -1,7 +1,6 @@
 name: Historical independent discovery check
 on:
-  push:
-    branches: ['feature/historical-sync-search']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
