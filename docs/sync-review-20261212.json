@@ -1,0 +1,367 @@
+{
+  "date": "2026-12-12",
+  "method": "公開記事の日付・対象タグ・初投稿の表現を確認。既存候補8件は既存根拠を維持。投稿全履歴・フォロワー数・画像URLは未確認。",
+  "target_members": 44,
+  "target_days": 39,
+  "covered_days": 39,
+  "covered_members": 44,
+  "added": 32,
+  "total": 40,
+  "members": [
+    {
+      "id": "hono9556",
+      "name": "Hono",
+      "date": "2024-06-24",
+      "candidates": [
+        "ed_kaizen"
+      ]
+    },
+    {
+      "id": "yume_suisho",
+      "name": "水晶ゆめ",
+      "date": "2025-03-25",
+      "candidates": [
+        "akomot"
+      ]
+    },
+    {
+      "id": "fresh_loris1944",
+      "name": "名前もと",
+      "date": "2025-06-17",
+      "candidates": [
+        "ayamomono"
+      ]
+    },
+    {
+      "id": "airoumu_rin",
+      "name": "凛",
+      "date": "2025-07-05",
+      "candidates": [
+        "legit_agapan1514"
+      ]
+    },
+    {
+      "id": "akari_seaart",
+      "name": "赤髪のあかり",
+      "date": "2025-07-20",
+      "candidates": [
+        "hachimaru8080"
+      ]
+    },
+    {
+      "id": "sui_ai_drawing",
+      "name": "スイ",
+      "date": "2025-08-01",
+      "candidates": [
+        "aiasmr_love_gen"
+      ]
+    },
+    {
+      "id": "digital_sashimi",
+      "name": "デジさしみ",
+      "date": "2025-08-25",
+      "candidates": [
+        "yhaaagi"
+      ]
+    },
+    {
+      "id": "prettyracoon_c",
+      "name": "ちびたぬき",
+      "date": "2025-08-26",
+      "candidates": [
+        "vivid_swan4754"
+      ]
+    },
+    {
+      "id": "wise_rat6355",
+      "name": "雪綴ゆき",
+      "date": "2025-08-31",
+      "candidates": [
+        "hobo_90do"
+      ]
+    },
+    {
+      "id": "ai_08creator",
+      "name": "茉白トキ",
+      "date": "2025-09-04",
+      "candidates": [
+        "nosaki0_0sano"
+      ]
+    },
+    {
+      "id": "yokayoka5103",
+      "name": "まるよか",
+      "date": "2025-09-10",
+      "candidates": [
+        "satsuki_hsph"
+      ]
+    },
+    {
+      "id": "aiby_masuhiyo",
+      "name": "あいびより。",
+      "date": "2025-10-07",
+      "candidates": [
+        "natsuo_design"
+      ]
+    },
+    {
+      "id": "juicy_flea5682",
+      "name": "くみっきー",
+      "date": "2025-11-13",
+      "candidates": [
+        "tender_lilac286"
+      ]
+    },
+    {
+      "id": "kan_mina867",
+      "name": "Mina",
+      "date": "2025-12-20",
+      "candidates": [
+        "nei_gfree"
+      ]
+    },
+    {
+      "id": "tenkai_notes",
+      "name": "天界記録",
+      "date": "2026-01-31",
+      "candidates": [
+        "between_lines_"
+      ]
+    },
+    {
+      "id": "ojisan_chinpan",
+      "name": "ちんぱん",
+      "date": "2026-02-07",
+      "candidates": [
+        "merukariko"
+      ]
+    },
+    {
+      "id": "vivid_honest7436",
+      "name": "ルミエル．Ｈ",
+      "date": "2026-03-24",
+      "candidates": [
+        "shuty_777"
+      ]
+    },
+    {
+      "id": "noble_yarrow4431",
+      "name": "止まらない総務ママ",
+      "date": "2026-04-13",
+      "candidates": [
+        "nekurajapan"
+      ]
+    },
+    {
+      "id": "mulcombox",
+      "name": "マツリカ",
+      "date": "2026-05-18",
+      "candidates": [
+        "awa_iro"
+      ]
+    },
+    {
+      "id": "holy_zebra4796",
+      "name": "真智｜machi",
+      "date": "2026-05-21",
+      "candidates": [
+        "nontabi_mie"
+      ]
+    },
+    {
+      "id": "lithe_murre6431",
+      "name": "花乃（かの）",
+      "date": "2026-06-16",
+      "candidates": [
+        "citrus_tanode"
+      ]
+    },
+    {
+      "id": "fashion_life01",
+      "name": "マミー",
+      "date": "2026-06-29",
+      "candidates": [
+        "mi_ikiteru8722"
+      ]
+    },
+    {
+      "id": "gifted_owl2148",
+      "name": "こじまる",
+      "date": "2026-07-03",
+      "candidates": [
+        "atit_wp"
+      ]
+    },
+    {
+      "id": "late_mugi6",
+      "name": "らて",
+      "date": "2026-08-05",
+      "candidates": [
+        "onchan_ogswr"
+      ]
+    },
+    {
+      "id": "lofty_eagle5366",
+      "name": "久世 拓弥",
+      "date": "2026-08-22",
+      "candidates": [
+        "sophia_mei",
+        "prime_parrot405"
+      ]
+    },
+    {
+      "id": "nisetarzan",
+      "name": "マボロシプロレス",
+      "date": "2026-08-22",
+      "candidates": [
+        "sophia_mei",
+        "prime_parrot405"
+      ]
+    },
+    {
+      "id": "saigo_wa_kan",
+      "name": "山田、最後は勘。",
+      "date": "2026-08-24",
+      "candidates": [
+        "shohei_life360"
+      ]
+    },
+    {
+      "id": "nero_notelover",
+      "name": "ネロ🌙",
+      "date": "2026-08-25",
+      "candidates": [
+        "hurry_room"
+      ]
+    },
+    {
+      "id": "lazyreiji1228",
+      "name": "イズミ",
+      "date": "2026-08-25",
+      "candidates": [
+        "hurry_room"
+      ]
+    },
+    {
+      "id": "zoohones",
+      "name": "zoo",
+      "date": "2026-08-26",
+      "candidates": [
+        "sho_mylife"
+      ]
+    },
+    {
+      "id": "hip_badger4262",
+      "name": "ウタ",
+      "date": "2026-08-27",
+      "candidates": [
+        "naaakani_my"
+      ]
+    },
+    {
+      "id": "kanu2434",
+      "name": "KANU",
+      "date": "2026-08-27",
+      "candidates": [
+        "naaakani_my"
+      ]
+    },
+    {
+      "id": "good_ixia6698",
+      "name": "堂安咲和",
+      "date": "2026-08-29",
+      "candidates": [
+        "kazu_lab_life"
+      ]
+    },
+    {
+      "id": "nori_mochi2026",
+      "name": "のりもち",
+      "date": "2026-08-31",
+      "candidates": [
+        "naginokiroku"
+      ]
+    },
+    {
+      "id": "fukurai_mone",
+      "name": "福来モネ",
+      "date": "2026-08-31",
+      "candidates": [
+        "naginokiroku"
+      ]
+    },
+    {
+      "id": "fcs_homecenter",
+      "name": "伊藤ポップ",
+      "date": "2026-09-04",
+      "candidates": [
+        "pure_whale2290"
+      ]
+    },
+    {
+      "id": "00irea00",
+      "name": "紡えり",
+      "date": "2026-09-05",
+      "candidates": [
+        "mild_murre2082"
+      ]
+    },
+    {
+      "id": "galatea_note",
+      "name": "がらてあ",
+      "date": "2026-09-05",
+      "candidates": [
+        "mild_murre2082"
+      ]
+    },
+    {
+      "id": "kuromame_tsumugi",
+      "name": "黒豆つむぎ",
+      "date": "2026-09-19",
+      "candidates": [
+        "kototori_3"
+      ]
+    },
+    {
+      "id": "miyavin03",
+      "name": "mman.｜ままん。",
+      "date": "2026-09-21",
+      "candidates": [
+        "mopo_core"
+      ]
+    },
+    {
+      "id": "okashina_cycle",
+      "name": "みんとのみ",
+      "date": "2026-10-03",
+      "candidates": [
+        "chic_raven1136"
+      ]
+    },
+    {
+      "id": "soh_style_work",
+      "name": "まりも",
+      "date": "2026-10-05",
+      "candidates": [
+        "tsukinoshima25"
+      ]
+    },
+    {
+      "id": "mute_mink3681",
+      "name": "賢者スタン",
+      "date": "2026-10-07",
+      "candidates": [
+        "boku_himajin"
+      ]
+    },
+    {
+      "id": "sharotto",
+      "name": "シャーロット",
+      "date": "2026-10-08",
+      "candidates": [
+        "wakame_and_cat"
+      ]
+    }
+  ],
+  "missing_days": []
+}
