@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths-ignore: ['site/data/catalog.json', 'engine/debut_state.json']
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,38 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

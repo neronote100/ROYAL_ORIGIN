@@ -9,8 +9,8 @@ class DebutTest(unittest.TestCase):
         self.assertEqual(first_rss([self.x,{**self.x,'url':'https://note.com/x/n/nabcded','time':'13:00'}],self.x),'oldest_match')
         self.assertEqual(first_rss([],self.x),'unavailable')
     def test_title(self):
-        self.assertTrue(intro('はじめてのnote｜自己紹介',[]))
-        self.assertTrue(intro('自己紹介',['自己紹介']))
+        self.assertFalse(intro('はじめてのnote｜自己紹介',[]))
+        self.assertFalse(intro('自己紹介',['自己紹介']))
         self.assertFalse(intro('日記',['自己紹介']))
         self.assertFalse(intro('2回目のはじめてのnote',['はじめてのnote']))
     def test_metadata(self):
@@ -39,7 +39,7 @@ class DebutTest(unittest.TestCase):
         self.assertEqual(r['thumbnail'],'https://assets.st-note.com/test.png')
         self.assertEqual(r['name'],'名前')
         self.assertTrue(r['published_at'].endswith('12:00:31+09:00'))
-        v,record=rss_record([r],{**r,'tags':['初投稿'],'trusted_tag':True},'2026-12-12')
+        v,record=rss_record([r],{**r,'tags':['はじめてのnote'],'trusted_tag':True},'2026-12-12')
         self.assertEqual(v,'single_match')
         self.assertEqual(record['thumbnail'],r['thumbnail'])
     def test_multiple_and_full(self):
@@ -59,6 +59,16 @@ class DebutTest(unittest.TestCase):
         self.assertEqual(stats['local_older'],1)
         self.assertEqual(queue,{})
     def test_tags(self):
-        self.assertIn('note初投稿',scheduled_tags(0,True))
-        self.assertTrue(intro('日常の話',['初note']))
+        self.assertEqual(scheduled_tags(0,True),('はじめてのnote',))
+        self.assertEqual(scheduled_tags(5),('はじめてのnote',))
+        self.assertFalse(intro('日常の話',['初note']))
+        self.assertTrue(intro('日常の話',['はじめてのnote']))
         self.assertFalse(intro('復帰しました',['初note']))
+
+    def test_other_tag_not_captured(self):
+        from collections import Counter
+        seen={};queue={};done=set();stats=Counter()
+        capture([self.x],'自己紹介','2026-12-12','2026-12-05',set(),{},done,queue,seen,stats)
+        self.assertEqual(queue,{})
+        self.assertEqual(seen,{})
+        self.assertIsNone(rss_record([self.x],{**self.x,'tags':['初投稿'],'trusted_tag':True},'2026-12-12')[1])

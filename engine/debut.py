@@ -6,8 +6,8 @@ from sync import metadata
 PATH=ROOT/'site/data/catalog.json'
 STATE=ROOT/'engine/debut_state.json'
 START='2026-12-05'
-TAGS=('はじめてのnote','自己紹介','初投稿','note初投稿','初note','初note投稿')
-STRONG_TAGS=set(TAGS)-{'自己紹介'}
+TAGS=('はじめてのnote',)
+STRONG_TAGS=set(TAGS)
 RSS_MAX=25
 DAILY_LIMIT=24
 V2_START='2026-12-12'
@@ -19,7 +19,7 @@ def image_url(s):
     u=p.urlsplit(s)
     return s if u.scheme=='https' and u.hostname in HOSTS and not u.username and not u.password and len(s)<2500 else None
 def intro(title,tags):
-    return bool(not RESTART.search(title) and (FIRST.search(title) or bool(STRONG_TAGS.intersection(tags)) or ('自己紹介' in tags and '自己紹介' in title)))
+    return bool('はじめてのnote' in tags and not RESTART.search(title))
 def timestamp(value):
     try:d=dt.datetime.fromisoformat(value.replace('Z','+00:00'))
     except ValueError:d=email.utils.parsedate_to_datetime(value)
@@ -73,6 +73,7 @@ def known_older(seen,x):
     old=seen.get(x['id'])
     return bool(old and old['url']!=x['url'] and old['stamp']<stamp(x))
 def capture(rows,tag,today,oldest,exclude,accepted,done,queue,seen,stats):
+    if tag not in TAGS:return
     for x in rows:
         if x['id'] not in exclude and x['date']<=today:observe(seen,x,today)
     for x in rows:
@@ -85,9 +86,7 @@ def capture(rows,tag,today,oldest,exclude,accepted,done,queue,seen,stats):
         item.update(x,tags=tags,trusted_tag=True)
         stats['captured']+=1
 def scheduled_tags(hour,bootstrap=False):
-    if bootstrap:return TAGS[:-1]
-    rotation=('自己紹介','初投稿','自己紹介','note初投稿','自己紹介','初note')
-    return ('はじめてのnote',rotation[hour%len(rotation)])
+    return TAGS
 def article(page,x,today):
     m=metadata(page).meta
     published=m.get('article:published_time') or m.get('datePublished')
@@ -129,7 +128,7 @@ def reader_items(payload,today):
     return result
 
 def slot_key(now):
-    return now.date().isoformat()+'-'+str(now.hour)
+    return now.date().isoformat()+'-'+str(now.hour)+'-'+str(now.minute//30)
 
 def save(path,obj):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
@@ -137,21 +136,21 @@ def main():
     now=dt.datetime.now(JST);today=now.date().isoformat();slot=slot_key(now)
     data=json.loads(PATH.read_text());cfg=json.loads((ROOT/'engine/config.json').read_text())
     state=json.loads(STATE.read_text()) if STATE.exists() else {}
-    v2=state.get('engine_version')==2
-    if v2 and state.get('last_slot')==slot:print('Debut already ran this hour; no requests.');return
+    v2=state.get('engine_version')==3
+    if v2 and state.get('last_slot')==slot:print('Debut already ran this half-hour; no requests.');return
     if state.get('last_day')==today and state.get('halted'):print('Debut access halted for today; no requests.');return
     spent=state.get('daily_attempts',0) if state.get('last_day')==today else 0
     # Honor the old daily cap on migration day. Thereafter one RSS request per
     # verification permits 24 checks, no greater than the former 12x2 requests.
     cap=12 if today<=V2_START else DAILY_LIMIT
-    budget=max(0,min(1,cap-spent))
+    budget=max(0,min(1,cap-spent)) if now.minute>=30 else 0
     exclude=set(cfg.get('allowed_ids',[]))|set(cfg.get('exclude',[]))
-    rows={r['id']:r for r in data.get('debuts',[]) if r['id'] not in exclude and r['date']>=START}
-    queue={x['url']:x for x in state.get('queue',[]) if x['id'] not in exclude and x['id'] not in rows and START<=x['date']<=today and ARTICLE.fullmatch(x['url'])}
+    rows={r['id']:r for r in data.get('debuts',[]) if r['id'] not in exclude and r['date']>=START and 'はじめてのnote' in r.get('tags',[])}
+    queue={x['url']:x for x in state.get('queue',[]) if x['id'] not in exclude and x['id'] not in rows and START<=x['date']<=today and ARTICLE.fullmatch(x['url']) and 'はじめてのnote' in x.get('tags',[])}
     # The previous queue was directly captured from official tags, unless imported.
     # Do not assume historical unlabelled imports were trusted.
     seen=state.get('observed',{});done=set(state.get('done',[]));tries=state.get('tries',{})
-    before=len(rows);stats=Counter();errors=[];stopped=False;oldest=max(START,str(now.date()-dt.timedelta(days=7)));feed_ranges=dict(state.get('feed_ranges',{}))
+    before=len(rows);stats=Counter();errors=[];stopped=False;oldest=max(START,str(now.date()-dt.timedelta(days=7)));feed_ranges={k:v for k,v in state.get('feed_ranges',{}).items() if k in TAGS}
     for file in sorted((ROOT/'engine/debut_imports').glob('*.json'))[:10]:
         try:
             if file.stat().st_size>500_000:continue
@@ -181,7 +180,7 @@ def main():
         for url,x in list(queue.items()):
             if known_older(seen,x):
                 done.add(url);queue.pop(url);stats['local_older']+=1
-        state.update(engine_version=2,last_day=today,last_slot=slot,daily_attempts=spent,halted=False,queue=list(queue.values()),done=sorted(done),tries=tries,observed=seen,feed_ranges=feed_ranges)
+        state.update(engine_version=3,last_day=today,last_slot=slot,daily_attempts=spent,halted=False,queue=list(queue.values()),done=sorted(done),tries=tries,observed=seen,feed_ranges=feed_ranges)
         save(STATE,state)
         print('DEBUT capture saved',len(queue),'local excluded',stats['local_older'],flush=True)
         # Prefer explicit first-post markers, alternate age to avoid starving old leads.
@@ -213,8 +212,8 @@ def main():
         stopped=True;errors.append(str(e)[:120])
     data['debut_schema']=1
     data['debuts']=sorted(rows.values(),key=lambda r:(r['date'],r['time'],r['id']),reverse=True)
-    data['debut_stats']=dict(engine_version=2,start=START,window_start=oldest,updated=now.isoformat(timespec='minutes'),total=len(rows),added=len(rows)-before,queued=len(queue),daily_attempts=spent+stats['attempts'],daily_limit=cap,stopped=stopped,errors=errors[:8],feed_ranges=feed_ranges,observed_creators=len(seen),**dict(stats))
-    state.update(engine_version=2,last_day=today,last_slot=slot,daily_attempts=spent+stats['attempts'],halted=stopped,queue=list(queue.values()),done=sorted(done),tries=tries,observed=seen,feed_ranges=feed_ranges)
+    data['debut_stats']=dict(engine_version=3,start=START,window_start=oldest,updated=now.isoformat(timespec='minutes'),total=len(rows),added=len(rows)-before,queued=len(queue),daily_attempts=spent+stats['attempts'],daily_limit=cap,stopped=stopped,errors=errors[:8],feed_ranges=feed_ranges,observed_creators=len(seen),**dict(stats))
+    state.update(engine_version=3,last_day=today,last_slot=slot,daily_attempts=spent+stats['attempts'],halted=stopped,queue=list(queue.values()),done=sorted(done),tries=tries,observed=seen,feed_ranges=feed_ranges)
     for path,obj in [(PATH,data),(STATE,state)]:save(path,obj)
     print('DEBUT RESULTS',json.dumps(data['debut_stats'],ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

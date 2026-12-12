@@ -36,3 +36,6 @@ RSS sampling now runs at 05:23, 11:23, 17:23 and 23:23 JST, with a shared maximu
 
 ## Discovery v2
 Hourly public RSS capture, primary tag plus rotating secondary, five tags at initial bootstrap. Official media:thumbnail and note:creatorName are used directly; no article-page fetch for new records. Verification requires matching oldest entry in a non-truncated (<25) creator RSS; same-second ambiguity and incomplete feeds are rejected. Previously observed earlier articles exclude leads locally. The verification limit is one author RSS per hour, 24 per day (old 12 cap retained on migration day). Stops on access restrictions. Capture and verification are separate phases with durable checkpoint. Coverage is partial and no 100/day guarantee. No unofficial API.
+
+## Current policy v3 — はじめてのnote only
+Only the exact official hashtag はじめてのnote is used for new discovery and reader imports. Other-tag-only leads are removed from the active verification queue; earlier observed public articles remain as local negative evidence. Scheduled capture at :08 and :38 JST, one verification in the second half of each hour, 24/day max (12 migration day). Previously registered town and historical sync records are retained. No claim of complete coverage. No internal API.
