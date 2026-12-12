@@ -1,18 +1,8 @@
 {
-  "updated": "2026-12-12（初期調査）",
-  "note": "初期調査データ・定期実行未確認",
+  "updated": "2026-12-12T09:34+09:00",
+  "note": "限定調査: RSSのみ（外部検索キー未設定・過去日網羅不可） / タグRSS成功 3/3",
   "backfill_cursor": "2026-08-25",
   "records": [
-    {
-      "id": "nero_notelover",
-      "name": "ネロ🌙",
-      "date": "2026-08-25",
-      "time": "05:16",
-      "status": "self_reported",
-      "url": "https://note.com/nero_notelover/n/ne4843208abbe",
-      "source": "public_search",
-      "added": "2026-12-12"
-    },
     {
       "id": "nekomanma__e",
       "name": "nekomanma__e",
@@ -30,6 +20,16 @@
       "time": "00:50",
       "status": "candidate",
       "url": "https://note.com/lush_mint7991/n/n985b94a8c9f7",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "nero_notelover",
+      "name": "ネロ🌙",
+      "date": "2026-08-25",
+      "time": "05:16",
+      "status": "self_reported",
+      "url": "https://note.com/nero_notelover/n/ne4843208abbe",
       "source": "public_search",
       "added": "2026-12-12"
     },
@@ -64,22 +64,22 @@
       "added": "2026-12-12"
     },
     {
+      "id": "light_moose8784",
+      "name": "小さな旅人と世界へ",
+      "date": "2026-08-25",
+      "time": "17:36",
+      "status": "candidate",
+      "url": "https://note.com/light_moose8784/n/n02bfc3cd15b4",
+      "source": "public_search",
+      "added": "2026-12-12"
+    },
+    {
       "id": "ishokujuu_mai",
       "name": "mai",
       "date": "2026-08-25",
       "time": "19:29",
       "status": "candidate",
       "url": "https://note.com/ishokujuu_mai/n/nbd7ac81a3e93",
-      "source": "public_search",
-      "added": "2026-12-12"
-    },
-    {
-      "id": "mame___ko",
-      "name": "mame",
-      "date": "2026-08-25",
-      "time": "21:39",
-      "status": "candidate",
-      "url": "https://note.com/mame___ko/n/n6c0b1161e607",
       "source": "public_search",
       "added": "2026-12-12"
     },
@@ -94,15 +94,26 @@
       "added": "2026-12-12"
     },
     {
-      "id": "light_moose8784",
-      "name": "小さな旅人と世界へ",
+      "id": "mame___ko",
+      "name": "mame",
       "date": "2026-08-25",
-      "time": "17:36",
+      "time": "21:39",
       "status": "candidate",
-      "url": "https://note.com/light_moose8784/n/n02bfc3cd15b4",
+      "url": "https://note.com/mame___ko/n/n6c0b1161e607",
       "source": "public_search",
       "added": "2026-12-12"
     }
   ],
-  "history": []
+  "history": [
+    {
+      "at": "2026-12-12T09:34+09:00",
+      "added": 0,
+      "status": "限定調査: RSSのみ（外部検索キー未設定・過去日網羅不可） / タグRSS成功 3/3",
+      "days": [
+        "2026-08-25"
+      ],
+      "issue": "1",
+      "limited": true
+    }
+  ]
 }
