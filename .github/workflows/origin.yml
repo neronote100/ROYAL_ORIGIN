@@ -2,9 +2,9 @@ name: ROYAL ORIGIN daily and publish
 on:
   push:
     branches: [main]
-    paths-ignore: ['site/data/catalog.json']
+    paths-ignore: ['site/data/catalog.json', 'engine/debut_state.json']
   schedule:
-    - cron: '23 20 * * *'
+    - cron: '23 2,8,14,20 * * *'
   workflow_dispatch:
 permissions:
   contents: write

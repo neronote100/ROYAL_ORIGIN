@@ -1,0 +1,1 @@
+Optional public metadata exports from Nero Swipe Reader. Place validated royal-origin-hashtag-v1 JSON files here; no private or authenticated account data. The importer verifies candidates independently. See the main README.

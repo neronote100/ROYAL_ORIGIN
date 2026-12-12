@@ -9,7 +9,7 @@
   let rows=(d.debuts||[]).filter(r=>(period==='all'||(period==='today'?r.date===today:r.date>=cutoff))&&(!q||(r.name+' '+r.title+' '+r.id).toLowerCase().includes(q)));
   rows.sort((a,b)=>(e('debutSort').value==='old'?1:-1)*(a.date+' '+a.time).localeCompare(b.date+' '+b.time));
   e('debutTotal').textContent=(d.debuts||[]).length;e('debutAdded').textContent=s.added||0;e('debutQueued').textContent=s.queued||0;
-  e('debutStats').textContent=(s.updated?'更新 '+s.updated+' ｜ RSS '+(s.rss_ok||0)+'/2 ｜ 調査 '+(s.attempts||0)+'件 ｜ 先行投稿除外 '+(s.older_post||0)+'件':'初回取得待ち')+(s.stopped?' ｜ 取得停止':'');
+  e('debutStats').textContent=(s.updated?'更新 '+s.updated+' ｜ RSS '+(s.rss_ok||0)+'/2 ｜ 調査 '+(s.attempts||0)+'件 ｜ 本日累計 '+(s.daily_attempts||0)+'/12 ｜ 先行投稿除外 '+(s.older_post||0)+'件':'初回取得待ち')+(s.stopped?' ｜ 取得停止':'');
   const out=e('debutResults');out.replaceChildren();e('debutCount').textContent=rows.length+'件';
   for(const r of rows.slice(0,limit)){
    const card=node('article','','debut-card'),thumb=link('記事を見る ↗',r.url);thumb.className='debut-thumb';

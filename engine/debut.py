@@ -48,18 +48,66 @@ def article(page,x,today):
     if not title or not intro(title,tags) or day!=x['date'] or not START<=day<=today:return None
     strong=bool(FIRST.search(title) or 'はじめてのnote' in tags)
     return dict(id=x['id'],name=x['name'],date=day,time=clock,title=title,url=x['url'],thumbnail=image_url(m.get('og:image')),status='rss_single',royal=False,source='tag_and_creator_rss',tags=tags,evidence=('初投稿の表現・タグ' if strong else '自己紹介タグ・タイトル')+'と公開日時・本人RSSの唯一の記事が一致。削除・非公開記事やRSSの収録制限は確認不可。',added=today,checked=today)
+def reader_items(payload,today):
+    """Accept only already obtained public article metadata from Nero Swipe Reader.
+    No cookies, owner identity, body, likes, descriptions or account data."""
+    if not isinstance(payload,dict) or payload.get('format')!='royal-origin-hashtag-v1':
+        return []
+    tag=payload.get('hashtag')
+    if tag not in TAGS:return []
+    items=payload.get('items')
+    if not isinstance(items,list) or len(items)>200:return []
+    result=[]
+    for row in items:
+        if not isinstance(row,dict):continue
+        url=row.get('url','')
+        if not isinstance(url,str):continue
+        m=ARTICLE.fullmatch(url)
+        if not m:continue
+        id=m[1]
+        if row.get('urlname')!=id:continue
+        try:day,clock=parse_date(row.get('publishAt') or '')
+        except (ValueError,TypeError,AttributeError):continue
+        title=row.get('name','');name=row.get('nickname','')
+        if not isinstance(title,str) or not isinstance(name,str) or not START<=day<=today or not intro(title,[tag]):continue
+        result.append(dict(id=id,url=url,date=day,time=clock,title=title[:300],name=name[:120] or id,tags=[tag]))
+    return result
+
+def slot_key(now):
+    return now.date().isoformat()+'-'+str(now.hour//6)
+
 def save(path,obj):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
 def main():
     now=dt.datetime.now(JST);today=now.date().isoformat()
     data=json.loads(PATH.read_text());cfg=json.loads((ROOT/'engine/config.json').read_text())
     state=json.loads(STATE.read_text()) if STATE.exists() else {}
-    if state.get('last_day')==today:print('Debut discovery already ran today; no requests.');return
+    slot=slot_key(now)
+    last_slot=state.get('last_slot')
+    if last_slot==slot:print('Debut discovery already ran this six-hour slot; no requests.');return
+    if state.get('last_day')==today and state.get('halted'):print('Debut access halted for today; no requests.');return
+    spent=state.get('daily_attempts',0) if state.get('last_day')==today else 0
+    # Existing v1 run may already have used the daily budget.
+    if state.get('last_day')==today and 'daily_attempts' not in state:spent=int(data.get('debut_stats',{}).get('attempts',0))
+    budget=max(0,min(3,12-spent))
     exclude=set(cfg.get('allowed_ids',[]))|set(cfg.get('exclude',[]))
     rows={r['id']:r for r in data.get('debuts',[]) if r['id'] not in exclude and r['date']>=START}
     queue={x['url']:x for x in state.get('queue',[]) if x['id'] not in exclude and x['id'] not in rows and START<=x['date']<=today and ARTICLE.fullmatch(x['url'])}
     done=set(state.get('done',[]));tries=state.get('tries',{})
     before=len(rows);stats=Counter();errors=[];stopped=False;oldest=str(now.date()-dt.timedelta(days=7));feed_ranges={}
+    # Manually provided public metadata exports are just leads, not trusted first-post proof.
+    for file in sorted((ROOT/'engine/debut_imports').glob('*.json'))[:10]:
+        try:
+            if file.stat().st_size>500_000:continue
+            for x in reader_items(json.loads(file.read_text()),today):
+                if x['id'] not in exclude and x['id'] not in rows and x['url'] not in done:
+                    item=queue.setdefault(x['url'],{**x,'tags':[]})
+                    item['tags']=sorted(set(item.get('tags',[]))|set(x['tags']))
+        except (ValueError,OSError):errors.append('import invalid')
+    # Keep the backlog bounded. Previously accepted records remain permanently.
+    expired=[url for url,x in queue.items() if x['date']<max(START,oldest)]
+    for url in expired:queue.pop(url,None)
+    stats['expired']=len(expired)
     print('DEBUT start',START,'today',today,flush=True)
     try:
         rules=rules_for(fetch('https://note.com/robots.txt',200_000).decode().splitlines())
@@ -78,7 +126,9 @@ def main():
         # Fresh items first: the single-entry signal may disappear as authors post again.
         order=sorted(queue.values(),key=lambda x:(x['date'],x['time'],x['url']),reverse=True)
         print('DEBUT feeds',json.dumps(feed_ranges,ensure_ascii=False),'queued',len(queue),flush=True)
-        for x in order[:12]:
+        # Alternate newest and oldest leads so a busy tag cannot starve yesterday's queue.
+        if now.hour//6%2:order.reverse()
+        for x in order[:budget]:
             url=x['url'];id=x['id']
             if id in rows:done.add(url);queue.pop(url,None);continue
             stats['attempts']+=1
@@ -104,8 +154,8 @@ def main():
         stopped=True;errors.append(str(e)[:120])
     data['debut_schema']=1
     data['debuts']=sorted(rows.values(),key=lambda r:(r['date'],r['time'],r['id']),reverse=True)
-    data['debut_stats']=dict(start=START,window_start=max(START,oldest),updated=now.isoformat(timespec='minutes'),total=len(rows),added=len(rows)-before,queued=len(queue),stopped=stopped,errors=errors[:8],feed_ranges=feed_ranges,**dict(stats))
-    state.update(last_day=today,queue=list(queue.values()),done=sorted(done),tries=tries)
+    data['debut_stats']=dict(start=START,window_start=max(START,oldest),updated=now.isoformat(timespec='minutes'),total=len(rows),added=len(rows)-before,queued=len(queue),daily_attempts=spent+stats['attempts'],daily_limit=12,stopped=stopped,errors=errors[:8],feed_ranges=feed_ranges,**dict(stats))
+    state.update(last_day=today,last_slot=slot,daily_attempts=spent+stats['attempts'],halted=stopped,queue=list(queue.values()),done=sorted(done),tries=tries)
     save(PATH,data);save(STATE,state)
     print('DEBUT RESULTS',json.dumps(data['debut_stats'],ensure_ascii=False),flush=True)
 if __name__=='__main__':main()
