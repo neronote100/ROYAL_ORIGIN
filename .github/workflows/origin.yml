@@ -1,15 +1,10 @@
-name: ROYAL ORIGIN birthday calendar
+name: ROYAL ORIGIN Cloudflare-only CI
 on:
   push:
     branches: [main, 'feature/**']
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: ${{ github.ref == 'refs/heads/main' && 'royal-origin' || github.ref }}
-  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -20,33 +15,9 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/birthday.test.mjs
-      - run: node --check site/birthday.js
+      - run: node --check cloudflare/public/birthday.js
       - name: Browser smoke test
         run: |
           python -m pip install playwright
           python -m playwright install chromium
           python tests/birthday_smoke.py
-      - name: Prepare only birthday calendar public files
-        if: github.ref == 'refs/heads/main'
-        run: |
-          mkdir -p public-build/data
-          cp site/index.html site/birthday.js public-build/
-          cp site/data/birthdays.json public-build/data/
-          touch public-build/.nojekyll
-      - uses: actions/configure-pages@v5
-        if: github.ref == 'refs/heads/main'
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
-        with:
-          path: public-build
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: verify
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publish
-        id: deployment
-        uses: actions/deploy-pages@v4

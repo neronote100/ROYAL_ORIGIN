@@ -17,11 +17,12 @@ async function input(req){
 const publicFields='id,name,month,day,source,article_url';
 const lookupError=(e,json)=>json({error:['note_paused','lookup_limit','article_unavailable','date_unavailable'].includes(e.message)?e.message:'article_unavailable'},e.message==='lookup_limit'?429:e.message==='note_paused'?503:422);
 export function createWorker(resolveArticle=lookup){return {async fetch(req,env){
- const origin=req.headers.get('Origin'),allowed=origin===env.ALLOWED_ORIGIN;
- const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
- if(allowed)headers['Access-Control-Allow-Origin']=origin;
- const json=(v,status=200)=>new Response(JSON.stringify(v),{status,headers});
  const url=new URL(req.url),path=url.pathname;
+ const origin=req.headers.get('Origin'),allowed=origin===url.origin;
+ if((req.method==='GET'||req.method==='HEAD')&&['/','/index.html','/birthday.js'].includes(path)&&env.ASSETS)return env.ASSETS.fetch(req);
+ const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
+ // Same-origin requests only; no cross-origin write access.
+ const json=(v,status=200)=>new Response(JSON.stringify(v),{status,headers});
  if(req.method==='OPTIONS'){if(!allowed)return json({error:'origin'},403);return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Max-Age':'600'}})}
  if(path==='/health'&&req.method==='GET'){if(!env.BIRTHDAYS)return json({mode:'birthday',registration:false},503);try{await env.BIRTHDAYS.prepare('SELECT 1 FROM birthdays LIMIT 1').first();return json({mode:'birthday',registration:true})}catch{return json({mode:'birthday',registration:false},503)}}
  if(!env.BIRTHDAYS)return json({error:'not_ready'},503);

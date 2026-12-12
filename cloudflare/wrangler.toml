@@ -2,8 +2,9 @@ name = "royal-origin-api"
 main = "src/birthdays.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
-[vars]
-ALLOWED_ORIGIN = "https://neronote100.github.io"
+[assets]
+directory = "./public"
+binding = "ASSETS"
 [[d1_databases]]
 binding = "BIRTHDAYS"
 database_name = "royal-origin-birthdays"
