@@ -8,5 +8,5 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "BIRTHDAYS"
 database_name = "royal-origin-birthdays"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "d2fd4dd0-2f84-436b-873f-f90f86a3ee8f"
 migrations_dir = "migrations"
