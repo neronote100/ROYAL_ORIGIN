@@ -19,9 +19,19 @@
         "2025-07-05"
       ],
       "added": 5
+    },
+    {
+      "searched_dates": [
+        "2025-07-20",
+        "2025-08-01",
+        "2025-08-25",
+        "2025-08-26",
+        "2025-08-31"
+      ],
+      "added": 7
     }
   ],
-  "total": 58,
+  "total": 65,
   "added": [
     {
       "id": "e_mayu",
@@ -112,6 +122,41 @@
       "id": "fio_aimaid_",
       "url": "https://note.com/fio_aimaid_/n/ncd50117e997d",
       "date": "2025-06-17"
+    },
+    {
+      "id": "cocorohappysmile",
+      "url": "https://note.com/cocorohappysmile/n/nabcad4ad12ed",
+      "date": "2025-08-01"
+    },
+    {
+      "id": "kantoku_kantoku",
+      "url": "https://note.com/kantoku_kantoku/n/nd0ce4e6075ef",
+      "date": "2025-08-25"
+    },
+    {
+      "id": "itsmells___",
+      "url": "https://note.com/itsmells___/n/nc7d507baabaf",
+      "date": "2025-08-26"
+    },
+    {
+      "id": "salon_keiei",
+      "url": "https://note.com/salon_keiei/n/nd6872595fb04",
+      "date": "2025-08-01"
+    },
+    {
+      "id": "_turedure_nikki_",
+      "url": "https://note.com/_turedure_nikki_/n/n212d1e95b2a6",
+      "date": "2025-08-25"
+    },
+    {
+      "id": "penchan_vlog",
+      "url": "https://note.com/penchan_vlog/n/n8eb405db83a5",
+      "date": "2025-07-20"
+    },
+    {
+      "id": "pikamaru_home",
+      "url": "https://note.com/pikamaru_home/n/nb4a03547e7d7",
+      "date": "2025-08-01"
     }
   ],
   "counts": {
@@ -119,10 +164,10 @@
     "2025-03-25": 3,
     "2025-06-17": 2,
     "2025-07-05": 3,
-    "2025-07-20": 1,
-    "2025-08-01": 1,
-    "2025-08-25": 1,
-    "2025-08-26": 1,
+    "2025-07-20": 2,
+    "2025-08-01": 4,
+    "2025-08-25": 3,
+    "2025-08-26": 2,
     "2025-08-31": 1,
     "2025-09-04": 1,
     "2025-09-10": 1,

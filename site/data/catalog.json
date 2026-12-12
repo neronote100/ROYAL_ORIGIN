@@ -1083,6 +1083,25 @@
       "followers_attempted": "2026-12-12"
     },
     {
+      "id": "penchan_vlog",
+      "name": "penchan",
+      "date": "2025-07-20",
+      "time": "21:27",
+      "title": "「食べることが好き」から始まったカフェアカウント｜はじめてのnote ｜自己紹介",
+      "url": "https://note.com/penchan_vlog/n/n8eb405db83a5",
+      "status": "candidate",
+      "royal": false,
+      "source": "public_article_verified",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "followers": null,
+      "thumbnail": null,
+      "added": "2026-12-12",
+      "checked": "2026-12-12",
+      "evidence": "公開記事の投稿日と完全一致タグを確認。初投稿を示唆するタイトル・本文。最古投稿の独立照合は未実施。"
+    },
+    {
       "id": "aiasmr_love_gen",
       "name": "AI ASMR",
       "date": "2025-08-01",
@@ -1096,6 +1115,101 @@
       "added": "2026-12-12",
       "evidence": "公開記事の日付と初投稿・自己紹介の表現を確認。最古投稿とは未確定。",
       "followers_attempted": "2026-12-12"
+    },
+    {
+      "id": "salon_keiei",
+      "name": "誉田 朋美｜失敗しないリラクサロン経営",
+      "date": "2025-08-01",
+      "time": "13:00",
+      "title": "自己紹介｜50代｜会社員17年→サロンオーナー｜開業・集客のリアル｜はじめてのnote",
+      "url": "https://note.com/salon_keiei/n/nd6872595fb04",
+      "status": "candidate",
+      "royal": false,
+      "source": "public_article_verified",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "followers": null,
+      "thumbnail": null,
+      "added": "2026-12-12",
+      "checked": "2026-12-12",
+      "evidence": "公開記事の投稿日と完全一致タグを確認。初投稿を示唆するタイトル・本文。最古投稿の独立照合は未実施。"
+    },
+    {
+      "id": "cocorohappysmile",
+      "name": "こころ🍀",
+      "date": "2025-08-01",
+      "time": "19:33",
+      "title": "自己紹介｜SNS歴0年🌱30代HSS型HSP｜はじめてのnote",
+      "url": "https://note.com/cocorohappysmile/n/nabcad4ad12ed",
+      "status": "candidate",
+      "royal": false,
+      "source": "public_article_verified",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "followers": null,
+      "thumbnail": null,
+      "added": "2026-12-12",
+      "checked": "2026-12-12",
+      "evidence": "公開記事の投稿日と完全一致タグを確認。初投稿を示唆するタイトル・本文。最古投稿の独立照合は未実施。"
+    },
+    {
+      "id": "pikamaru_home",
+      "name": "ぴかまる|趣味部屋のあるお家作り🏠",
+      "date": "2025-08-01",
+      "time": "21:00",
+      "title": "自己紹介|20代夫婦が趣味部屋のあるお家を建てるまでの記録|はじめてのnote",
+      "url": "https://note.com/pikamaru_home/n/nb4a03547e7d7",
+      "status": "candidate",
+      "royal": false,
+      "source": "public_article_verified",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "followers": null,
+      "thumbnail": null,
+      "added": "2026-12-12",
+      "checked": "2026-12-12",
+      "evidence": "公開記事の投稿日と完全一致タグを確認。初投稿を示唆するタイトル・本文。最古投稿の独立照合は未実施。"
+    },
+    {
+      "id": "_turedure_nikki_",
+      "name": "para",
+      "date": "2025-08-25",
+      "time": "11:36",
+      "title": "自己紹介/見よう見まねで/はじめてのnote",
+      "url": "https://note.com/_turedure_nikki_/n/n212d1e95b2a6",
+      "status": "candidate",
+      "royal": false,
+      "source": "public_article_verified",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "followers": null,
+      "thumbnail": null,
+      "added": "2026-12-12",
+      "checked": "2026-12-12",
+      "evidence": "公開記事の投稿日と完全一致タグを確認。初投稿を示唆するタイトル・本文。最古投稿の独立照合は未実施。"
+    },
+    {
+      "id": "kantoku_kantoku",
+      "name": "カントク＠人生準備中",
+      "date": "2025-08-25",
+      "time": "21:03",
+      "title": "自己紹介｜プロポーズ体験記①｜20代｜会社員｜はじめてのnote",
+      "url": "https://note.com/kantoku_kantoku/n/nd0ce4e6075ef",
+      "status": "candidate",
+      "royal": false,
+      "source": "public_article_verified",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "followers": null,
+      "thumbnail": null,
+      "added": "2026-12-12",
+      "checked": "2026-12-12",
+      "evidence": "公開記事の投稿日と完全一致タグを確認。初投稿を示唆するタイトル・本文。最古投稿の独立照合は未実施。"
     },
     {
       "id": "yhaaagi",
@@ -1126,6 +1240,25 @@
       "added": "2026-12-12",
       "evidence": "公開記事の日付と初投稿・自己紹介の表現を確認。最古投稿とは未確定。",
       "followers_attempted": "2026-12-12"
+    },
+    {
+      "id": "itsmells___",
+      "name": "かおる",
+      "date": "2025-08-26",
+      "time": "15:21",
+      "title": "自己紹介｜大学生｜はじめてのnote",
+      "url": "https://note.com/itsmells___/n/nc7d507baabaf",
+      "status": "candidate",
+      "royal": false,
+      "source": "public_article_verified",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "followers": null,
+      "thumbnail": null,
+      "added": "2026-12-12",
+      "checked": "2026-12-12",
+      "evidence": "公開記事の投稿日と完全一致タグを確認。初投稿を示唆するタイトル・本文。最古投稿の独立照合は未実施。"
     },
     {
       "id": "hobo_90do",
@@ -1986,7 +2119,7 @@
   "sync_stats": {
     "target_days": 39,
     "found_days": 39,
-    "candidates": 58,
+    "candidates": 65,
     "ranked": 0,
     "queued": 70,
     "searched_days": 0,
@@ -1999,8 +2132,8 @@
     "errors": [],
     "covered_members": 44,
     "manual_review_date": "2026-12-12",
-    "manual_added": 50,
-    "manual_verified_tag": 50,
+    "manual_added": 57,
+    "manual_verified_tag": 57,
     "manual_method": "public article date and exact tag; first-post history not verified",
     "missing_days": []
   },
