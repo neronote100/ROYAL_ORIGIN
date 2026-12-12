@@ -12,3 +12,9 @@ class Tests(unittest.TestCase):
         new={**r,'date':'2026-08-24','status':'candidate'}
         self.assertEqual(merge([r],[new],set()),[r])
         self.assertEqual(merge([r],[new],{'a'}),[])
+
+    def test_range(self):
+        from collect import requested_days
+        self.assertEqual(requested_days('2026-08-25','2026-08-27','2026-12-12'),['2026-08-25','2026-08-26','2026-08-27'])
+        with self.assertRaises(ValueError):requested_days('2026-08-25','2026-08-28','2026-12-12')
+        with self.assertRaises(ValueError):requested_days('2026-12-13','','2026-12-12')

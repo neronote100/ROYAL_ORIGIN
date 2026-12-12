@@ -16,3 +16,6 @@
 
 ## ローカル
 Python 3.12（外部ライブラリ不要）。python -m unittest discover -s engine -p 'test_*.py'。python -m http.server 8000 --directory site で閲覧。
+
+## 新規発掘と進捗
+サイトの「新規発掘を実行」は日付を含むGitHub Issueを作成する画面へ移動します。GitHubで送信すると issues.opened で自動実行。公開サイトは実際のbotコメントから工程進捗を表示し、完了時にカタログを再読込します。匿名のワンクリック起動は未対応です。期間は最大3日、公開依頼は全体で1日3件に制限。GitHub Actionsの同時実行制御により待機中の依頼が取り消されることがあり、起動待ちの場合はActionsを確認してください。タグRSSは利用可否を実行時に検証し、失敗を履歴に記録します。過去日を網羅するには外部検索APIが必要です。
