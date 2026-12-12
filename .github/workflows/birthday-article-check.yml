@@ -1,0 +1,29 @@
+name: Birthday public article verification
+on:
+  push:
+    branches: ['feature/birthday-calendar']
+    paths: ['.github/workflows/birthday-article-check.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check existing owner's public article via real lookup and local SQL
+        run: |
+          node --input-type=module <<'JS'
+          import {DatabaseSync} from 'node:sqlite';
+          import fs from 'node:fs';
+          import {lookup,parseArticle} from './cloudflare/src/article.mjs';
+          const now=Date.now(),catalog=JSON.parse(fs.readFileSync('site/data/catalog.json')),state=JSON.parse(fs.readFileSync('engine/debut_state.json')),today=new Date(now+9*3600000).toISOString().slice(0,10);
+          if((catalog.note_retry_after&&Date.parse(catalog.note_retry_after)>now)||(state.last_day===today&&state.halted)||(catalog.daily?.last_day===today&&catalog.daily?.stopped)){console.log('ARTICLE LIVE STOP previous access restriction');process.exit(0)}
+          const sqlite=new DatabaseSync(':memory:');sqlite.exec(fs.readFileSync('cloudflare/migrations/0001_birthdays.sql','utf8'));
+          const db={prepare(q){const s=sqlite.prepare(q);let a=[];return {bind(...v){a=v;return this},async first(){return s.get(...a)},async run(){return {meta:{changes:Number(s.run(...a).changes)}}}}}};
+          const target=parseArticle('https://note.com/nero_notelover/n/ne4843208abbe');
+          try{const r=await lookup(target,db);console.log('ARTICLE LIVE RESULT',JSON.stringify({id:r.id,month:r.month,day:r.day,expected_month:8,expected_day:25,match:r.month===8&&r.day===25}));if(r.month!==8||r.day!==25)process.exitCode=1}catch(e){console.log('ARTICLE LIVE ERROR',e.message);process.exitCode=1}
+          JS
