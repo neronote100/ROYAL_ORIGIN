@@ -2,7 +2,7 @@ name: ROYAL ORIGIN daily and publish
 on:
   push:
     branches: [main, 'feature/**']
-    paths-ignore: ['site/data/catalog.json', 'engine/debut_state.json']
+    paths-ignore: ['site/data/catalog.json', 'engine/debut_state.json', 'engine/historical_state.json']
   schedule:
     - cron: '8 * * * *'
     - cron: '38 * * * *'
@@ -59,6 +59,11 @@ jobs:
         env:
           ORIGIN_PUBLIC_NEW_ALLOWED: ${{ vars.ORIGIN_PUBLIC_NEW_ALLOWED || 'true' }}
         run: python engine/debut.py --checkpoint
+      - name: Historical sync search (free-provider opt-in)
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_FREE_ONLY: ${{ vars.TAVILY_FREE_ONLY }}
+        run: python engine/historical.py --checkpoint
       - name: Save catalog
         run: bash .github/save-origin.sh "Daily origin catalog update"
       - name: Detect scheduled runs with no public changes

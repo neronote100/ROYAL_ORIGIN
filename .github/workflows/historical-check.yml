@@ -1,0 +1,46 @@
+name: Historical independent discovery check
+on:
+  push:
+    branches: ['feature/historical-sync-search']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s engine -p 'test_*.py'
+      - name: Provider readiness and independent live date search
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_FREE_ONLY: ${{ vars.TAVILY_FREE_ONLY }}
+        run: python engine/historical.py --benchmark
+      - name: Verify independent web-search sample on public pages
+        run: |
+          PYTHONPATH=engine python - <<'PY'
+          import json,datetime as dt
+          from historical import article
+          from daily import ROOT,JST,fetch,get,rules_for,Halt,delayed
+          d=json.load(open('site/data/catalog.json'));s=json.load(open('engine/debut_state.json'));now=dt.datetime.now(JST);today=now.date().isoformat()
+          if delayed(d,now) or (s.get('last_day')==today and s.get('halted')) or (d.get('daily',{}).get('last_day')==today and d['daily'].get('stopped')):
+              print('PUBLIC SAMPLE skipped due to stop');raise SystemExit(0)
+          # URLs returned by independent date-only web searches, not the catalog.
+          samples=[('2026-08-25','https://note.com/hurry_room/n/n5e47d108e965'),('2026-08-25','https://note.com/ishokujuu_mai/n/nbd7ac81a3e93'),('2025-08-01','https://note.com/salon_keiei/n/nd6872595fb04')]
+          expected={(r['date'],r['url']) for r in d['sync_candidates']}
+          checked=0;matched=0
+          try:
+              rules=rules_for(fetch('https://note.com/robots.txt',200000).decode().splitlines())
+              if not rules:raise Halt('robots rules unavailable')
+              for day,url in samples:
+                  try:
+                      r=article(get(url,rules).decode('utf-8','replace'),url,day,today);checked+=1;matched+=bool(r and (day,url) in expected)
+                      print('PUBLIC SAMPLE',day,url,'verified',bool(r),'baseline_match',(day,url) in expected)
+                  except Halt:raise
+                  except Exception as e:print('PUBLIC SAMPLE error',type(e).__name__)
+          except Halt as e:print('PUBLIC SAMPLE STOP',str(e))
+          print('PUBLIC SAMPLE RESULTS',checked,matched,'not an automated search-provider test')
+          PY
