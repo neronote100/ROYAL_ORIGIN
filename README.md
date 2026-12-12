@@ -14,4 +14,4 @@ Python 3.12（外部ライブラリ不要）。python -m unittest discover -s en
 
 ## 公開メタデータの取込
 
-既存の Swipe Reader の公開JSONと、端末内で変換した Comment Reader の公開JSONを取り込めます。Actions の Run workflow で main の `reader_json` に公開項目だけを入力します。生の応答や認証情報は渡さないでください。無人での新着50件検索は許可された取得経路が未確認です。
+既存の Swipe Reader の公開JSONと、端末内で変換した Comment Reader の公開JSONを取り込めます。Actions の Run workflow で main の `reader_json` に公開項目だけを入力します。生の応答や認証情報は渡さないでください。[公開お題ページの新着50件](docs/COMMENT_READER.md) は実データで確認しました。定期取得・再掲の利用条件を確認するまで、この経路は既定でオフです。

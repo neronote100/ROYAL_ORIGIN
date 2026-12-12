@@ -51,6 +51,8 @@ jobs:
       - name: Daily bounded collection
         run: python engine/daily.py
       - name: Forward debut discovery
+        env:
+          ORIGIN_PUBLIC_NEW_ALLOWED: ${{ vars.ORIGIN_PUBLIC_NEW_ALLOWED }}
         run: python engine/debut.py --checkpoint
       - name: Save catalog
         run: bash .github/save-origin.sh "Daily origin catalog update"

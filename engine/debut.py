@@ -3,12 +3,14 @@
 import datetime as dt
 import email.utils
 import json
+import os
 import re
 import urllib.parse as p
 import xml.etree.ElementTree as ET
 from collections import Counter
 from http.client import HTTPException
 
+import contest
 from daily import ARTICLE, JST, ROOT, Halt, fetch, get, parse_date, rules_for
 from previous import earlier_observation as known_older, previous_status
 from snapshots import TAG, article_key, image_url, measure, snapshot
@@ -121,7 +123,12 @@ def rss_record(rows, x, today):
     if not (x.get('trusted_tag') or x.get('reader_reported')):
         return 'tag_unverified', None
     sources = tag_sources(x)
-    label = '公式タグRSS' if x.get('trusted_tag') else 'リーダーのタグ検索結果（提供データ）'
+    if contest.SOURCE in sources:
+        label, source = '公開お題ページの新着一覧', 'contest_new_and_creator_rss'
+    elif x.get('trusted_tag'):
+        label, source = '公式タグRSS', 'tag_and_creator_rss'
+    else:
+        label, source = 'リーダーのタグ検索結果（提供データ）', 'reader_export_and_creator_rss'
     return verdict, dict(
         id=r['id'],
         name=r['name'],
@@ -133,7 +140,7 @@ def rss_record(rows, x, today):
         thumbnail=r.get('thumbnail') or x.get('thumbnail'),
         status='rss_single' if verdict == 'single_match' else 'rss_oldest',
         royal=False,
-        source='tag_and_creator_rss' if x.get('trusted_tag') else 'reader_export_and_creator_rss',
+        source=source,
         tags=[TAG],
         tag_sources=sources,
         creator_rss_count=len(rows),
@@ -149,7 +156,7 @@ def tag_sources(item):
     if item.get('reader_reported') and not sources:
         sources.add('swipe_reader')
     if item.get('trusted_tag'):
-        sources.add('tag_rss')
+        sources.update(item.get('official_sources', ['tag_rss']))
     return sorted(sources)
 
 
@@ -175,7 +182,7 @@ def index_queue(seen, queue, today):
             observe(seen, item, today)
 
 
-def capture(rows, tag, today, oldest, exclude, accepted, done, queue, seen, stats):
+def capture(rows, tag, today, oldest, exclude, accepted, done, queue, seen, stats, source='tag_rss'):
     if tag not in TAGS:
         return
     for x in rows:
@@ -211,7 +218,9 @@ def capture(rows, tag, today, oldest, exclude, accepted, done, queue, seen, stat
         ):
             item.pop('hold', None)
         item.pop('reported_previous', None)
-        item.update(x, tags=[tag], trusted_tag=True)
+        official = set(item.get('official_sources', ['tag_rss'] if item.get('trusted_tag') else []))
+        official.add(source)
+        item.update(x, tags=[tag], trusted_tag=True, official_sources=sorted(official))
         stats['captured'] += 1
 
 
@@ -407,23 +416,34 @@ def main(checkpoint=None):
         rules = rules_for(fetch('https://note.com/robots.txt', 200_000).decode().splitlines())
         if not rules:
             raise Halt('robots rules unavailable')
+        # The default remains RSS. Use only one list request in a slot.
+        enabled = os.getenv('ORIGIN_PUBLIC_NEW_ALLOWED') == 'true'
+        if not enabled:
+            state.pop('contest_suspended', None)
+        source = contest.SOURCE if enabled and not state.get('contest_suspended') else 'tag_rss'
         for tag in scheduled_tags(now.hour, not v2):
             try:
-                items = rss_items(
-                    get('https://note.com/hashtag/' + p.quote(tag, safe='') + '/rss', rules)
-                )
-                if not items or len(items) != items[0]['feed_count']:
-                    raise ValueError('empty or partial tag RSS')
-                stats['rss_ok'] += 1
+                if source == contest.SOURCE:
+                    items = contest.contest_items(get(contest.URL, rules))
+                    stats['contest_ok'] += 1
+                else:
+                    items = rss_items(
+                        get('https://note.com/hashtag/' + p.quote(tag, safe='') + '/rss', rules)
+                    )
+                    if not items or len(items) != items[0]['feed_count']:
+                        raise ValueError('empty or partial tag RSS')
+                    stats['rss_ok'] += 1
                 stats['feed_items'] += len(items)
-                feed_ranges[tag] = measure(state, 'tag_rss', items, now.isoformat(timespec='seconds'))
+                feed_ranges[tag] = measure(state, source, items, now.isoformat(timespec='seconds'))
                 feed_ranges[tag]['images'] = sum(bool(r.get('thumbnail')) for r in items)
-                capture(items, tag, today, oldest, exclude, rows, done, queue, seen, stats)
+                capture(items, tag, today, oldest, exclude, rows, done, queue, seen, stats, source)
             except Halt:
                 raise
             except (OSError, ValueError, ET.ParseError, OverflowError, HTTPException) as e:
+                if source == contest.SOURCE:
+                    state['contest_suspended'] = True
                 stats['capture_failed'] += 1
-                errors.append('tag ' + type(e).__name__)
+                errors.append(source + ' ' + type(e).__name__)
         # First persist captured leads. Verification is separate and cannot erase discovery progress.
         for url, x in list(queue.items()):
             if known_older(seen, x):
@@ -518,6 +538,7 @@ def main(checkpoint=None):
         daily_attempts=spent + stats['attempts'],
         daily_limit=cap,
         stopped=stopped,
+        contest_suspended=bool(state.get('contest_suspended')),
         errors=errors[:8],
         feed_ranges=feed_ranges,
         observed_creators=len(seen),

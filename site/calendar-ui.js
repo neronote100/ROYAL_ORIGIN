@@ -78,12 +78,13 @@
   const s=d.debut_stats||{},feed=s.feed_ranges?.['はじめてのnote'],held=s.held||0;
   const status=['新人候補 '+d.debuts.length+'人','検証待ち '+Math.max(0,(s.queued||0)-held)+'件','保留 '+held+'件','検証 '+(s.daily_attempts||0)+'/'+(s.daily_limit||12)+'件','更新 '+(s.updated||'未実行')];
   if(s.stopped||d.daily?.stopped)status.push('収集停止中');
-  else if(s.capture_failed)status.push('タグRSS取得失敗・前回の結果を保持');
+  else if(s.capture_failed)status.push('一覧の取得失敗・前回の結果を保持');
   else if(feed){
-   status.push('タグRSS '+feed.count+'件');
+   status.push((feed.source==='contest_new'?'お題の新着一覧 ':'タグRSS ')+feed.count+'件');
    if(Number.isInteger(feed.overlap))status.push('前回と重複 '+feed.overlap+'件');
    if(feed.possible_gap)status.push('取得漏れの可能性あり');
   }
+  if(s.contest_suspended)status.push('新着一覧の取得を休止・以降はタグRSSを使用');
   e('debutStats').textContent=status.join(' ｜ ');
   ready=true;calendar();render();if(anchor)e('syncMember').value=anchor.id;
  }catch{e('resultTitle').textContent='データ取得エラー';e('health').textContent='再読み込みしてください。'}})();

@@ -4,6 +4,7 @@ import contextlib
 import datetime as dt
 import io
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -11,9 +12,11 @@ import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
+import contest
 import daily
 import debut
 from snapshots import TAG
+from test_contest import page
 
 NOW = dt.datetime(2026, 12, 13, 13, 38, tzinfo=debut.JST)
 URL = 'https://note.com/sample/n/nabc'
@@ -34,6 +37,7 @@ class DiscoveryTest(unittest.TestCase):
     def setUp(self):
         stack = contextlib.ExitStack()
         self.addCleanup(stack.close)
+        stack.enter_context(patch.dict(os.environ, {'ORIGIN_PUBLIC_NEW_ALLOWED': ''}))
         folder = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         self.state = folder / 'state.json'
         self.catalog = folder / 'catalog.json'
@@ -133,6 +137,47 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(data['debut_stats']['capture_failed'], 1)
         for field in ('feed_ranges', 'windows', 'queue'):
             self.assertEqual(before[field], after[field])
+
+    def test_public_new_only_when_enabled(self):
+        self.clock.now.return_value = NOW.replace(minute=8)
+        os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'true'
+        self.get.side_effect = [page(), page()]
+        debut.main()
+        self.assertEqual(self.get.call_count, 1)
+        self.assertEqual(self.get.call_args.args[0], contest.URL)
+        self.clock.now.return_value += dt.timedelta(hours=1)
+        debut.main()
+        state, data = self.read()
+        self.assertEqual(len(state['queue']), 50)
+        self.assertNotIn('private', json.dumps(state))
+        self.assertEqual(data['debut_stats']['feed_ranges'][TAG]['overlap'], 50)
+        self.assertEqual(state['daily_attempts'], 0)
+
+    def test_fallback_in_next_slot_only(self):
+        os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'true'
+        self.clock.now.return_value = NOW.replace(minute=8)
+        self.get.side_effect = [page(), page(order='popular'), TAG_RSS]
+        debut.main()
+        before, _ = self.read()
+        self.clock.now.return_value += dt.timedelta(hours=1)
+        debut.main()
+        after, data = self.read()
+        self.assertEqual(self.get.call_count, 2)
+        self.assertEqual(before['feed_ranges'], after['feed_ranges'])
+        self.assertTrue(data['debut_stats']['contest_suspended'])
+        self.clock.now.return_value += dt.timedelta(hours=1)
+        debut.main()
+        self.assertTrue(self.get.call_args.args[0].endswith('/rss'))
+        self.assertEqual(self.read()[1]['debut_stats']['feed_ranges'][TAG]['source'], 'tag_rss')
+
+    def test_no_fallback_on_denial(self):
+        os.environ['ORIGIN_PUBLIC_NEW_ALLOWED'] = 'true'
+        self.get.side_effect = daily.Halt('note access limited: 429')
+        debut.main()
+        self.clock.now.return_value += dt.timedelta(hours=1)
+        debut.main()
+        self.assertEqual(self.get.call_count, 1)
+        self.assertTrue(self.read()[0]['halted'])
 
     def test_migration_day_cap(self):
         self.clock.now.return_value = NOW - dt.timedelta(days=1)
