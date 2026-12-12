@@ -1,0 +1,74 @@
+name: Calendar and navigation evidence check
+on:
+  push:
+    branches: ['research/cloudflare-probe']
+    paths: ['.github/workflows/calendar-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 22790ea555b2278b984aaa641ecb8bd351265dcc
+      - name: Inspect two public pages for explicit previous-article metadata
+        run: |
+          PYTHONPATH=engine python - <<'PY'
+          import json,re
+          from html.parser import HTMLParser
+          from daily import fetch,get,rules_for,Halt
+          d=json.load(open('site/data/catalog.json'))
+          class Nav(HTMLParser):
+              def __init__(self):super().__init__();self.matches=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag in ('a','link') and ('prev' in a.get('rel','').split() or '前の記事' in a.get('aria-label','')):
+                      self.matches.append((tag,a.get('href','')))
+          try:
+              rules=rules_for(fetch('https://note.com/robots.txt',200000).decode().splitlines())
+              if not rules:raise Halt('robots unavailable')
+              for url in [d['debuts'][0]['url'],'https://note.com/nero_notelover/n/ne4843208abbe']:
+                  try:
+                      page=get(url,rules).decode('utf-8','replace')
+                      nav=Nav();nav.feed(page)
+                      keys=sorted(set(re.findall(r'"((?:prev|previous|next)[A-Za-z_]*(?:Note|Article|note|article)[A-Za-z_]*|(?:prev|previous|next)_note[A-Za-z_]*)":',page)))
+                      print('NAV',url,'explicit_previous_links',len(nav.matches),'metadata_keys',keys,'previous_label',page.count('前の記事'),flush=True)
+                  except Halt:raise
+                  except Exception as e:print('NAV unavailable',type(e).__name__,flush=True)
+          except Halt as e:print('NAV stopped',str(e),flush=True)
+          PY
+      - run: npm install --no-save --no-package-lock playwright
+      - name: Calendar immediate filter and light mobile layout
+        run: |
+          python -m http.server 8765 --directory site >/tmp/origin-http.log 2>&1 &
+          cat > calendar-check.cjs <<'JS'
+          const {chromium}=require('playwright');const assert=require('node:assert/strict'),fs=require('node:fs');
+          (async()=>{
+            const d=JSON.parse(fs.readFileSync('site/data/catalog.json','utf8'));
+            d.debuts=Array.from({length:150},(_,i)=>({id:'test_'+i,name:'Creator '+i,date:'2026-12-12',time:String(23-Math.floor(i/7)).padStart(2,'0')+':00',title:'初投稿 '+i,url:'https://note.com/test_'+i+'/n/n'+i.toString(16),thumbnail:'https://assets.st-note.com/test.png'}));
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [320,390,1024]){
+                const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+                await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.pathname.endsWith('/catalog')||u.pathname.endsWith('/data/catalog.json'))return route.fulfill({json:d,headers:{'Access-Control-Allow-Origin':'*'}});if(u.hostname==='assets.st-note.com')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="670"/>'});if(u.hostname!=='localhost')return route.abort();return route.continue()});
+                await page.goto('http://localhost:8765/?date=2026-12-12');
+                await page.locator('.entry').first().waitFor();
+                assert.equal(await page.locator('.entry').count(),50);
+                assert.match(await page.locator('#resultCount').innerText(),/150人/);
+                await page.locator('#nextPageTop').click();assert.match(await page.locator('#rangeLabel').innerText(),/51–100/);
+                await page.locator('#cal button[aria-label^="2026-12-11 "]').click();assert.match(await page.locator('#resultTitle').innerText(),/2026\/12\/11/);assert.equal(await page.locator('.entry').count(),0);
+                await page.locator('#syncMember').selectOption('nero_notelover');assert.match(await page.locator('#resultTitle').innerText(),/2026\/08\/25/);assert.ok(await page.locator('.entry').count()>=2);
+                await page.locator('#all').click();assert.equal(await page.locator('.entry').count(),50);
+                assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+                assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'light');
+                assert.equal(await page.getByRole('button',{name:'同期を探す',exact:true}).count(),0);
+                assert.deepEqual(errors,[]);
+                console.log('CALENDAR PASS',width,'instant day filter, 150 simulated entries, pagination, member shortcut, light theme, no overflow');
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node calendar-check.cjs
