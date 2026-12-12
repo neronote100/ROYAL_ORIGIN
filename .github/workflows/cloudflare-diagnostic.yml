@@ -1,0 +1,28 @@
+name: Cloudflare response diagnostic
+on:
+  push:
+    branches: ['research/cloudflare-probe']
+    paths: ['.github/workflows/cloudflare-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect public response
+        run: |
+          python - <<'PY'
+          import urllib.request as u, urllib.error, re
+          url='https://royal-origin-api.nero-prince.workers.dev/health'
+          try:
+              r=u.urlopen(u.Request(url,headers={'Origin':'https://neronote100.github.io'}),timeout=15)
+          except urllib.error.HTTPError as e:
+              r=e
+          with r:
+              print('HTTP',r.status)
+              for k in ['server','content-type','cf-ray','location','cf-mitigated','access-control-allow-origin']:
+                  print(k,r.headers.get(k))
+              body=r.read(12000).decode('utf-8','replace')
+              print('response text:',re.sub(r'<[^>]+>',' ',body)[:1500])
+          PY
