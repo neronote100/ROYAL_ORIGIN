@@ -75,7 +75,7 @@
   const p=new URLSearchParams(location.search),anchor=members.find(r=>r.id===p.get('member')),requested=anchor?.date||p.get('date')||p.get('from');
   if(validDay(requested)){selected=requested;month=selected.slice(0,7)}else if(['recent','all'].includes(p.get('view')))mode=p.get('view');
   e('health').textContent='データ取得元：'+source+' ｜ '+(d.updated||'');
-  const s=d.debut_stats||{};e('debutStats').textContent='新人 '+d.debuts.length+'人 ｜ 検証待ち '+(s.queued||0)+'件 ｜ 更新 '+(s.updated||'未実行');
+  const s=d.debut_stats||{};e('debutStats').textContent='新人 '+d.debuts.length+'人 ｜ 検証待ち '+(s.queued||0)+'件 ｜ 本日検証 '+(s.daily_attempts||0)+'/'+(s.daily_limit||12)+' ｜ 観測 '+(s.observed_creators||0)+'人 ｜ 更新 '+(s.updated||'未実行');
   ready=true;calendar();render();if(anchor)e('syncMember').value=anchor.id;
  }catch{e('resultTitle').textContent='データ取得エラー';e('health').textContent='再読み込みしてください。'}})();
 })();
