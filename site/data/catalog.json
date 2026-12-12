@@ -1072,10 +1072,12 @@
   "debut_stats": {
     "start": "2026-12-05",
     "window_start": "2026-12-05",
-    "updated": "2026-12-12T12:06+09:00",
+    "updated": "2026-12-12T12:16+09:00",
     "total": 1,
-    "added": 1,
-    "queued": 20,
+    "added": 0,
+    "queued": 30,
+    "daily_attempts": 12,
+    "daily_limit": 12,
     "stopped": false,
     "errors": [],
     "feed_ranges": {
@@ -1090,13 +1092,8 @@
         "newest": "2026-12-12"
       }
     },
+    "expired": 0,
     "rss_ok": 2,
-    "feed_items": 50,
-    "attempts": 12,
-    "older_post": 11,
-    "single_match": 1,
-    "article_attempts": 1,
-    "accepted": 1,
-    "thumbnails": 1
+    "feed_items": 50
   }
 }

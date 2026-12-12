@@ -222,6 +222,116 @@
       "tags": [
         "自己紹介"
       ]
+    },
+    {
+      "id": "drmtaiga",
+      "url": "https://note.com/drmtaiga/n/n8c56d30e32ee",
+      "date": "2026-12-12",
+      "time": "12:16",
+      "title": "【広島5R】 🕒12:46 電投締切｜👊買い目を決める前に、この一戦！",
+      "name": "drmtaiga",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "rina_keirin",
+      "url": "https://note.com/rina_keirin/n/nfdd35144d4c8",
+      "date": "2026-12-12",
+      "time": "12:15",
+      "title": "🎀《佐世保5R》🎀 買う前に、リナの予想をチェック💕｜🚩12:55 締切",
+      "name": "rina_keirin",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "ryukyu_history",
+      "url": "https://note.com/ryukyu_history/n/n9f4bdbeba9ef",
+      "date": "2026-12-12",
+      "time": "12:14",
+      "title": "首里城正殿内部の知識解説①",
+      "name": "ryukyu_history",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "hiyori7",
+      "url": "https://note.com/hiyori7/n/n8a8d65326c5e",
+      "date": "2026-12-12",
+      "time": "12:13",
+      "title": "🌷〈広島6R〉🌷 ひよりの買い目、選ぶ前に見てみてね✨｜⏱️締切時刻 13:13",
+      "name": "hiyori7",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "lime_stationery",
+      "url": "https://note.com/lime_stationery/n/nb7c60b097868",
+      "date": "2026-12-12",
+      "time": "12:12",
+      "title": "筆箱紹介vol.1",
+      "name": "lime_stationery",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "dai_keirin",
+      "url": "https://note.com/dai_keirin/n/ncf22196a3ea5",
+      "date": "2026-12-12",
+      "time": "12:11",
+      "title": "🔥広島［5R］🔥 👊買い目を決める前にチェック！｜🕒電投締切 12:46",
+      "name": "dai_keirin",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "cyclone_t",
+      "url": "https://note.com/cyclone_t/n/n27fcd7bfc082",
+      "date": "2026-12-12",
+      "time": "12:10",
+      "title": "≪佐世保5R≫ ⌛投票締切 12:55｜🔥この一戦、買い目選びの参考に！",
+      "name": "cyclone_t",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "drmtaiga",
+      "url": "https://note.com/drmtaiga/n/n15e6c95e67dd",
+      "date": "2026-12-12",
+      "time": "12:07",
+      "title": "【名古屋4R】 🕒12:37 電投締切｜👊買い目を決める前に、この一戦！",
+      "name": "drmtaiga",
+      "tags": [
+        "はじめてのnote"
+      ]
+    },
+    {
+      "id": "kohaku_50",
+      "url": "https://note.com/kohaku_50/n/n35213c782b8c",
+      "date": "2026-12-12",
+      "time": "12:09",
+      "title": "【自己紹介】40代・50代の副業は何から始める？自腹80万スクール経験者が語る失敗回避の軸",
+      "name": "kohaku_50",
+      "tags": [
+        "自己紹介"
+      ]
+    },
+    {
+      "id": "makanai_naiso",
+      "url": "https://note.com/makanai_naiso/n/n33a7f18cc6bd",
+      "date": "2026-12-12",
+      "time": "12:09",
+      "title": "内装職人・元飲食まかないの自己紹介と公開記事一覧｜テーマ別の読み方ガイド",
+      "name": "makanai_naiso",
+      "tags": [
+        "自己紹介"
+      ]
     }
   ],
   "done": [
@@ -238,5 +348,8 @@
     "https://note.com/vast_robin1693/n/nc7b06c8baba3",
     "https://note.com/wakamon_manga/n/n5413c9c0d1cd"
   ],
-  "tries": {}
+  "tries": {},
+  "last_slot": "2026-12-12-2",
+  "daily_attempts": 12,
+  "halted": false
 }
