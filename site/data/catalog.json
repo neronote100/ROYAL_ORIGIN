@@ -1049,13 +1049,54 @@
     "errors": []
   },
   "debut_schema": 1,
-  "debuts": [],
+  "debuts": [
+    {
+      "id": "ai_life60",
+      "name": "ai_life60",
+      "date": "2026-12-12",
+      "time": "11:59",
+      "title": "60歳、AIど素人の私が月20万円を目指して起業する理由",
+      "url": "https://note.com/ai_life60/n/nd5b5fb4fa0a2",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348402717/rectangle_large_type_2_cfd519ebbd2abd24f920167fba0e29ed.png?fit=bounds&quality=85&width=1280",
+      "status": "rss_single",
+      "royal": false,
+      "source": "tag_and_creator_rss",
+      "tags": [
+        "はじめてのnote"
+      ],
+      "evidence": "初投稿の表現・タグと公開日時・本人RSSの唯一の記事が一致。削除・非公開記事やRSSの収録制限は確認不可。",
+      "added": "2026-12-12",
+      "checked": "2026-12-12"
+    }
+  ],
   "debut_stats": {
     "start": "2026-12-05",
     "window_start": "2026-12-05",
-    "total": 0,
-    "added": 0,
-    "queued": 0,
-    "updated": null
+    "updated": "2026-12-12T12:06+09:00",
+    "total": 1,
+    "added": 1,
+    "queued": 20,
+    "stopped": false,
+    "errors": [],
+    "feed_ranges": {
+      "はじめてのnote": {
+        "count": 25,
+        "oldest": "2026-12-12",
+        "newest": "2026-12-12"
+      },
+      "自己紹介": {
+        "count": 25,
+        "oldest": "2026-12-12",
+        "newest": "2026-12-12"
+      }
+    },
+    "rss_ok": 2,
+    "feed_items": 50,
+    "attempts": 12,
+    "older_post": 11,
+    "single_match": 1,
+    "article_attempts": 1,
+    "accepted": 1,
+    "thumbnails": 1
   }
 }
