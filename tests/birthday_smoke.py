@@ -55,6 +55,8 @@ with sync_playwright() as p:
     assert page.locator('meta[property="og:image"]').get_attribute('content').endswith('/ogp-v1.png')
     assert page.locator('link[rel="manifest"]').get_attribute('href')=='/manifest.webmanifest'
     page.wait_for_function("document.querySelector('.app-logo').naturalWidth===192")
+    page.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller !== null")
+    assert page.evaluate("(async()=>{const m=await (await fetch('/manifest.webmanifest')).json();return m.display==='standalone'&&m.icons.length===3})()")
     page.locator('#profile').fill('https://note.com/sample')
     page.locator('#consent').check()
     page.locator('#registerButton').click()

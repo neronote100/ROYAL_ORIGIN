@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - run: node --test tests/birthday.test.mjs
       - run: node --check cloudflare/public/birthday.js
+      - run: node --check cloudflare/public/install.js && node --check cloudflare/public/sw.js
+      - run: python tests/pwa_assets.py
       - name: Browser smoke test
         run: |
           python -m pip install playwright

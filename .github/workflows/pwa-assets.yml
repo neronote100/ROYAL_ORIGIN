@@ -1,8 +1,6 @@
 name: Generate debut calendar image assets
 on:
-  push:
-    branches: ['feature/debut-pwa']
-    paths: ['design/**','.github/workflows/pwa-assets.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
