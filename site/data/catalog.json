@@ -1073,30 +1073,35 @@
     "engine_version": 3,
     "start": "2026-12-05",
     "window_start": "2026-12-05",
-    "updated": "2026-12-12T13:01+09:00",
+    "updated": "2026-12-12T14:51+09:00",
     "total": 1,
     "added": 0,
-    "queued": 39,
+    "queued": 44,
+    "held": 0,
+    "hold_reasons": {},
     "daily_attempts": 12,
     "daily_limit": 12,
     "stopped": false,
+    "contest_suspended": false,
     "errors": [],
     "feed_ranges": {
       "はじめてのnote": {
-        "count": 25,
-        "oldest": "2026-12-12T12:34:56+09:00",
-        "newest": "2026-12-12T13:01:22+09:00",
-        "sampled_at": "2026-12-12T13:01+09:00",
-        "images": 25
+        "source": "contest_new",
+        "sampled_at": "2026-12-12T14:51:36+09:00",
+        "count": 50,
+        "unique": 50,
+        "oldest": "2026-12-12T13:51:27+09:00",
+        "newest": "2026-12-12T14:51:21+09:00",
+        "overlap": null,
+        "possible_gap": false,
+        "images": 49
       }
     },
-    "observed_creators": 108,
+    "observed_creators": 135,
     "expired": 0,
-    "rss_ok": 5,
-    "feed_items": 125,
-    "local_older": 9,
-    "captured": 80,
-    "scope_tag": "はじめてのnote",
-    "removed_other_tags": 68
+    "contest_ok": 1,
+    "feed_items": 50,
+    "local_older": 45,
+    "captured": 19
   }
 }
