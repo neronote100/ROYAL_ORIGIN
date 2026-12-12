@@ -5,7 +5,7 @@ class DebutTest(unittest.TestCase):
         self.x=dict(id='x',url='https://note.com/x/n/nabcdef',date='2026-12-05',time='12:00',title='はじめてのnote',name='X',tags=['はじめてのnote'])
     def test_first(self):
         self.assertEqual(first_rss([self.x],self.x),'single_match')
-        self.assertEqual(first_rss([self.x,{**self.x,'date':'2026-12-04'}],self.x),'older_post')
+        self.assertEqual(first_rss([self.x,{**self.x,'url':'https://note.com/x/n/nabca','date':'2026-12-04'}],self.x),'older_post')
         self.assertEqual(first_rss([self.x,{**self.x,'url':'https://note.com/x/n/nabcded','time':'13:00'}],self.x),'oldest_match')
         self.assertEqual(first_rss([],self.x),'unavailable')
     def test_title(self):

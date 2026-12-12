@@ -1,12 +1,45 @@
 """Daily bounded public RSS/sitemap discovery; no archive/API crawling."""
 import datetime as dt, gzip, json, re, time, urllib.request as u, urllib.parse as p, xml.etree.ElementTree as ET
 from pathlib import Path
+from email.utils import parsedate_to_datetime
 from collect import record, parse_date, merge, ARTICLE, JST, UA
 ROOT=Path(__file__).resolve().parents[1]
 NS='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 BASE='https://note.com'
 MAX=3_000_000
-class Halt(Exception):pass
+def retry_time(header):
+    """Respect either Retry-After syntax, including waits beyond midnight JST."""
+    if not header:
+        return None
+    try:
+        value = header.strip()
+        if value.isdecimal():
+            until = dt.datetime.now(JST) + dt.timedelta(seconds=int(value))
+        else:
+            until = parsedate_to_datetime(value)
+            if until.tzinfo is None:
+                until = until.replace(tzinfo=dt.timezone.utc)
+        return until.astimezone(JST).isoformat()
+    except (OverflowError, ValueError, TypeError):
+        return None
+
+
+def delayed(data, now):
+    until = data.get('note_retry_after')
+    if not until:
+        return False
+    if now < dt.datetime.fromisoformat(until):
+        print('Retry-After still in effect; no note requests.', flush=True)
+        return True
+    data.pop('note_retry_after')
+    return False
+
+
+class Halt(Exception):
+    def __init__(self, message, retry_after=None):
+        super().__init__(message)
+        self.retry_after = retry_after
+
 class NoRedirect(u.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):raise Halt('redirect refused')
 opener=u.build_opener(NoRedirect())
@@ -19,7 +52,9 @@ def fetch(url,limit=MAX):
             if len(b)>limit:raise ValueError('response size limit')
             return b
     except u.HTTPError as e:
-        if e.code in (403,429,503):raise Halt('note access limited: '+str(e.code))
+        delay = retry_time((e.headers or {}).get('Retry-After'))
+        if e.code in (401,403,429,503) or delay:
+            raise Halt('note access limited: '+str(e.code), delay) from None
         raise
 def rules_for(lines):
     groups=[];agents=[];rules=[];started=False
@@ -50,7 +85,7 @@ def allowed(url,rules):
             matches.append((len(raw.replace('*','')),typ=='allow'))
     return max(matches,default=(0,True))[1]
 def get(url,rules,limit=MAX):
-    if not allowed(url,rules):raise ValueError('robots disallowed')
+    if not allowed(url,rules):raise Halt('robots disallowed')
     return fetch(url,limit)
 def feed(url,rules,today):
     root=ET.fromstring(get(url,rules))
@@ -94,6 +129,7 @@ def main():
     now=dt.datetime.now(JST);today=now.date().isoformat()
     path=ROOT/'site/data/catalog.json';data=json.loads(path.read_text())
     cfg=json.loads((ROOT/'engine/config.json').read_text());daily=data.setdefault('daily',{})
+    if delayed(data, now):return
     ids=scope_catalog(data,cfg)
     if daily.get('last_day')==today:
         print('Already collected today; no note requests.');return
@@ -120,6 +156,8 @@ def main():
                 except Halt:raise
                 except Exception as e:errors.append('member '+type(e).__name__)
     except Exception as e:
+        if isinstance(e, Halt) and e.retry_after:
+            data['note_retry_after'] = e.retry_after
         stopped=True;errors.append(str(e)[:160])
     data['records']=merge(records,new,set())
     data['records']=[r for r in data['records'] if r['id'] in ids]
