@@ -153,17 +153,7 @@ def main():
     # Do not assume historical unlabelled imports were trusted.
     seen=state.get('observed',{});done=set(state.get('done',[]));tries=state.get('tries',{})
     before=len(rows);stats=Counter();errors=[];stopped=False;oldest=max(START,str(now.date()-dt.timedelta(days=7)));feed_ranges={k:v for k,v in state.get('feed_ranges',{}).items() if k in TAGS}
-    for file in sorted((ROOT/'engine/debut_imports').glob('*.json'))[:10]:
-        try:
-            if file.stat().st_size>500_000:continue
-            for x in reader_items(json.loads(file.read_text()),today):
-                if x['id'] not in exclude and x['id'] not in rows and x['url'] not in done:
-                    item=queue.setdefault(x['url'],{**x,'tags':[]})
-                    item['tags']=sorted(set(item.get('tags',[]))|set(x['tags']))
-                    item['reader_reported']=True
-                    if not item.get('thumbnail'):item['thumbnail']=x.get('thumbnail')
-                    if not item.get('published_at'):item['published_at']=x['published_at']
-        except (ValueError,OSError):errors.append('import invalid')
+    # Exports are imported once by reader_import.py before this phase.
     # Allow seven-day discovery plus up to 14 days for the verification backlog.
     expiry=max(START,str(now.date()-dt.timedelta(days=14)))
     expired=[url for url,x in queue.items() if x['date']<expiry]
@@ -217,7 +207,8 @@ def main():
         stopped=True;errors.append(str(e)[:120])
     data['debut_schema']=1
     data['debuts']=sorted(rows.values(),key=lambda r:(r['date'],r['time'],r['id']),reverse=True)
-    data['debut_stats']=dict(engine_version=3,start=START,window_start=oldest,updated=now.isoformat(timespec='minutes'),total=len(rows),added=len(rows)-before,queued=len(queue),daily_attempts=spent+stats['attempts'],daily_limit=cap,stopped=stopped,errors=errors[:8],feed_ranges=feed_ranges,observed_creators=len(seen),**dict(stats))
+    import_stats={k:v for k,v in data.get('debut_stats',{}).items() if k in ('reader_import','reader_last_import')}
+    data['debut_stats']=dict(engine_version=3,start=START,window_start=oldest,updated=now.isoformat(timespec='minutes'),total=len(rows),added=len(rows)-before,queued=len(queue),daily_attempts=spent+stats['attempts'],daily_limit=cap,stopped=stopped,errors=errors[:8],feed_ranges=feed_ranges,observed_creators=len(seen),**dict(stats),**import_stats)
     state.update(engine_version=3,last_day=today,last_slot=slot,daily_attempts=spent+stats['attempts'],halted=stopped,queue=list(queue.values()),done=sorted(done),tries=tries,observed=seen,feed_ranges=feed_ranges)
     for path,obj in [(PATH,data),(STATE,state)]:save(path,obj)
     print('DEBUT RESULTS',json.dumps(data['debut_stats'],ensure_ascii=False),flush=True)

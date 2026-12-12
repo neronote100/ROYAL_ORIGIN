@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:
+    inputs:
+      reader_json:
+        description: 'Optional: paste ROYAL ORIGIN public latest-50 JSON from the reader'
+        required: false
+        type: string
 permissions:
   contents: write
   pages: write
@@ -15,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,6 +33,8 @@ jobs:
       - name: Daily bounded collection
         run: python engine/daily.py
       - name: Import public hashtag search exports
+        env:
+          ORIGIN_READER_JSON: ${{ github.event_name == 'workflow_dispatch' && inputs.reader_json || '' }}
         run: python engine/reader_import.py
       - name: Forward debut discovery
         run: python engine/debut.py

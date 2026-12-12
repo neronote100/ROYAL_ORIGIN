@@ -1,5 +1,5 @@
 """Import user-supplied public hashtag search exports without contacting note."""
-import datetime as dt, hashlib, json
+import datetime as dt, hashlib, json, os
 from debut import ROOT, PATH, STATE, START, JST, reader_items, save, known_older
 def merge_exports(state,data,files,today,exclude):
     queue={x['url']:x for x in state.get('queue',[])}
@@ -30,8 +30,8 @@ def merge_exports(state,data,files,today,exclude):
                 queue[url]=x;stats['new']+=1
     state['queue']=list(queue.values());state['reader_import_hashes']=sorted(processed)
     if stats['files']:
-        state['reader_last_import']=today
-        data.setdefault('debut_stats',{}).update(queued=len(queue),reader_import=stats,reader_last_import=today)
+        state['reader_last_import']=dt.datetime.now(JST).isoformat(timespec='minutes')
+        data.setdefault('debut_stats',{}).update(queued=len(queue),reader_import=stats,reader_last_import=state['reader_last_import'])
     return stats
 def main():
     today=dt.datetime.now(JST).date().isoformat()
@@ -39,7 +39,18 @@ def main():
     data=json.loads(PATH.read_text());cfg=json.loads((ROOT/'engine/config.json').read_text())
     exclude=set(cfg.get('allowed_ids',[]))|set(cfg.get('exclude',[]))
     files=sorted((ROOT/'engine/debut_imports').glob('*.json'),key=lambda p:p.name,reverse=True)[:100]
-    stats=merge_exports(state,data,(p.read_bytes() for p in files if p.stat().st_size<=500000),today,exclude)
+    supplied=os.environ.get('ORIGIN_READER_JSON','').strip()
+    if supplied:
+        raw=supplied.encode('utf-8')
+        # Manual inputs are limited to one exact-tag snapshot, never executed as code.
+        if len(raw)>200000:raise SystemExit('Reader JSON exceeds 200 KB')
+        try:payload=json.loads(raw)
+        except ValueError:raise SystemExit('Invalid reader JSON')
+        if not reader_items(payload,today):raise SystemExit('No valid exact-tag articles in reader JSON')
+        sources=[raw]
+    else:sources=[]
+    sources.extend(p.read_bytes() for p in files if p.stat().st_size<=500000)
+    stats=merge_exports(state,data,sources,today,exclude)
     if stats['files']:
         save(STATE,state);save(PATH,data)
     print('READER IMPORT',json.dumps(stats,ensure_ascii=False),flush=True)
